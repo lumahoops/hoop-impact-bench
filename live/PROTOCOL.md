@@ -72,6 +72,23 @@ Made after 123 games on the preseason board and 39 on the dynamic board.
   `daily.json` keeps the full forecast; the dynamic board's established view is `daily_established.json`. The history
   files gain net error columns, filled in for earlier dates from the saved files.
 
+## Amendment, 2026-12-16: LEBRON off the dynamic board
+
+Made after 298 games on the dynamic board.
+
+- BBall Index moved LEBRON to a new site (bball-index.com/nba) and publishes its 2026-27 values there. The daily pull
+  read the old source (the fanspo game-lebron API), which has no 2026-27 rows, so every daily snapshot from
+  2026-10-20 to 2026-12-16 holds LEBRON's 2025-26 final, labeled "carried", instead of the 2026-27 values published
+  those mornings.
+- LEBRON is no longer scored on the dynamic board, in either view, and is left out of the consensus there
+  (`DAILY_DROPPED` in `live/code/paths.py`). Its daily snapshots and fingerprints stay as committed. The other
+  metrics' scores and games are unchanged; only rank ranges and pairwise gaps that involved LEBRON change.
+- The 2026-27 values of those dates are not backfilled: the new site shows only current values, and values taken later
+  could not be checked against what was published each morning.
+- The preseason board is unaffected. Its LEBRON file (the 2025-26 final, saved 2026-10-03) matches the 2025-26 values
+  on the new site.
+- The history files keep the LEBRON rows published through 2026-12-15.
+
 ## Labels
 
 | Label | Meaning |

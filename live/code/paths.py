@@ -37,6 +37,9 @@ DEFAULT_VIEW = "full"
 VIEW_NAMES = {"full": "Full forecast", "established": "Established players"}
 # Metrics kept in the frozen snapshot (fingerprint committed) but not scored on the frozen board (2026-11-01).
 FROZEN_DROPPED = {"arc_2yr": "a 2-year window ending 2025-26, not a forecast, with no rookies; ARC Live stays on the daily board"}
+# Metrics kept in the daily snapshots (fingerprints committed) but not scored on the dynamic board (2026-12-16).
+DAILY_DROPPED = {"lebron": "BBall Index moved LEBRON to a new site that the daily pull did not read, so every daily snapshot "
+                            "through 2026-12-16 holds the 2025-26 final instead of the 2026-27 values published then"}
 HARNESS = Path(__file__).resolve().parent / "eval_v1.1.0.py"   # eval.py of release v1.1.0, byte for byte: the live
 # track keeps the harness it was registered with, whatever later releases change
 RELEASE_HARNESS = "cfde3f922e88298361c51bf293b959e8a93626fde51fe4db2c7bedc2f5d11b4a"   # eval.py v1.1.0
