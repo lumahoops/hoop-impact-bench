@@ -17,7 +17,7 @@
   "min": 19,
   "max": 23
  },
- "updated_utc": "2026-12-17T15:00:31+00:00",
+ "updated_utc": "2026-12-18T09:30:35+00:00",
  "primary_test": "net_rmse_centered",
  "net_error_shown": true,
  "early": true,
@@ -30,11 +30,11 @@
  "confidence": 0.9,
  "resamples": 2000,
  "harness_sha256": "cfde3f922e88298361c51bf293b959e8a93626fde51fe4db2c7bedc2f5d11b4a",
- "repo_commit": "ac39964eaee6ba1ac4307d6e04ba1021817df799",
+ "repo_commit": "75c4b600b91e48a93b4dba53865f68cb507c027a",
  "snapshot": {
   "files": "live/snapshots/daily/<date>.json",
-  "latest": "2026-12-17",
-  "latest_saved_at_utc": "2026-12-17T09:30:09+00:00",
+  "latest": "2026-12-18",
+  "latest_saved_at_utc": "2026-12-18T09:30:08+00:00",
   "days": [
    "2026-10-31",
    "2026-11-01",
@@ -83,7 +83,8 @@
    "2026-12-14",
    "2026-12-15",
    "2026-12-16",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18"
   ],
   "excluded_games": [
    {
@@ -100,6 +101,21 @@
     "game_id": "0022600188",
     "date": "2026-11-05",
     "reason": "no value saved before tip-off: epm"
+   },
+   {
+    "game_id": "0022600381",
+    "date": "2026-12-17",
+    "reason": "no value saved before tip-off: darko"
+   },
+   {
+    "game_id": "0022600382",
+    "date": "2026-12-17",
+    "reason": "no value saved before tip-off: darko"
+   },
+   {
+    "game_id": "0022600383",
+    "date": "2026-12-17",
+    "reason": "no value saved before tip-off: darko"
    }
   ]
  },
@@ -124,9 +140,9 @@
    "ours": false,
    "label": "pulled",
    "source": "dunksandthrees.com/epm (current expected EPM, subscriber view)",
-   "sha256": "2197fa46213c897166d0433beb3cdc91650167e79089eeb7c15df8f365367c01",
+   "sha256": "ba22db2414ebd6a61fa64289aecf9758443bed0b154367bc4e6fbd8965ef73d8",
    "players": 542,
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-18",
    "coverage": 0.9999,
    "record": {
     "w": 212,
@@ -251,10 +267,10 @@
    "url": "https://courtsignal.net/ratings",
    "ours": false,
    "label": "pulled",
-   "source": "courtsignal.net Current PULSE (dynamic prior filter (daily)), row 2026-12-15",
-   "sha256": "640c1c10a6d6cdcf0d7bad7b2b4e6861a02327cb4c93d3a798b463321eba43e8",
-   "players": 653,
-   "as_of": "2026-12-15",
+   "source": "courtsignal.net Current PULSE (dynamic prior filter (daily)), row 2026-12-17",
+   "sha256": "3a792e3313bb4ac5e1a01a33626ce98629daf2edb881b921186774f2183e42cc",
+   "players": 654,
+   "as_of": "2026-12-17",
    "coverage": 0.9998,
    "record": {
     "w": 206,
@@ -379,10 +395,10 @@
    "url": "https://openrapm.com/",
    "ours": false,
    "label": "pulled",
-   "source": "bbstats/openrapm ratings.json at d9b84a3 (Daily update: 2027 through the games of 2026-12-15); 2026-27 value, else 2025-26",
-   "sha256": "79d76cd4eac72d6db041bf8ab38b4f740fb76696768c7ce9bd0d224fc13024cb",
-   "players": 613,
-   "as_of": "2026-12-16",
+   "source": "bbstats/openrapm ratings.json at 1be37e8 (Daily update: 2027 through the games of 2026-12-16); 2026-27 value, else 2025-26",
+   "sha256": "9bc20334927f477958e10c8d0af40fe8f33cc08e01c75bdecac559514a079c31",
+   "players": 614,
+   "as_of": "2026-12-17",
    "coverage": 0.9944,
    "record": {
     "w": 218,
@@ -698,10 +714,10 @@
    "url": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
    "ours": false,
    "label": "pulled",
-   "source": "basketball-reference.com 2026-27 Advanced, season-to-date BPM (Last Updated: Thursday, December 17, 3:07AM); 498 matched, unmatched: none",
-   "sha256": "5360322860ef606bfb4c2cbaba1dd70fabe9e59a50a29e238d5186502312a016",
-   "players": 498,
-   "as_of": "2026-12-17",
+   "source": "basketball-reference.com 2026-27 Advanced, season-to-date BPM (Last Updated: Friday, December 18, 3:06AM); 499 matched, unmatched: none",
+   "sha256": "11dfb965f8ad3033aa8a8f29c85465af3636450fc61b35de0d2af0d81d16b316",
+   "players": 499,
+   "as_of": "2026-12-18",
    "coverage": 0.9939,
    "record": {
     "w": 214,
@@ -761,34 +777,34 @@
    "id": "ceiling_rapm_same_season",
    "name": "Same-season RAPM (ceiling)",
    "description": "Plain RAPM fit on this season's games so far: it has seen the games it is computed on.",
-   "offset": 0.3064,
+   "offset": 0.3051,
    "tests": {
     "margin_r2": {
-     "value": 0.2296,
+     "value": 0.228,
      "interval": [
-      0.1741,
-      0.2784
+      0.1721,
+      0.2768
      ]
     },
     "winpct_r": {
-     "value": 0.8927,
+     "value": 0.8928,
      "interval": [
-      0.8199,
-      0.9402
+      0.8187,
+      0.9395
      ]
     },
     "net_rmse": {
-     "value": 2.795,
+     "value": 2.7993,
      "interval": [
-      2.2601,
-      3.2619
+      2.2643,
+      3.2666
      ]
     },
     "net_rmse_centered": {
-     "value": 2.7782,
+     "value": 2.7826,
      "interval": [
-      2.2585,
-      3.2442
+      2.2646,
+      3.2446
      ]
     }
    }
