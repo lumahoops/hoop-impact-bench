@@ -30,7 +30,7 @@ import numpy as np
 import pandas as pd
 
 import centered
-from paths import DAILY_DROPPED, HARNESS, DATA, REFERENCE, RATINGS, RELEASE_HARNESS, REPO, RUNS, SEASON, SNAPSHOTS, VIEWS, WORK
+from paths import DAILY_DROPPED, DAILY_PENDING, HARNESS, DATA, REFERENCE, RATINGS, RELEASE_HARNESS, REPO, RUNS, SEASON, SNAPSHOTS, VIEWS, WORK
 
 
 def sha256(path):
@@ -85,7 +85,7 @@ def main():
         snaps = {d: v for d, v in snaps.items() if d <= args.through}
     if not snaps:
         sys.exit("no daily snapshots yet")
-    names = sorted(set.union(*(set(e) for e in snaps.values())) - set(DAILY_DROPPED))
+    names = sorted(set.union(*(set(e) for e in snaps.values())) - set(DAILY_DROPPED) - set(DAILY_PENDING))
     g26 = pd.read_csv(DATA / f"games_{SEASON}.csv", dtype={"game_id": str})
     m26 = pd.read_csv(DATA / f"minutes_{SEASON}.csv", dtype={"game_id": str})
     g26 = g26[g26.date >= min(snaps)]
