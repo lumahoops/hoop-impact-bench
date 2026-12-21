@@ -10,18 +10,18 @@
  "season": "2026-27",
  "title": "The dynamic board uses each metric's ratings as published on the morning of each game day, saved before that day's first game. Metrics that do not update daily, or have published nothing new that morning, are computed using their most recent ratings.",
  "rule_note": "A player with fewer than 250 minutes in 2025-26, including every rookie, counts as -2.0 for every metric (Taylor Snarr's 2020 rule), and so does a player the metric does not rate.",
- "scored_through": "2026-12-19",
+ "scored_through": "2026-12-20",
  "first_game": "2026-10-31",
- "games": 315,
+ "games": 325,
  "games_per_team": {
-  "min": 19,
-  "max": 23
+  "min": 20,
+  "max": 24
  },
- "updated_utc": "2026-12-20T15:00:30+00:00",
+ "updated_utc": "2026-12-21T09:30:38+00:00",
  "primary_test": "net_rmse_centered",
  "net_error_shown": true,
- "early": true,
- "net_error_note": "Early: 19-23 games per team. A few games decide each team's margin, so the ranges overlap and the floor rows score about the same as the metrics until every team has played 20.",
+ "early": false,
+ "net_error_note": "",
  "record_note": "W-L: each game counts as a win when the team the metric rates higher won (no home-court edge, the same for every metric)",
  "rules": {
   "min_minutes": 250,
@@ -30,11 +30,11 @@
  "confidence": 0.9,
  "resamples": 2000,
  "harness_sha256": "cfde3f922e88298361c51bf293b959e8a93626fde51fe4db2c7bedc2f5d11b4a",
- "repo_commit": "cb2e4431add9ea2250afde48a2fe357761d28b9d",
+ "repo_commit": "9f420d5e4388bfce5a5043766b5d4ae82af5bbc4",
  "snapshot": {
   "files": "live/snapshots/daily/<date>.json",
-  "latest": "2026-12-20",
-  "latest_saved_at_utc": "2026-12-20T09:30:09+00:00",
+  "latest": "2026-12-21",
+  "latest_saved_at_utc": "2026-12-21T09:30:10+00:00",
   "days": [
    "2026-10-31",
    "2026-11-01",
@@ -86,7 +86,8 @@
    "2026-12-17",
    "2026-12-18",
    "2026-12-19",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ],
   "excluded_games": [
    {
@@ -201,44 +202,44 @@
    "url": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
    "ours": false,
    "label": "pulled",
-   "source": "basketball-reference.com 2026-27 Advanced, season-to-date BPM (Last Updated: Sunday, December 20, 3:08AM); 499 matched, unmatched: none",
-   "sha256": "decfa95653f71d0114426ba2b5992abfb47cedf1103a63f05cbe6ad5dbe7f926",
+   "source": "basketball-reference.com 2026-27 Advanced, season-to-date BPM (Last Updated: Monday, December 21, 3:07AM); 499 matched, unmatched: none",
+   "sha256": "9a6a47fcc54e43ade367f80764d884e1a7bdf49b508e699a64f3e57da5d61297",
    "players": 499,
-   "as_of": "2026-12-20",
-   "coverage": 0.9972,
+   "as_of": "2026-12-21",
+   "coverage": 0.9973,
    "record": {
-    "w": 208,
-    "l": 107
+    "w": 214,
+    "l": 111
    },
-   "offset": -1.4944,
+   "offset": -1.4376,
    "tests": {
     "margin_r2": {
-     "value": 0.132,
+     "value": 0.1332,
      "interval": [
-      0.0822,
-      0.1832
+      0.0842,
+      0.1845
      ],
      "rank": [
-      1,
+      2,
       10
      ]
     },
     "winpct_r": {
-     "value": 0.8275,
+     "value": 0.8162,
      "interval": [
-      0.7273,
-      0.9022
+      0.7129,
+      0.897
      ],
      "rank": [
       1,
-      4
+      6
      ]
     },
     "net_rmse": {
-     "value": 3.2098,
+     "value": 3.156,
      "interval": [
-      2.3315,
-      4.0232
+      2.2654,
+      3.9778
      ],
      "rank": [
       1,
@@ -246,10 +247,10 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 2.8407,
+     "value": 2.8096,
      "interval": [
-      2.2148,
-      3.4466
+      2.155,
+      3.4277
      ],
      "rank": [
       1,
@@ -266,21 +267,21 @@
    "ours": false,
    "label": "pulled",
    "source": "dunksandthrees.com/epm (current expected EPM, subscriber view)",
-   "sha256": "67e1703d0126321fcd05fa867ffcc862b19e7c0eb28600bc7eb6d456e8569b56",
-   "players": 542,
-   "as_of": "2026-12-20",
+   "sha256": "056887ff1c5d07f1fdf9f1c9a2e1cade5fa70031866da64a0e961be0f000eb6f",
+   "players": 543,
+   "as_of": "2026-12-21",
    "coverage": 0.9999,
    "record": {
-    "w": 205,
-    "l": 110
+    "w": 212,
+    "l": 113
    },
-   "offset": 0.5805,
+   "offset": 0.5867,
    "tests": {
     "margin_r2": {
-     "value": 0.1628,
+     "value": 0.1664,
      "interval": [
-      0.1123,
-      0.2164
+      0.1171,
+      0.2179
      ],
      "rank": [
       1,
@@ -288,21 +289,21 @@
      ]
     },
     "winpct_r": {
-     "value": 0.7199,
+     "value": 0.7347,
      "interval": [
-      0.5555,
-      0.8313
+      0.577,
+      0.8407
      ],
      "rank": [
-      3,
-      8
+      2,
+      7
      ]
     },
     "net_rmse": {
-     "value": 2.992,
+     "value": 2.9298,
      "interval": [
-      2.4096,
-      3.5185
+      2.3374,
+      3.4664
      ],
      "rank": [
       1,
@@ -310,10 +311,10 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 2.9352,
+     "value": 2.8704,
      "interval": [
-      2.3309,
-      3.4858
+      2.2491,
+      3.4333
      ],
      "rank": [
       1,
@@ -329,44 +330,44 @@
    "url": "https://xrapm.com/",
    "ours": false,
    "label": "pulled",
-   "source": "xrapm.com Total (metrics updated 2026-12-14)",
-   "sha256": "aa8d83ebb96c231dfb793dd2fbf77dd9d5a3372ec7cd1ad67fcd6d2b7e551676",
-   "players": 498,
-   "as_of": "2026-12-14",
+   "source": "xrapm.com Total (metrics updated 2026-12-19)",
+   "sha256": "c20b7c2d07917be4529c9884d8ac8ad19e082833139369706a396dd0c57b15a5",
+   "players": 499,
+   "as_of": "2026-12-19",
    "coverage": 0.9971,
    "record": {
-    "w": 207,
-    "l": 108
+    "w": 215,
+    "l": 110
    },
-   "offset": 0.8462,
+   "offset": 0.8487,
    "tests": {
     "margin_r2": {
-     "value": 0.1436,
+     "value": 0.1464,
      "interval": [
-      0.0897,
+      0.0945,
       0.1985
      ],
      "rank": [
-      1,
-      9
+      2,
+      8
      ]
     },
     "winpct_r": {
-     "value": 0.7492,
+     "value": 0.756,
      "interval": [
-      0.5994,
-      0.8478
+      0.6043,
+      0.8534
      ],
      "rank": [
       2,
-      6
+      7
      ]
     },
     "net_rmse": {
-     "value": 3.1243,
+     "value": 3.0527,
      "interval": [
-      2.5722,
-      3.6385
+      2.5142,
+      3.5396
      ],
      "rank": [
       1,
@@ -374,14 +375,14 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.0075,
+     "value": 2.9323,
      "interval": [
-      2.4388,
-      3.5377
+      2.3677,
+      3.4726
      ],
      "rank": [
       1,
-      8
+      7
      ]
     }
    }
@@ -393,22 +394,22 @@
    "url": "https://openrapm.com/",
    "ours": false,
    "label": "pulled",
-   "source": "bbstats/openrapm ratings.json at 8d5d542 (Daily update: 2027 through the games of 2026-12-18); 2026-27 value, else 2025-26",
-   "sha256": "67860a93b153f1045cbf18fc5e7e3037a114e1e3bd5b84a4e9be250ae37425be",
+   "source": "bbstats/openrapm ratings.json at 2dfe299 (Daily update: 2027 through the games of 2026-12-19); 2026-27 value, else 2025-26",
+   "sha256": "9e24be56b1dc8234e7ae592936eddecfd5e2ea2771a89cc6f5231440bedc0602",
    "players": 615,
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-20",
    "coverage": 1.0,
    "record": {
-    "w": 210,
-    "l": 105
+    "w": 217,
+    "l": 108
    },
-   "offset": -0.8503,
+   "offset": -0.8367,
    "tests": {
     "margin_r2": {
-     "value": 0.1107,
+     "value": 0.1125,
      "interval": [
-      0.0629,
-      0.1652
+      0.0675,
+      0.1632
      ],
      "rank": [
       5,
@@ -416,10 +417,10 @@
      ]
     },
     "winpct_r": {
-     "value": 0.8277,
+     "value": 0.8385,
      "interval": [
-      0.6996,
-      0.9101
+      0.7136,
+      0.9178
      ],
      "rank": [
       1,
@@ -427,10 +428,10 @@
      ]
     },
     "net_rmse": {
-     "value": 3.1634,
+     "value": 3.0769,
      "interval": [
-      2.667,
-      3.6403
+      2.6353,
+      3.5205
      ],
      "rank": [
       1,
@@ -438,10 +439,10 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.0469,
+     "value": 2.961,
      "interval": [
-      2.5918,
-      3.4671
+      2.5352,
+      3.3439
      ],
      "rank": [
       1,
@@ -457,22 +458,22 @@
    "url": "https://courtsignal.net/ratings",
    "ours": false,
    "label": "pulled",
-   "source": "courtsignal.net Current PULSE (dynamic prior filter (daily)), row 2026-12-19",
-   "sha256": "d0184ff4af359950436b9a5afd0056c5d2fdac3935e85553a446fd3d8e2d6ce6",
-   "players": 654,
-   "as_of": "2026-12-19",
+   "source": "courtsignal.net Current PULSE (dynamic prior filter (daily)), row 2026-12-20",
+   "sha256": "451fa2bff1a6c079006aa04a038d85beeb2e7e17e6c9dd417f385bc36baf0199",
+   "players": 653,
+   "as_of": "2026-12-20",
    "coverage": 1.0,
    "record": {
-    "w": 195,
-    "l": 120
+    "w": 202,
+    "l": 123
    },
-   "offset": 0.8871,
+   "offset": 0.8662,
    "tests": {
     "margin_r2": {
-     "value": 0.1442,
+     "value": 0.1473,
      "interval": [
-      0.0913,
-      0.2021
+      0.0949,
+      0.203
      ],
      "rank": [
       2,
@@ -480,10 +481,10 @@
      ]
     },
     "winpct_r": {
-     "value": 0.7206,
+     "value": 0.7296,
      "interval": [
-      0.5765,
-      0.8234
+      0.5819,
+      0.8319
      ],
      "rank": [
       3,
@@ -491,10 +492,10 @@
      ]
     },
     "net_rmse": {
-     "value": 3.2046,
+     "value": 3.1396,
      "interval": [
-      2.6266,
-      3.7722
+      2.5423,
+      3.7182
      ],
      "rank": [
       2,
@@ -502,10 +503,10 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.0793,
+     "value": 3.0177,
      "interval": [
-      2.443,
-      3.6509
+      2.3704,
+      3.5952
      ],
      "rank": [
       2,
@@ -521,22 +522,22 @@
    "url": "https://www.darko.app/",
    "ours": false,
    "label": "pulled",
-   "source": "darko.app current view (ratings through 2026-12-18)",
-   "sha256": "187092fcb277471a74266255a71ffb55ffb9dbd8c0b2c7704f0af0c362fdbb32",
+   "source": "darko.app current view (ratings through 2026-12-19)",
+   "sha256": "4b4d02472bf16fa435e5dcd31e758c03484bc514bff5929f8bb3288447173f35",
    "players": 526,
-   "as_of": "2026-12-18",
-   "coverage": 0.9999,
+   "as_of": "2026-12-19",
+   "coverage": 0.9997,
    "record": {
-    "w": 198,
-    "l": 117
+    "w": 206,
+    "l": 119
    },
-   "offset": 0.5293,
+   "offset": 0.5212,
    "tests": {
     "margin_r2": {
-     "value": 0.1365,
+     "value": 0.1392,
      "interval": [
-      0.0782,
-      0.2024
+      0.0819,
+      0.204
      ],
      "rank": [
       2,
@@ -544,10 +545,10 @@
      ]
     },
     "winpct_r": {
-     "value": 0.6808,
+     "value": 0.6924,
      "interval": [
-      0.5068,
-      0.8065
+      0.5255,
+      0.815
      ],
      "rank": [
       5,
@@ -555,10 +556,10 @@
      ]
     },
     "net_rmse": {
-     "value": 3.2851,
+     "value": 3.2242,
      "interval": [
-      2.7218,
-      3.8202
+      2.6578,
+      3.7649
      ],
      "rank": [
       2,
@@ -566,10 +567,10 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.2422,
+     "value": 3.1818,
      "interval": [
-      2.6358,
-      3.8173
+      2.577,
+      3.7438
      ],
      "rank": [
       3,
@@ -589,18 +590,18 @@
    "sha256": "5e62034575eab2348844508199e232e9709cd4051d607289ef15a8f175a6344a",
    "players": 608,
    "as_of": "preseason",
-   "coverage": 0.9984,
+   "coverage": 0.9983,
    "record": {
-    "w": 204,
-    "l": 111
+    "w": 213,
+    "l": 112
    },
-   "offset": 1.2388,
+   "offset": 1.24,
    "tests": {
     "margin_r2": {
-     "value": 0.143,
+     "value": 0.1476,
      "interval": [
-      0.083,
-      0.2084
+      0.0886,
+      0.2116
      ],
      "rank": [
       1,
@@ -608,10 +609,10 @@
      ]
     },
     "winpct_r": {
-     "value": 0.6498,
+     "value": 0.6604,
      "interval": [
-      0.4479,
-      0.7859
+      0.4629,
+      0.7938
      ],
      "rank": [
       6,
@@ -619,10 +620,10 @@
      ]
     },
     "net_rmse": {
-     "value": 3.533,
+     "value": 3.4719,
      "interval": [
-      2.978,
-      4.0165
+      2.9147,
+      3.9691
      ],
      "rank": [
       3,
@@ -630,10 +631,10 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.3087,
+     "value": 3.2429,
      "interval": [
-      2.7783,
-      3.7867
+      2.7282,
+      3.7113
      ],
      "rank": [
       3,
@@ -655,38 +656,38 @@
    "as_of": "2026-12-14",
    "coverage": 1.0,
    "record": {
-    "w": 197,
-    "l": 118
+    "w": 205,
+    "l": 120
    },
-   "offset": 1.5984,
+   "offset": 1.6079,
    "tests": {
     "margin_r2": {
-     "value": 0.1217,
+     "value": 0.1259,
      "interval": [
-      0.0671,
-      0.183
+      0.0713,
+      0.1858
      ],
      "rank": [
-      6,
+      5,
       10
      ]
     },
     "winpct_r": {
-     "value": 0.6874,
+     "value": 0.6924,
      "interval": [
-      0.5091,
-      0.8321
+      0.516,
+      0.8307
      ],
      "rank": [
       3,
-      9
+      10
      ]
     },
     "net_rmse": {
-     "value": 3.8385,
+     "value": 3.7952,
      "interval": [
-      3.0686,
-      4.6013
+      3.0169,
+      4.566
      ],
      "rank": [
       5,
@@ -694,10 +695,10 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.4899,
+     "value": 3.4378,
      "interval": [
-      2.7279,
-      4.1715
+      2.6687,
+      4.1357
      ],
      "rank": [
       4,
@@ -719,16 +720,16 @@
    "as_of": "2026-12-13",
    "coverage": 1.0,
    "record": {
-    "w": 196,
-    "l": 119
+    "w": 204,
+    "l": 121
    },
-   "offset": 2.8539,
+   "offset": 2.8576,
    "tests": {
     "margin_r2": {
-     "value": 0.1204,
+     "value": 0.1236,
      "interval": [
-      0.0682,
-      0.1791
+      0.072,
+      0.1794
      ],
      "rank": [
       5,
@@ -736,10 +737,10 @@
      ]
     },
     "winpct_r": {
-     "value": 0.6822,
+     "value": 0.6878,
      "interval": [
-      0.5116,
-      0.8155
+      0.5145,
+      0.8166
      ],
      "rank": [
       3,
@@ -747,10 +748,10 @@
      ]
     },
     "net_rmse": {
-     "value": 4.567,
+     "value": 4.5354,
      "interval": [
-      3.7682,
-      5.3496
+      3.7256,
+      5.3207
      ],
      "rank": [
       9,
@@ -758,10 +759,10 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.5655,
+     "value": 3.5219,
      "interval": [
-      2.8324,
-      4.2386
+      2.7665,
+      4.1962
      ],
      "rank": [
       5,
@@ -783,16 +784,16 @@
    "as_of": "preseason",
    "coverage": 1.0,
    "record": {
-    "w": 202,
-    "l": 113
+    "w": 210,
+    "l": 115
    },
-   "offset": 1.6216,
+   "offset": 1.6278,
    "tests": {
     "margin_r2": {
-     "value": 0.1293,
+     "value": 0.1334,
      "interval": [
-      0.0764,
-      0.1884
+      0.0812,
+      0.1906
      ],
      "rank": [
       3,
@@ -800,10 +801,10 @@
      ]
     },
     "winpct_r": {
-     "value": 0.6226,
+     "value": 0.6311,
      "interval": [
-      0.4182,
-      0.7777
+      0.429,
+      0.7827
      ],
      "rank": [
       7,
@@ -811,24 +812,24 @@
      ]
     },
     "net_rmse": {
-     "value": 4.1108,
+     "value": 4.0735,
      "interval": [
-      3.3642,
-      4.8322
+      3.2994,
+      4.8007
      ],
      "rank": [
-      7,
+      8,
       10
      ]
     },
     "net_rmse_centered": {
-     "value": 3.7774,
+     "value": 3.7342,
      "interval": [
-      2.9888,
-      4.4706
+      2.9337,
+      4.4284
      ],
      "rank": [
-      7,
+      8,
       10
      ]
     }
@@ -840,34 +841,34 @@
    "id": "ceiling_rapm_same_season",
    "name": "Same-season RAPM (ceiling)",
    "description": "Plain RAPM fit on this season's games so far: it has seen the games it is computed on.",
-   "offset": -0.8123,
+   "offset": -0.8053,
    "tests": {
     "margin_r2": {
-     "value": 0.2107,
+     "value": 0.2101,
      "interval": [
-      0.148,
-      0.27
+      0.1495,
+      0.2667
      ]
     },
     "winpct_r": {
-     "value": 0.8611,
+     "value": 0.8551,
      "interval": [
-      0.781,
-      0.9219
+      0.7702,
+      0.9178
      ]
     },
     "net_rmse": {
-     "value": 2.9554,
+     "value": 2.9,
      "interval": [
-      2.475,
-      3.3806
+      2.4441,
+      3.321
      ]
     },
     "net_rmse_centered": {
-     "value": 2.8416,
+     "value": 2.786,
      "interval": [
-      2.3656,
-      3.2796
+      2.3127,
+      3.2219
      ]
     }
    }
@@ -876,34 +877,34 @@
    "id": "consensus",
    "name": "Consensus of all metrics",
    "description": "Each player's average across the ranked metrics that rate him (equal weights).",
-   "offset": 0.7833,
+   "offset": 0.7902,
    "tests": {
     "margin_r2": {
-     "value": 0.1543,
+     "value": 0.1576,
      "interval": [
-      0.0968,
-      0.2162
+      0.1019,
+      0.2157
      ]
     },
     "winpct_r": {
-     "value": 0.7597,
+     "value": 0.7662,
      "interval": [
-      0.6178,
-      0.8562
+      0.6285,
+      0.8607
      ]
     },
     "net_rmse": {
-     "value": 2.8721,
+     "value": 2.8132,
      "interval": [
-      2.3756,
-      3.336
+      2.3032,
+      3.3021
      ]
     },
     "net_rmse_centered": {
-     "value": 2.7632,
+     "value": 2.7,
      "interval": [
-      2.2533,
-      3.2275
+      2.181,
+      3.1692
      ]
     }
    }
@@ -912,34 +913,34 @@
    "id": "rapm_last_season",
    "name": "Last season's RAPM, no prior",
    "description": "Plain RAPM fit on 2025-26 only, carried forward.",
-   "offset": 0.0941,
+   "offset": 0.0894,
    "tests": {
     "margin_r2": {
-     "value": 0.1046,
+     "value": 0.1081,
      "interval": [
-      0.0546,
-      0.1645
+      0.0585,
+      0.1663
      ]
     },
     "winpct_r": {
-     "value": 0.5315,
+     "value": 0.5406,
      "interval": [
-      0.3033,
-      0.7068
+      0.3069,
+      0.7139
      ]
     },
     "net_rmse": {
-     "value": 3.7068,
+     "value": 3.6327,
      "interval": [
-      3.1145,
-      4.2463
+      3.0458,
+      4.1614
      ]
     },
     "net_rmse_centered": {
-     "value": 3.7056,
+     "value": 3.6316,
      "interval": [
-      3.1176,
-      4.2496
+      3.039,
+      4.1622
      ]
     }
    }
@@ -948,34 +949,34 @@
    "id": "baseline_last_team",
    "name": "Last season's team (floor)",
    "description": "Each player = his main team's opponent-adjusted margin last season / 5.",
-   "offset": -0.9721,
+   "offset": -0.9788,
    "tests": {
     "margin_r2": {
-     "value": 0.0966,
+     "value": 0.0988,
      "interval": [
-      0.0488,
-      0.1586
+      0.0517,
+      0.1591
      ]
     },
     "winpct_r": {
-     "value": 0.4832,
+     "value": 0.4876,
      "interval": [
-      0.2353,
-      0.6658
+      0.2397,
+      0.6722
      ]
     },
     "net_rmse": {
-     "value": 4.1688,
+     "value": 4.1012,
      "interval": [
-      3.3875,
-      4.8749
+      3.3367,
+      4.7875
      ]
     },
     "net_rmse_centered": {
-     "value": 4.0538,
+     "value": 3.9827,
      "interval": [
-      3.3686,
-      4.6649
+      3.2873,
+      4.5854
      ]
     }
    }
@@ -984,34 +985,34 @@
    "id": "baseline_zero",
    "name": "Everyone 0 (floor)",
    "description": "Every player 0; only the -2.0 for players under 250 minutes in 2025-26 separates teams.",
-   "offset": -1.1861,
+   "offset": -1.187,
    "tests": {
     "margin_r2": {
-     "value": 0.0302,
+     "value": 0.0284,
      "interval": [
-      0.0017,
-      0.0941
+      0.0014,
+      0.0904
      ]
     },
     "winpct_r": {
-     "value": 0.2845,
+     "value": 0.2682,
      "interval": [
-      0.0368,
-      0.541
+      0.0109,
+      0.5291
      ]
     },
     "net_rmse": {
-     "value": 4.7423,
+     "value": 4.7062,
      "interval": [
-      3.8843,
-      5.5254
+      3.8652,
+      5.4659
      ]
     },
     "net_rmse_centered": {
-     "value": 4.5916,
+     "value": 4.5541,
      "interval": [
-      3.8001,
-      5.2934
+      3.7579,
+      5.2511
      ]
     }
    }
@@ -1022,10 +1023,10 @@
    "test": "margin_r2",
    "a": "arc",
    "b": "bpm_bbref",
-   "diff": -0.0116,
+   "diff": -0.0097,
    "interval": [
-    -0.0462,
-    0.0256
+    -0.0442,
+    0.0276
    ],
    "separated": false
   },
@@ -1033,10 +1034,10 @@
    "test": "margin_r2",
    "a": "arc",
    "b": "danny",
-   "diff": -0.009,
+   "diff": -0.0099,
    "interval": [
-    -0.0282,
-    0.0094
+    -0.0284,
+    0.0081
    ],
    "separated": false
   },
@@ -1044,10 +1045,10 @@
    "test": "margin_r2",
    "a": "arc",
    "b": "darko",
-   "diff": -0.0161,
+   "diff": -0.0157,
    "interval": [
-    -0.0406,
-    0.0038
+    -0.0396,
+    0.0037
    ],
    "separated": false
   },
@@ -1055,10 +1056,10 @@
    "test": "margin_r2",
    "a": "arc",
    "b": "epm",
-   "diff": -0.0424,
+   "diff": -0.0428,
    "interval": [
-    -0.0611,
-    -0.0213
+    -0.0612,
+    -0.0219
    ],
    "separated": true
   },
@@ -1066,10 +1067,10 @@
    "test": "margin_r2",
    "a": "arc",
    "b": "loki",
-   "diff": -0.0014,
+   "diff": -0.0024,
    "interval": [
-    -0.0157,
-    0.0125
+    -0.0166,
+    0.0115
    ],
    "separated": false
   },
@@ -1077,65 +1078,65 @@
    "test": "margin_r2",
    "a": "arc",
    "b": "openrapm",
-   "diff": 0.0097,
+   "diff": 0.0111,
    "interval": [
-    -0.0174,
-    0.0396
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "arc",
-   "b": "pulse",
-   "diff": -0.0238,
-   "interval": [
-    -0.041,
-    -0.0069
-   ],
-   "separated": true
-  },
-  {
-   "test": "margin_r2",
-   "a": "arc",
-   "b": "xpm",
-   "diff": -0.0227,
-   "interval": [
-    -0.0519,
-    0.0042
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "arc",
-   "b": "xrapm",
-   "diff": -0.0232,
-   "interval": [
-    -0.0511,
-    0.0077
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "bpm_bbref",
-   "b": "danny",
-   "diff": 0.0027,
-   "interval": [
-    -0.0405,
+    -0.0168,
     0.0414
    ],
    "separated": false
   },
   {
    "test": "margin_r2",
+   "a": "arc",
+   "b": "pulse",
+   "diff": -0.0237,
+   "interval": [
+    -0.0406,
+    -0.0068
+   ],
+   "separated": true
+  },
+  {
+   "test": "margin_r2",
+   "a": "arc",
+   "b": "xpm",
+   "diff": -0.024,
+   "interval": [
+    -0.0537,
+    0.0031
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "arc",
+   "b": "xrapm",
+   "diff": -0.0229,
+   "interval": [
+    -0.0501,
+    0.0073
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "bpm_bbref",
+   "b": "danny",
+   "diff": -0.0002,
+   "interval": [
+    -0.0414,
+    0.0376
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "darko",
-   "diff": -0.0045,
+   "diff": -0.006,
    "interval": [
-    -0.0524,
-    0.0363
+    -0.0525,
+    0.0337
    ],
    "separated": false
   },
@@ -1143,21 +1144,21 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "epm",
-   "diff": -0.0308,
+   "diff": -0.0331,
    "interval": [
-    -0.0645,
-    0.002
+    -0.0652,
+    -0.0007
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "loki",
-   "diff": 0.0103,
+   "diff": 0.0073,
    "interval": [
-    -0.0305,
-    0.0471
+    -0.0332,
+    0.0439
    ],
    "separated": false
   },
@@ -1165,10 +1166,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "openrapm",
-   "diff": 0.0213,
+   "diff": 0.0207,
    "interval": [
     -0.0147,
-    0.0572
+    0.0571
    ],
    "separated": false
   },
@@ -1176,10 +1177,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "pulse",
-   "diff": -0.0122,
+   "diff": -0.014,
    "interval": [
-    -0.0495,
-    0.0235
+    -0.0508,
+    0.0214
    ],
    "separated": false
   },
@@ -1187,10 +1188,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": -0.011,
+   "diff": -0.0144,
    "interval": [
-    -0.0576,
-    0.0312
+    -0.0605,
+    0.0283
    ],
    "separated": false
   },
@@ -1198,10 +1199,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "xrapm",
-   "diff": -0.0116,
+   "diff": -0.0132,
    "interval": [
-    -0.0486,
-    0.0247
+    -0.049,
+    0.0229
    ],
    "separated": false
   },
@@ -1209,142 +1210,142 @@
    "test": "margin_r2",
    "a": "danny",
    "b": "darko",
+   "diff": -0.0058,
+   "interval": [
+    -0.0292,
+    0.0171
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "danny",
+   "b": "epm",
+   "diff": -0.033,
+   "interval": [
+    -0.0502,
+    -0.0152
+   ],
+   "separated": true
+  },
+  {
+   "test": "margin_r2",
+   "a": "danny",
+   "b": "loki",
+   "diff": 0.0075,
+   "interval": [
+    -0.0068,
+    0.0211
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "danny",
+   "b": "openrapm",
+   "diff": 0.0209,
+   "interval": [
+    -0.0035,
+    0.048
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "danny",
+   "b": "pulse",
+   "diff": -0.0139,
+   "interval": [
+    -0.0331,
+    0.0074
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "danny",
+   "b": "xpm",
+   "diff": -0.0142,
+   "interval": [
+    -0.041,
+    0.0125
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "danny",
+   "b": "xrapm",
+   "diff": -0.013,
+   "interval": [
+    -0.0377,
+    0.016
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "darko",
+   "b": "epm",
+   "diff": -0.0271,
+   "interval": [
+    -0.0499,
+    -0.0032
+   ],
+   "separated": true
+  },
+  {
+   "test": "margin_r2",
+   "a": "darko",
+   "b": "loki",
+   "diff": 0.0133,
+   "interval": [
+    -0.0041,
+    0.0328
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "darko",
+   "b": "openrapm",
+   "diff": 0.0267,
+   "interval": [
+    -0.0076,
+    0.0655
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "darko",
+   "b": "pulse",
+   "diff": -0.008,
+   "interval": [
+    -0.02,
+    0.0085
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "darko",
+   "b": "xpm",
+   "diff": -0.0084,
+   "interval": [
+    -0.0287,
+    0.0123
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "darko",
+   "b": "xrapm",
    "diff": -0.0072,
    "interval": [
-    -0.0311,
-    0.0161
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "danny",
-   "b": "epm",
-   "diff": -0.0334,
-   "interval": [
-    -0.05,
-    -0.0157
-   ],
-   "separated": true
-  },
-  {
-   "test": "margin_r2",
-   "a": "danny",
-   "b": "loki",
-   "diff": 0.0076,
-   "interval": [
-    -0.0067,
-    0.0215
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "danny",
-   "b": "openrapm",
-   "diff": 0.0187,
-   "interval": [
-    -0.0052,
-    0.0456
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "danny",
-   "b": "pulse",
-   "diff": -0.0149,
-   "interval": [
-    -0.0346,
-    0.0071
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "danny",
-   "b": "xpm",
-   "diff": -0.0137,
-   "interval": [
-    -0.0411,
-    0.0136
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "danny",
-   "b": "xrapm",
-   "diff": -0.0143,
-   "interval": [
-    -0.0404,
-    0.0158
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "darko",
-   "b": "epm",
-   "diff": -0.0263,
-   "interval": [
-    -0.0488,
-    -0.0023
-   ],
-   "separated": true
-  },
-  {
-   "test": "margin_r2",
-   "a": "darko",
-   "b": "loki",
-   "diff": 0.0148,
-   "interval": [
-    -0.0032,
-    0.0347
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "darko",
-   "b": "openrapm",
-   "diff": 0.0258,
-   "interval": [
-    -0.0083,
-    0.0632
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "darko",
-   "b": "pulse",
-   "diff": -0.0077,
-   "interval": [
-    -0.0194,
-    0.0084
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "darko",
-   "b": "xpm",
-   "diff": -0.0065,
-   "interval": [
-    -0.0271,
-    0.0147
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "darko",
-   "b": "xrapm",
-   "diff": -0.0071,
-   "interval": [
-    -0.0319,
-    0.0251
+    -0.0314,
+    0.0239
    ],
    "separated": false
   },
@@ -1352,10 +1353,10 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "loki",
-   "diff": 0.041,
+   "diff": 0.0405,
    "interval": [
-    0.02,
-    0.0587
+    0.0197,
+    0.0579
    ],
    "separated": true
   },
@@ -1363,10 +1364,10 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "openrapm",
-   "diff": 0.0521,
+   "diff": 0.0539,
    "interval": [
-    0.0264,
-    0.078
+    0.0285,
+    0.0792
    ],
    "separated": true
   },
@@ -1374,10 +1375,10 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "pulse",
-   "diff": 0.0186,
+   "diff": 0.0191,
    "interval": [
-    0.0012,
-    0.0365
+    0.002,
+    0.0369
    ],
    "separated": true
   },
@@ -1385,10 +1386,10 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "xpm",
-   "diff": 0.0197,
+   "diff": 0.0188,
    "interval": [
-    -0.0114,
-    0.0493
+    -0.0125,
+    0.0483
    ],
    "separated": false
   },
@@ -1396,9 +1397,9 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "xrapm",
-   "diff": 0.0192,
+   "diff": 0.0199,
    "interval": [
-    -0.0048,
+    -0.003,
     0.0448
    ],
    "separated": false
@@ -1407,10 +1408,10 @@
    "test": "margin_r2",
    "a": "loki",
    "b": "openrapm",
-   "diff": 0.0111,
+   "diff": 0.0134,
    "interval": [
-    -0.0175,
-    0.0425
+    -0.0156,
+    0.0455
    ],
    "separated": false
   },
@@ -1418,10 +1419,10 @@
    "test": "margin_r2",
    "a": "loki",
    "b": "pulse",
-   "diff": -0.0225,
+   "diff": -0.0214,
    "interval": [
-    -0.0398,
-    -0.0041
+    -0.0382,
+    -0.0029
    ],
    "separated": true
   },
@@ -1429,9 +1430,9 @@
    "test": "margin_r2",
    "a": "loki",
    "b": "xpm",
-   "diff": -0.0213,
+   "diff": -0.0217,
    "interval": [
-    -0.0444,
+    -0.0448,
     0.0005
    ],
    "separated": false
@@ -1440,10 +1441,10 @@
    "test": "margin_r2",
    "a": "loki",
    "b": "xrapm",
-   "diff": -0.0219,
+   "diff": -0.0205,
    "interval": [
-    -0.0477,
-    0.0077
+    -0.0454,
+    0.0091
    ],
    "separated": false
   },
@@ -1451,10 +1452,10 @@
    "test": "margin_r2",
    "a": "openrapm",
    "b": "pulse",
-   "diff": -0.0336,
+   "diff": -0.0348,
    "interval": [
-    -0.068,
-    -0.0017
+    -0.0693,
+    -0.0032
    ],
    "separated": true
   },
@@ -1462,10 +1463,10 @@
    "test": "margin_r2",
    "a": "openrapm",
    "b": "xpm",
-   "diff": -0.0324,
+   "diff": -0.0351,
    "interval": [
-    -0.071,
-    0.0035
+    -0.0737,
+    0.0013
    ],
    "separated": false
   },
@@ -1473,10 +1474,10 @@
    "test": "margin_r2",
    "a": "openrapm",
    "b": "xrapm",
-   "diff": -0.0329,
+   "diff": -0.034,
    "interval": [
-    -0.0683,
-    0.0044
+    -0.0693,
+    0.0024
    ],
    "separated": false
   },
@@ -1484,10 +1485,10 @@
    "test": "margin_r2",
    "a": "pulse",
    "b": "xpm",
-   "diff": 0.0012,
+   "diff": -0.0003,
    "interval": [
-    -0.0226,
-    0.0207
+    -0.0243,
+    0.0197
    ],
    "separated": false
   },
@@ -1495,10 +1496,10 @@
    "test": "margin_r2",
    "a": "pulse",
    "b": "xrapm",
-   "diff": 0.0006,
+   "diff": 0.0008,
    "interval": [
-    -0.02,
-    0.023
+    -0.019,
+    0.0225
    ],
    "separated": false
   },
@@ -1506,10 +1507,10 @@
    "test": "margin_r2",
    "a": "xpm",
    "b": "xrapm",
-   "diff": -0.0006,
+   "diff": 0.0011,
    "interval": [
-    -0.0247,
-    0.0299
+    -0.0224,
+    0.0306
    ],
    "separated": false
   },
@@ -1517,21 +1518,21 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "bpm_bbref",
-   "diff": -0.1453,
+   "diff": -0.1284,
    "interval": [
-    -0.3038,
-    -0.0
+    -0.2881,
+    0.0136
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "winpct_r",
    "a": "arc",
    "b": "danny",
-   "diff": 0.0596,
+   "diff": 0.0566,
    "interval": [
-    -0.0126,
-    0.1596
+    -0.0147,
+    0.1584
    ],
    "separated": false
   },
@@ -1539,10 +1540,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "darko",
-   "diff": 0.0014,
+   "diff": -0.0046,
    "interval": [
-    -0.0847,
-    0.0955
+    -0.0903,
+    0.0844
    ],
    "separated": false
   },
@@ -1550,10 +1551,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "epm",
-   "diff": -0.0377,
+   "diff": -0.0469,
    "interval": [
-    -0.1272,
-    0.0507
+    -0.139,
+    0.0392
    ],
    "separated": false
   },
@@ -1561,10 +1562,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "loki",
-   "diff": -0.0052,
+   "diff": -0.0046,
    "interval": [
-    -0.0663,
-    0.061
+    -0.0652,
+    0.0621
    ],
    "separated": false
   },
@@ -1572,10 +1573,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "openrapm",
-   "diff": -0.1455,
+   "diff": -0.1508,
    "interval": [
-    -0.2806,
-    -0.016
+    -0.2845,
+    -0.0256
    ],
    "separated": true
   },
@@ -1583,10 +1584,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "pulse",
-   "diff": -0.0384,
+   "diff": -0.0418,
    "interval": [
-    -0.1189,
-    0.0466
+    -0.1234,
+    0.0453
    ],
    "separated": false
   },
@@ -1594,10 +1595,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "xpm",
-   "diff": 0.0324,
+   "diff": 0.0273,
    "interval": [
-    -0.0648,
-    0.1635
+    -0.0677,
+    0.1604
    ],
    "separated": false
   },
@@ -1605,10 +1606,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "xrapm",
-   "diff": -0.0669,
+   "diff": -0.0682,
    "interval": [
-    -0.1666,
-    0.0433
+    -0.1676,
+    0.0422
    ],
    "separated": false
   },
@@ -1616,10 +1617,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "danny",
-   "diff": 0.205,
+   "diff": 0.1851,
    "interval": [
-    0.0491,
-    0.3894
+    0.0329,
+    0.37
    ],
    "separated": true
   },
@@ -1627,10 +1628,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "darko",
-   "diff": 0.1467,
+   "diff": 0.1238,
    "interval": [
-    0.0311,
-    0.2846
+    0.0091,
+    0.2573
    ],
    "separated": true
   },
@@ -1638,10 +1639,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "epm",
-   "diff": 0.1076,
+   "diff": 0.0815,
    "interval": [
-    -0.0037,
-    0.2461
+    -0.0305,
+    0.2182
    ],
    "separated": false
   },
@@ -1649,21 +1650,21 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "loki",
-   "diff": 0.1401,
+   "diff": 0.1238,
    "interval": [
-    0.0029,
-    0.297
+    -0.0121,
+    0.2796
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "openrapm",
-   "diff": -0.0001,
+   "diff": -0.0223,
    "interval": [
-    -0.0955,
-    0.1044
+    -0.122,
+    0.0813
    ],
    "separated": false
   },
@@ -1671,21 +1672,21 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "pulse",
-   "diff": 0.1069,
+   "diff": 0.0866,
    "interval": [
-    0.0056,
-    0.2276
+    -0.0177,
+    0.206
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": 0.1777,
+   "diff": 0.1558,
    "interval": [
-    0.0547,
-    0.3439
+    0.0341,
+    0.3229
    ],
    "separated": true
   },
@@ -1693,10 +1694,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "xrapm",
-   "diff": 0.0784,
+   "diff": 0.0602,
    "interval": [
-    -0.0052,
-    0.1822
+    -0.0234,
+    0.164
    ],
    "separated": false
   },
@@ -1704,10 +1705,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "darko",
-   "diff": -0.0583,
+   "diff": -0.0613,
    "interval": [
-    -0.1501,
-    0.0188
+    -0.1533,
+    0.014
    ],
    "separated": false
   },
@@ -1715,10 +1716,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "epm",
-   "diff": -0.0973,
+   "diff": -0.1036,
    "interval": [
-    -0.1835,
-    -0.0267
+    -0.1902,
+    -0.0339
    ],
    "separated": true
   },
@@ -1726,10 +1727,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "loki",
-   "diff": -0.0649,
+   "diff": -0.0613,
    "interval": [
-    -0.1692,
-    0.025
+    -0.1627,
+    0.0261
    ],
    "separated": false
   },
@@ -1737,10 +1738,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "openrapm",
-   "diff": -0.2051,
+   "diff": -0.2074,
    "interval": [
-    -0.3586,
-    -0.0737
+    -0.3608,
+    -0.0797
    ],
    "separated": true
   },
@@ -1748,10 +1749,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "pulse",
-   "diff": -0.0981,
+   "diff": -0.0984,
    "interval": [
-    -0.1876,
-    -0.0233
+    -0.1885,
+    -0.0235
    ],
    "separated": true
   },
@@ -1759,9 +1760,9 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "xpm",
-   "diff": -0.0272,
+   "diff": -0.0293,
    "interval": [
-    -0.1041,
+    -0.1071,
     0.0568
    ],
    "separated": false
@@ -1770,252 +1771,252 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "xrapm",
-   "diff": -0.1266,
+   "diff": -0.1249,
    "interval": [
-    -0.2338,
+    -0.2337,
+    -0.0249
+   ],
+   "separated": true
+  },
+  {
+   "test": "winpct_r",
+   "a": "darko",
+   "b": "epm",
+   "diff": -0.0423,
+   "interval": [
+    -0.0925,
+    0.0093
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "darko",
+   "b": "loki",
+   "diff": 0.0,
+   "interval": [
+    -0.0761,
+    0.0733
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "darko",
+   "b": "openrapm",
+   "diff": -0.1462,
+   "interval": [
+    -0.2531,
+    -0.0525
+   ],
+   "separated": true
+  },
+  {
+   "test": "winpct_r",
+   "a": "darko",
+   "b": "pulse",
+   "diff": -0.0372,
+   "interval": [
+    -0.0864,
+    0.0081
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "darko",
+   "b": "xpm",
+   "diff": 0.0319,
+   "interval": [
+    -0.0319,
+    0.1172
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "darko",
+   "b": "xrapm",
+   "diff": -0.0636,
+   "interval": [
+    -0.1257,
+    0.001
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "epm",
+   "b": "loki",
+   "diff": 0.0423,
+   "interval": [
+    -0.0544,
+    0.1348
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "epm",
+   "b": "openrapm",
+   "diff": -0.1039,
+   "interval": [
+    -0.2027,
+    -0.0195
+   ],
+   "separated": true
+  },
+  {
+   "test": "winpct_r",
+   "a": "epm",
+   "b": "pulse",
+   "diff": 0.0051,
+   "interval": [
+    -0.0543,
+    0.0564
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "epm",
+   "b": "xpm",
+   "diff": 0.0742,
+   "interval": [
+    -0.0009,
+    0.1718
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "epm",
+   "b": "xrapm",
+   "diff": -0.0213,
+   "interval": [
+    -0.0796,
+    0.0486
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "loki",
+   "b": "openrapm",
+   "diff": -0.1462,
+   "interval": [
+    -0.2861,
+    -0.0137
+   ],
+   "separated": true
+  },
+  {
+   "test": "winpct_r",
+   "a": "loki",
+   "b": "pulse",
+   "diff": -0.0372,
+   "interval": [
+    -0.1064,
+    0.0359
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "loki",
+   "b": "xpm",
+   "diff": 0.0319,
+   "interval": [
+    -0.0448,
+    0.1374
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "loki",
+   "b": "xrapm",
+   "diff": -0.0636,
+   "interval": [
+    -0.1539,
+    0.0296
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "openrapm",
+   "b": "pulse",
+   "diff": 0.109,
+   "interval": [
+    0.0228,
+    0.2087
+   ],
+   "separated": true
+  },
+  {
+   "test": "winpct_r",
+   "a": "openrapm",
+   "b": "xpm",
+   "diff": 0.1781,
+   "interval": [
+    0.069,
+    0.324
+   ],
+   "separated": true
+  },
+  {
+   "test": "winpct_r",
+   "a": "openrapm",
+   "b": "xrapm",
+   "diff": 0.0825,
+   "interval": [
+    -0.0036,
+    0.186
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "pulse",
+   "b": "xpm",
+   "diff": 0.0691,
+   "interval": [
+    0.0134,
+    0.1479
+   ],
+   "separated": true
+  },
+  {
+   "test": "winpct_r",
+   "a": "pulse",
+   "b": "xrapm",
+   "diff": -0.0264,
+   "interval": [
+    -0.0756,
+    0.0272
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "xpm",
+   "b": "xrapm",
+   "diff": -0.0956,
+   "interval": [
+    -0.1874,
     -0.0253
    ],
    "separated": true
   },
   {
-   "test": "winpct_r",
-   "a": "darko",
-   "b": "epm",
-   "diff": -0.0391,
-   "interval": [
-    -0.0904,
-    0.0122
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "darko",
-   "b": "loki",
-   "diff": -0.0066,
-   "interval": [
-    -0.0876,
-    0.07
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "darko",
-   "b": "openrapm",
-   "diff": -0.1468,
-   "interval": [
-    -0.2574,
-    -0.0512
-   ],
-   "separated": true
-  },
-  {
-   "test": "winpct_r",
-   "a": "darko",
-   "b": "pulse",
-   "diff": -0.0398,
-   "interval": [
-    -0.09,
-    0.0058
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "darko",
-   "b": "xpm",
-   "diff": 0.0311,
-   "interval": [
-    -0.0316,
-    0.1136
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "darko",
-   "b": "xrapm",
-   "diff": -0.0683,
-   "interval": [
-    -0.1316,
-    -0.0043
-   ],
-   "separated": true
-  },
-  {
-   "test": "winpct_r",
-   "a": "epm",
-   "b": "loki",
-   "diff": 0.0325,
-   "interval": [
-    -0.0662,
-    0.126
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "epm",
-   "b": "openrapm",
-   "diff": -0.1078,
-   "interval": [
-    -0.2072,
-    -0.0221
-   ],
-   "separated": true
-  },
-  {
-   "test": "winpct_r",
-   "a": "epm",
-   "b": "pulse",
-   "diff": -0.0008,
-   "interval": [
-    -0.0582,
-    0.0482
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "epm",
-   "b": "xpm",
-   "diff": 0.0701,
-   "interval": [
-    -0.0026,
-    0.162
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "epm",
-   "b": "xrapm",
-   "diff": -0.0293,
-   "interval": [
-    -0.0893,
-    0.0394
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "loki",
-   "b": "openrapm",
-   "diff": -0.1403,
-   "interval": [
-    -0.2851,
-    -0.0024
-   ],
-   "separated": true
-  },
-  {
-   "test": "winpct_r",
-   "a": "loki",
-   "b": "pulse",
-   "diff": -0.0332,
-   "interval": [
-    -0.1041,
-    0.0412
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "loki",
-   "b": "xpm",
-   "diff": 0.0376,
-   "interval": [
-    -0.0399,
-    0.1451
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "loki",
-   "b": "xrapm",
-   "diff": -0.0617,
-   "interval": [
-    -0.1517,
-    0.0312
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "openrapm",
-   "b": "pulse",
-   "diff": 0.107,
-   "interval": [
-    0.0193,
-    0.2055
-   ],
-   "separated": true
-  },
-  {
-   "test": "winpct_r",
-   "a": "openrapm",
-   "b": "xpm",
-   "diff": 0.1779,
-   "interval": [
-    0.0668,
-    0.3265
-   ],
-   "separated": true
-  },
-  {
-   "test": "winpct_r",
-   "a": "openrapm",
-   "b": "xrapm",
-   "diff": 0.0785,
-   "interval": [
-    -0.0078,
-    0.1819
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "pulse",
-   "b": "xpm",
-   "diff": 0.0709,
-   "interval": [
-    0.0156,
-    0.1507
-   ],
-   "separated": true
-  },
-  {
-   "test": "winpct_r",
-   "a": "pulse",
-   "b": "xrapm",
-   "diff": -0.0285,
-   "interval": [
-    -0.0782,
-    0.0261
-   ],
-   "separated": false
-  },
-  {
-   "test": "winpct_r",
-   "a": "xpm",
-   "b": "xrapm",
-   "diff": -0.0994,
-   "interval": [
-    -0.1925,
-    -0.029
-   ],
-   "separated": true
-  },
-  {
    "test": "net_rmse",
    "a": "arc",
    "b": "bpm_bbref",
-   "diff": 1.3572,
+   "diff": 1.3794,
    "interval": [
-    0.09,
-    2.6771
+    0.0946,
+    2.7162
    ],
    "separated": true
   },
@@ -2023,10 +2024,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "danny",
-   "diff": 0.4562,
+   "diff": 0.4618,
    "interval": [
-    -0.0908,
-    0.9278
+    -0.0733,
+    0.9192
    ],
    "separated": false
   },
@@ -2034,10 +2035,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "darko",
-   "diff": 1.2819,
+   "diff": 1.3112,
    "interval": [
-    0.5739,
-    1.9016
+    0.6166,
+    1.9185
    ],
    "separated": true
   },
@@ -2045,10 +2046,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "epm",
-   "diff": 1.575,
+   "diff": 1.6056,
    "interval": [
-    0.8149,
-    2.2713
+    0.8642,
+    2.3008
    ],
    "separated": true
   },
@@ -2056,10 +2057,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "loki",
-   "diff": 0.7285,
+   "diff": 0.7402,
    "interval": [
-    0.4206,
-    1.03
+    0.4326,
+    1.0404
    ],
    "separated": true
   },
@@ -2067,10 +2068,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "openrapm",
-   "diff": 1.4037,
+   "diff": 1.4585,
    "interval": [
-    0.3891,
-    2.4425
+    0.4765,
+    2.4561
    ],
    "separated": true
   },
@@ -2078,10 +2079,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "pulse",
-   "diff": 1.3625,
+   "diff": 1.3958,
    "interval": [
-    0.7242,
-    1.9336
+    0.7615,
+    1.9685
    ],
    "separated": true
   },
@@ -2089,10 +2090,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "xpm",
-   "diff": 1.0341,
+   "diff": 1.0635,
    "interval": [
-    0.359,
-    1.6787
+    0.3959,
+    1.6812
    ],
    "separated": true
   },
@@ -2100,10 +2101,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "xrapm",
-   "diff": 1.4427,
+   "diff": 1.4827,
    "interval": [
-    0.6588,
-    2.156
+    0.6993,
+    2.1968
    ],
    "separated": true
   },
@@ -2111,10 +2112,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "danny",
-   "diff": -0.901,
+   "diff": -0.9175,
    "interval": [
-    -2.102,
-    0.2949
+    -2.1291,
+    0.2642
    ],
    "separated": false
   },
@@ -2122,10 +2123,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "darko",
-   "diff": -0.0753,
+   "diff": -0.0682,
    "interval": [
-    -1.1599,
-    0.9461
+    -1.1462,
+    0.963
    ],
    "separated": false
   },
@@ -2133,10 +2134,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "epm",
-   "diff": 0.2178,
+   "diff": 0.2262,
    "interval": [
-    -0.8422,
-    1.2231
+    -0.8394,
+    1.23
    ],
    "separated": false
   },
@@ -2144,10 +2145,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "loki",
-   "diff": -0.6287,
+   "diff": -0.6392,
    "interval": [
-    -1.912,
-    0.5681
+    -1.9216,
+    0.5736
    ],
    "separated": false
   },
@@ -2155,10 +2156,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "openrapm",
-   "diff": 0.0464,
+   "diff": 0.0791,
    "interval": [
-    -1.0306,
-    1.069
+    -0.9833,
+    1.0625
    ],
    "separated": false
   },
@@ -2166,10 +2167,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "pulse",
-   "diff": 0.0052,
+   "diff": 0.0164,
    "interval": [
-    -1.0457,
-    1.0293
+    -1.0424,
+    1.0351
    ],
    "separated": false
   },
@@ -2177,10 +2178,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": -0.3232,
+   "diff": -0.3159,
    "interval": [
-    -1.4005,
-    0.6965
+    -1.388,
+    0.7247
    ],
    "separated": false
   },
@@ -2188,10 +2189,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "xrapm",
-   "diff": 0.0855,
+   "diff": 0.1033,
    "interval": [
-    -0.8828,
-    0.9688
+    -0.8526,
+    0.9679
    ],
    "separated": false
   },
@@ -2199,10 +2200,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "darko",
-   "diff": 0.8256,
+   "diff": 0.8494,
    "interval": [
-    0.3622,
-    1.2449
+    0.3848,
+    1.2591
    ],
    "separated": true
   },
@@ -2210,10 +2211,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "epm",
-   "diff": 1.1187,
+   "diff": 1.1438,
    "interval": [
-    0.6444,
-    1.5442
+    0.6595,
+    1.5738
    ],
    "separated": true
   },
@@ -2221,10 +2222,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "loki",
-   "diff": 0.2723,
+   "diff": 0.2783,
    "interval": [
-    -0.124,
-    0.7003
+    -0.1065,
+    0.7032
    ],
    "separated": false
   },
@@ -2232,10 +2233,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "openrapm",
-   "diff": 0.9474,
+   "diff": 0.9966,
    "interval": [
-    0.0181,
-    1.8818
+    0.0838,
+    1.8927
    ],
    "separated": true
   },
@@ -2243,10 +2244,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "pulse",
-   "diff": 0.9062,
+   "diff": 0.9339,
    "interval": [
-    0.5399,
-    1.2413
+    0.5675,
+    1.2709
    ],
    "separated": true
   },
@@ -2254,10 +2255,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "xpm",
-   "diff": 0.5778,
+   "diff": 0.6017,
    "interval": [
-    0.0424,
-    1.0844
+    0.0652,
+    1.1052
    ],
    "separated": true
   },
@@ -2265,10 +2266,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "xrapm",
-   "diff": 0.9865,
+   "diff": 1.0209,
    "interval": [
-    0.2964,
-    1.5868
+    0.3564,
+    1.6159
    ],
    "separated": true
   },
@@ -2276,10 +2277,10 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "epm",
-   "diff": 0.2931,
+   "diff": 0.2944,
    "interval": [
-    0.0484,
-    0.5397
+    0.0551,
+    0.5419
    ],
    "separated": true
   },
@@ -2287,10 +2288,10 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "loki",
-   "diff": -0.5534,
+   "diff": -0.5711,
    "interval": [
-    -1.0753,
-    -0.0078
+    -1.0745,
+    -0.0461
    ],
    "separated": true
   },
@@ -2298,10 +2299,10 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "openrapm",
-   "diff": 0.1218,
+   "diff": 0.1473,
    "interval": [
-    -0.6085,
-    0.8623
+    -0.562,
+    0.8669
    ],
    "separated": false
   },
@@ -2309,10 +2310,10 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "pulse",
-   "diff": 0.0806,
+   "diff": 0.0846,
    "interval": [
-    -0.2132,
-    0.35
+    -0.1947,
+    0.3452
    ],
    "separated": false
   },
@@ -2320,472 +2321,472 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "xpm",
-   "diff": -0.2478,
-   "interval": [
-    -0.7459,
-    0.2102
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "darko",
-   "b": "xrapm",
-   "diff": 0.1608,
-   "interval": [
-    -0.3785,
-    0.6222
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "epm",
-   "b": "loki",
-   "diff": -0.8465,
-   "interval": [
-    -1.4355,
-    -0.236
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse",
-   "a": "epm",
-   "b": "openrapm",
-   "diff": -0.1713,
-   "interval": [
-    -0.9311,
-    0.5941
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "epm",
-   "b": "pulse",
-   "diff": -0.2125,
-   "interval": [
-    -0.5059,
-    0.0597
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "epm",
-   "b": "xpm",
-   "diff": -0.5409,
-   "interval": [
-    -1.0832,
-    -0.0572
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse",
-   "a": "epm",
-   "b": "xrapm",
-   "diff": -0.1322,
-   "interval": [
-    -0.6545,
-    0.2627
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "loki",
-   "b": "openrapm",
-   "diff": 0.6751,
-   "interval": [
-    -0.2918,
-    1.6814
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "loki",
-   "b": "pulse",
-   "diff": 0.634,
-   "interval": [
-    0.1721,
-    1.0347
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse",
-   "a": "loki",
-   "b": "xpm",
-   "diff": 0.3056,
-   "interval": [
-    -0.327,
-    0.9087
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "loki",
-   "b": "xrapm",
-   "diff": 0.7142,
-   "interval": [
-    0.068,
-    1.3228
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse",
-   "a": "openrapm",
-   "b": "pulse",
-   "diff": -0.0412,
-   "interval": [
-    -0.8636,
-    0.764
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "openrapm",
-   "b": "xpm",
-   "diff": -0.3696,
-   "interval": [
-    -1.0642,
-    0.3463
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "openrapm",
-   "b": "xrapm",
-   "diff": 0.0391,
-   "interval": [
-    -0.7649,
-    0.8671
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "pulse",
-   "b": "xpm",
-   "diff": -0.3284,
-   "interval": [
-    -0.8273,
-    0.1571
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "pulse",
-   "b": "xrapm",
-   "diff": 0.0803,
-   "interval": [
-    -0.3679,
-    0.4721
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse",
-   "a": "xpm",
-   "b": "xrapm",
-   "diff": 0.4087,
-   "interval": [
-    -0.2471,
-    1.0534
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "bpm_bbref",
-   "diff": 0.7249,
-   "interval": [
-    -0.1104,
-    1.5931
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "danny",
-   "diff": -0.2119,
-   "interval": [
-    -0.6046,
-    0.1826
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "darko",
-   "diff": 0.3233,
-   "interval": [
-    -0.1049,
-    0.7238
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "epm",
-   "diff": 0.6303,
-   "interval": [
-    0.1258,
-    1.1089
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "loki",
-   "diff": 0.0756,
-   "interval": [
-    -0.172,
-    0.3197
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "openrapm",
-   "diff": 0.5186,
-   "interval": [
-    -0.3671,
-    1.3289
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "pulse",
-   "diff": 0.4862,
-   "interval": [
-    0.1143,
-    0.8244
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "xpm",
-   "diff": 0.2569,
-   "interval": [
-    -0.3446,
-    0.8084
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "xrapm",
-   "diff": 0.558,
-   "interval": [
-    -0.0486,
-    1.164
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "danny",
-   "diff": -0.9368,
-   "interval": [
-    -1.8513,
-    0.0057
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "darko",
-   "diff": -0.4015,
-   "interval": [
-    -1.2023,
-    0.4072
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "epm",
-   "diff": -0.0945,
-   "interval": [
-    -0.9088,
-    0.7016
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "loki",
-   "diff": -0.6492,
-   "interval": [
-    -1.5416,
-    0.2558
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "openrapm",
-   "diff": -0.2063,
-   "interval": [
-    -1.0632,
-    0.661
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "pulse",
-   "diff": -0.2386,
-   "interval": [
-    -0.9874,
-    0.508
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "xpm",
-   "diff": -0.468,
-   "interval": [
-    -1.2507,
-    0.3609
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "xrapm",
-   "diff": -0.1668,
-   "interval": [
-    -0.8529,
-    0.4538
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "danny",
-   "b": "darko",
-   "diff": 0.5352,
-   "interval": [
-    0.1542,
-    0.9089
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "danny",
-   "b": "epm",
-   "diff": 0.8422,
-   "interval": [
-    0.4428,
-    1.2356
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "danny",
-   "b": "loki",
-   "diff": 0.2875,
-   "interval": [
-    -0.1235,
-    0.7006
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "danny",
-   "b": "openrapm",
-   "diff": 0.7305,
-   "interval": [
-    -0.1792,
-    1.5502
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "danny",
-   "b": "pulse",
-   "diff": 0.6981,
-   "interval": [
-    0.329,
-    1.0256
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "danny",
-   "b": "xpm",
-   "diff": 0.4688,
-   "interval": [
-    -0.0348,
-    0.9217
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "danny",
-   "b": "xrapm",
-   "diff": 0.7699,
-   "interval": [
-    0.0884,
-    1.4191
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "darko",
-   "b": "epm",
-   "diff": 0.307,
-   "interval": [
-    0.076,
-    0.539
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "darko",
-   "b": "loki",
    "diff": -0.2477,
    "interval": [
-    -0.6327,
-    0.1546
+    -0.7547,
+    0.2261
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "darko",
+   "b": "xrapm",
+   "diff": 0.1715,
+   "interval": [
+    -0.3254,
+    0.5981
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "epm",
+   "b": "loki",
+   "diff": -0.8655,
+   "interval": [
+    -1.4429,
+    -0.2642
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "epm",
+   "b": "openrapm",
+   "diff": -0.1471,
+   "interval": [
+    -0.8851,
+    0.5859
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "epm",
+   "b": "pulse",
+   "diff": -0.2098,
+   "interval": [
+    -0.4951,
+    0.0658
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "epm",
+   "b": "xpm",
+   "diff": -0.5421,
+   "interval": [
+    -1.0891,
+    -0.0457
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "epm",
+   "b": "xrapm",
+   "diff": -0.1229,
+   "interval": [
+    -0.6072,
+    0.2409
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "loki",
+   "b": "openrapm",
+   "diff": 0.7183,
+   "interval": [
+    -0.2234,
+    1.6998
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "loki",
+   "b": "pulse",
+   "diff": 0.6556,
+   "interval": [
+    0.1839,
+    1.0592
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "loki",
+   "b": "xpm",
+   "diff": 0.3233,
+   "interval": [
+    -0.2949,
+    0.9148
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "loki",
+   "b": "xrapm",
+   "diff": 0.7425,
+   "interval": [
+    0.0924,
+    1.3601
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "openrapm",
+   "b": "pulse",
+   "diff": -0.0627,
+   "interval": [
+    -0.8578,
+    0.7215
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "openrapm",
+   "b": "xpm",
+   "diff": -0.395,
+   "interval": [
+    -1.0891,
+    0.3048
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "openrapm",
+   "b": "xrapm",
+   "diff": 0.0242,
+   "interval": [
+    -0.7034,
+    0.7933
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "pulse",
+   "b": "xpm",
+   "diff": -0.3323,
+   "interval": [
+    -0.8459,
+    0.169
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "pulse",
+   "b": "xrapm",
+   "diff": 0.0869,
+   "interval": [
+    -0.3372,
+    0.4613
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "xpm",
+   "b": "xrapm",
+   "diff": 0.4192,
+   "interval": [
+    -0.2261,
+    1.0383
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "bpm_bbref",
+   "diff": 0.7123,
+   "interval": [
+    -0.152,
+    1.593
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "danny",
+   "diff": -0.2123,
+   "interval": [
+    -0.6043,
+    0.166
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "darko",
+   "diff": 0.3401,
+   "interval": [
+    -0.0715,
+    0.729
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "epm",
+   "diff": 0.6515,
+   "interval": [
+    0.1499,
+    1.126
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "loki",
+   "diff": 0.0841,
+   "interval": [
+    -0.1479,
+    0.3147
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "openrapm",
+   "diff": 0.5609,
+   "interval": [
+    -0.3143,
+    1.3579
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "pulse",
+   "diff": 0.5041,
+   "interval": [
+    0.138,
+    0.8343
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "xpm",
+   "diff": 0.279,
+   "interval": [
+    -0.3243,
+    0.8141
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "xrapm",
+   "diff": 0.5895,
+   "interval": [
+    -0.0206,
+    1.1884
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "danny",
+   "diff": -0.9246,
+   "interval": [
+    -1.8315,
+    0.0162
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "darko",
+   "diff": -0.3722,
+   "interval": [
+    -1.1818,
+    0.4347
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "epm",
+   "diff": -0.0609,
+   "interval": [
+    -0.9011,
+    0.7464
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "loki",
+   "diff": -0.6282,
+   "interval": [
+    -1.5413,
+    0.2952
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "openrapm",
+   "diff": -0.1514,
+   "interval": [
+    -0.9951,
+    0.7131
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "pulse",
+   "diff": -0.2082,
+   "interval": [
+    -0.9771,
+    0.543
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "xpm",
+   "diff": -0.4333,
+   "interval": [
+    -1.2278,
+    0.3851
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "xrapm",
+   "diff": -0.1228,
+   "interval": [
+    -0.8293,
+    0.49
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "danny",
+   "b": "darko",
+   "diff": 0.5524,
+   "interval": [
+    0.1675,
+    0.9276
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "danny",
+   "b": "epm",
+   "diff": 0.8638,
+   "interval": [
+    0.4651,
+    1.2623
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "danny",
+   "b": "loki",
+   "diff": 0.2964,
+   "interval": [
+    -0.1061,
+    0.7002
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "danny",
+   "b": "openrapm",
+   "diff": 0.7732,
+   "interval": [
+    -0.1161,
+    1.5648
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "danny",
+   "b": "pulse",
+   "diff": 0.7164,
+   "interval": [
+    0.349,
+    1.0455
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "danny",
+   "b": "xpm",
+   "diff": 0.4913,
+   "interval": [
+    -0.0078,
+    0.9408
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "danny",
+   "b": "xrapm",
+   "diff": 0.8018,
+   "interval": [
+    0.1389,
+    1.4302
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "darko",
+   "b": "epm",
+   "diff": 0.3114,
+   "interval": [
+    0.0838,
+    0.5416
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "darko",
+   "b": "loki",
+   "diff": -0.256,
+   "interval": [
+    -0.6176,
+    0.1337
    ],
    "separated": false
   },
@@ -2793,10 +2794,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "openrapm",
-   "diff": 0.1953,
+   "diff": 0.2208,
    "interval": [
-    -0.5218,
-    0.8802
+    -0.4978,
+    0.8956
    ],
    "separated": false
   },
@@ -2804,10 +2805,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "pulse",
-   "diff": 0.1629,
+   "diff": 0.164,
    "interval": [
-    -0.0841,
-    0.3915
+    -0.0734,
+    0.3888
    ],
    "separated": false
   },
@@ -2815,10 +2816,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "xpm",
-   "diff": -0.0664,
+   "diff": -0.0611,
    "interval": [
-    -0.457,
-    0.3117
+    -0.4608,
+    0.3201
    ],
    "separated": false
   },
@@ -2826,10 +2827,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "xrapm",
-   "diff": 0.2347,
+   "diff": 0.2494,
    "interval": [
-    -0.2873,
-    0.6841
+    -0.2274,
+    0.6673
    ],
    "separated": false
   },
@@ -2837,10 +2838,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "loki",
-   "diff": -0.5547,
+   "diff": -0.5674,
    "interval": [
-    -1.0264,
-    -0.0654
+    -1.023,
+    -0.1012
    ],
    "separated": true
   },
@@ -2848,10 +2849,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "openrapm",
-   "diff": -0.1117,
+   "diff": -0.0906,
    "interval": [
-    -0.8712,
-    0.6338
+    -0.8512,
+    0.6379
    ],
    "separated": false
   },
@@ -2859,10 +2860,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "pulse",
-   "diff": -0.1441,
+   "diff": -0.1473,
    "interval": [
-    -0.423,
-    0.1114
+    -0.4255,
+    0.1122
    ],
    "separated": false
   },
@@ -2870,10 +2871,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "xpm",
-   "diff": -0.3734,
+   "diff": -0.3725,
    "interval": [
-    -0.8134,
-    0.0503
+    -0.8216,
+    0.0524
    ],
    "separated": false
   },
@@ -2881,10 +2882,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "xrapm",
-   "diff": -0.0723,
+   "diff": -0.0619,
    "interval": [
-    -0.5707,
-    0.3129
+    -0.5313,
+    0.3013
    ],
    "separated": false
   },
@@ -2892,10 +2893,10 @@
    "test": "net_rmse_centered",
    "a": "loki",
    "b": "openrapm",
-   "diff": 0.443,
+   "diff": 0.4768,
    "interval": [
-    -0.4036,
-    1.2681
+    -0.3725,
+    1.2877
    ],
    "separated": false
   },
@@ -2903,10 +2904,10 @@
    "test": "net_rmse_centered",
    "a": "loki",
    "b": "pulse",
-   "diff": 0.4106,
+   "diff": 0.4201,
    "interval": [
-    0.0391,
-    0.7306
+    0.0601,
+    0.7338
    ],
    "separated": true
   },
@@ -2914,10 +2915,10 @@
    "test": "net_rmse_centered",
    "a": "loki",
    "b": "xpm",
-   "diff": 0.1812,
+   "diff": 0.1949,
    "interval": [
-    -0.3951,
-    0.7331
+    -0.385,
+    0.7313
    ],
    "separated": false
   },
@@ -2925,10 +2926,10 @@
    "test": "net_rmse_centered",
    "a": "loki",
    "b": "xrapm",
-   "diff": 0.4824,
+   "diff": 0.5055,
    "interval": [
-    -0.1275,
-    1.0471
+    -0.1001,
+    1.072
    ],
    "separated": false
   },
@@ -2936,10 +2937,10 @@
    "test": "net_rmse_centered",
    "a": "openrapm",
    "b": "pulse",
-   "diff": -0.0324,
+   "diff": -0.0568,
    "interval": [
-    -0.7935,
-    0.7437
+    -0.8066,
+    0.7166
    ],
    "separated": false
   },
@@ -2947,10 +2948,10 @@
    "test": "net_rmse_centered",
    "a": "openrapm",
    "b": "xpm",
-   "diff": -0.2617,
+   "diff": -0.2819,
    "interval": [
-    -0.7819,
-    0.2942
+    -0.8001,
+    0.2633
    ],
    "separated": false
   },
@@ -2958,10 +2959,10 @@
    "test": "net_rmse_centered",
    "a": "openrapm",
    "b": "xrapm",
-   "diff": 0.0394,
+   "diff": 0.0286,
    "interval": [
-    -0.7905,
-    0.857
+    -0.7808,
+    0.8022
    ],
    "separated": false
   },
@@ -2969,10 +2970,10 @@
    "test": "net_rmse_centered",
    "a": "pulse",
    "b": "xpm",
-   "diff": -0.2293,
+   "diff": -0.2252,
    "interval": [
-    -0.6848,
-    0.2239
+    -0.6854,
+    0.2259
    ],
    "separated": false
   },
@@ -2980,10 +2981,10 @@
    "test": "net_rmse_centered",
    "a": "pulse",
    "b": "xrapm",
-   "diff": 0.0718,
+   "diff": 0.0854,
    "interval": [
-    -0.3775,
-    0.4799
+    -0.3446,
+    0.477
    ],
    "separated": false
   },
@@ -2991,10 +2992,10 @@
    "test": "net_rmse_centered",
    "a": "xpm",
    "b": "xrapm",
-   "diff": 0.3011,
+   "diff": 0.3106,
    "interval": [
-    -0.3325,
-    0.9183
+    -0.3032,
+    0.9149
    ],
    "separated": false
   }
