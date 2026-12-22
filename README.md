@@ -41,8 +41,8 @@ changes meaning between versions (from 2.0.0, `net_rmse` is the raw error and `n
 - 2026-12-22: PHAPM (LUMA's predictive time-decay HAPM) joins with a since-joined table, saved each morning from
   2026-12-22.
 - 2026-12-22: the daily pulls also save offense and defense ratings where the maker publishes them. Not scored yet.
-- 2026-12-21: since-joined tables for metrics that join mid-season, scored on the games after they joined: EPOCH XPM
-  projection from 2026-11-06, PRISM from 2026-12-21.
+- 2026-12-21: late entries, for metrics that join mid-season, each scored on the games after it joined, next to the
+  board it joins: EPOCH XPM projection (preseason board) from 2026-11-06, PRISM from 2026-12-21.
 - 2026-12-19: DARKO's pull failed on 2026-12-17 and 2026-12-18 after a site change. Those days' games are left off the
   dynamic board.
 - 2026-12-16: LEBRON leaves the dynamic board. The daily pull had saved its 2025-26 final instead of its 2026-27 values.

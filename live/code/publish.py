@@ -108,6 +108,7 @@ def main(board="frozen", *flags):
                 else:
                     (OUT / f"{stem}.json").unlink(missing_ok=True)     # never leave a table from an older run
             index.append({"id": k, "name": late[k]["name"], "maker": late[k]["maker"], "kind": late[k]["kind"],
+                          "board": late[k].get("board", "dynamic"), "url": late[k].get("url"),
                           "joined_utc": late[k]["joined_utc"],
                           "views": {v: f"live/results/{late_views(k)[v][0]}.json" for v in done}})
             if not done:
@@ -149,7 +150,10 @@ def publish(board, view, stem, rules, history_only=False, late_id=None):
         cg = games
         late = json.loads((SNAPSHOTS / "late.json").read_text(encoding="utf-8"))["metrics"][late_id]
         latest = json.loads(sorted((SNAPSHOTS / "daily").glob("*.json"))[-1].read_text())
-        info = {k: {**v, "label": v["status"]} for k, v in latest["metrics"].items()}
+        if late.get("board") == "preseason":       # the other rows are the preseason files: their labels and links
+            info = dict(json.loads((SNAPSHOTS / "preseason.json").read_text())["metrics"])
+        else:
+            info = {k: {**v, "label": v["status"]} for k, v in latest["metrics"].items()}
         info[late_id] = {**late, "rows": late.get("rows") or (info.get(late["daily_key"]) or {}).get("rows"),
                          "sha256": late.get("sha256") or (info.get(late["daily_key"]) or {}).get("sha256")}
         METRICS.setdefault(late_id, (late["name"], late["maker"], late["url"]))
@@ -157,11 +161,13 @@ def publish(board, view, stem, rules, history_only=False, late_id=None):
         snap_meta = {"late": "live/snapshots/late.json", "late_id": late_id, "joined_utc": late["joined_utc"],
                      "files": "live/snapshots/daily/<date>.json", "latest": latest["date"],
                      "days": run["meta"]["snapshot_days"], "excluded_games": run["meta"]["excluded_games"]}
+        pre = late.get("board") == "preseason"
         how = ("uses one ratings file, saved when it joined, for every game" if late["kind"] == "fixed" else
                "uses its ratings as published on the morning of each game day, like the other metrics")
-        title = (f"{late['name']} ({late['maker']}) joined the live track on {joined:%B} {joined.day}, {joined.year}, after "
-                 f"the dynamic board started. This table has only the games that tipped off after it joined. "
-                 f"{late['name']} {how}. Every other metric uses its ratings as saved each morning, as on the dynamic board.")
+        title = (f"Late entry: {late['name']} ({late['maker']}) joined on {joined:%B} {joined.day}, {joined.year}. This table "
+                 f"has only the games that tipped off after it joined. {late['name']} {how}. "
+                 + ("Every other metric uses its ratings from before opening night, as on the preseason board." if pre else
+                    "Every other metric uses its ratings as saved each morning, as on the dynamic board."))
     else:
         run = json.loads((run_dir / "results.json").read_text())
         cons = run
@@ -191,7 +197,7 @@ def publish(board, view, stem, rules, history_only=False, late_id=None):
     for k in sorted(ranked, key=lambda k: cen["rows"][k]["value"]):        # primary test: net error, centered
         m, s = run["metrics"][k], info[k]
         nm, maker, url = METRICS[k]
-        url = PRESEASON_LINK.get(k, url) if board == "frozen" else url
+        url = PRESEASON_LINK.get(k, url) if board == "frozen" or (late_id and late.get("board") == "preseason") else url
         metrics.append({"id": k, "name": nm, "maker": maker, "url": url, "ours": k in OURS,
                         "label": s["label"], "source": s.get("source"), "sha256": s.get("sha256"), "players": s.get("rows"),
                         **({"as_of": s["as_of"]} if "as_of" in s else {}),
@@ -228,8 +234,9 @@ def publish(board, view, stem, rules, history_only=False, late_id=None):
         "snapshot": snap_meta,
         "labels": ({"archived": "published by the maker before opening night, with a public date (archive snapshot, release or commit)",
                     "saved": "copied before opening night, with no public record of the date",
-                    "backfill": "taken later from the maker's view of a past date, which shows its current model"}
-                   if board == "frozen" else
+                    "backfill": "taken later from the maker's view of a past date, which shows its current model",
+                    **({"joined": "the late entry's file, fingerprinted in a commit on the day it joined"} if board == "late" else {})}
+                   if board == "frozen" or (board == "late" and late.get("board") == "preseason") else
                    {"pulled": "new ratings saved from the maker's site that morning",
                     "carried": "no new ratings published, so the most recent saved ratings are used",
                     "empty": "the ratings could not be saved that morning, so that day's games are left out for every metric",

@@ -10,7 +10,9 @@ with the late metric added as one more ranked row. Same scorer (daily_score.scor
 counts only if every ranked metric, the late one included, has a value saved before its tip-off), same two views, same
 tests. The dynamic board itself is not changed: the late metric is still left out of it (paths.DAILY_PENDING).
 
-Two kinds of late metric (late.json "kind"):
+Which board a late metric joins (late.json "board"): "preseason" (a preseason forecast: scored next to every
+preseason-board metric's frozen file) or "dynamic" (scored next to every dynamic-board metric's ratings as saved each
+morning). Two kinds of late metric (late.json "kind"):
   fixed   one file saved once (a preseason projection), fingerprinted in late.json: <HIB_RATINGS>/late/<id>.csv, used
           unchanged for every game after joined_utc
   daily   saved each morning with the others (live/snapshots/daily/<date>.json, key daily_key); joined_utc is the first
@@ -27,7 +29,7 @@ import sys
 import pandas as pd
 
 from daily_score import load_snapshots, score_board, sha256
-from paths import DAILY_DROPPED, DAILY_PENDING, RATINGS, RUNS, SNAPSHOTS, VIEWS
+from paths import DAILY_DROPPED, DAILY_PENDING, DATA, FROZEN_DROPPED, RATINGS, RUNS, SEASON, SNAPSHOTS, VIEWS
 
 
 def late_metrics():
@@ -50,6 +52,10 @@ def main():
     if args.through:
         base = {d: v for d, v in base.items() if d <= args.through}
     pending_keys = {e.get("daily_key", k) for k, e in late.items()} | set(DAILY_PENDING)
+    pre_man = json.loads((SNAPSHOTS / "preseason.json").read_text())
+    pre_keys = [m for m in pre_man["metrics"] if m not in FROZEN_DROPPED]
+    pre_saved = pd.Timestamp(pre_man["saved_at_utc"])
+    game_days = sorted(pd.read_csv(DATA / f"games_{SEASON}.csv").date.unique())
     for k in ids:
         e = late[k]
         joined = pd.Timestamp(e["joined_utc"])
@@ -61,8 +67,25 @@ def main():
             if not f.exists() or sha256(f) != e["sha256"]:
                 sys.exit(f"{f} is missing or does not match its fingerprint in late.json")
             ratings = pd.read_csv(f).set_index("nba_id").rating
+        first_day = joined.tz_convert("America/New_York").strftime("%Y-%m-%d")
+        if e.get("board") == "preseason":         # every preseason-board metric at its frozen file, the late one added
+            if e["kind"] != "fixed":
+                sys.exit(f"{k}: a preseason late entry must be a fixed file")
+            pre = {}
+            for m in pre_keys:
+                f = RATINGS / "preseason" / f"{m}.csv"
+                if not f.exists() or sha256(f) != pre_man["metrics"][m]["sha256"]:
+                    sys.exit(f"{f} is missing or does not match its published fingerprint")
+                pre[m] = pd.read_csv(f).set_index("nba_id").rating
+            snaps = {d: {**{m: (pre[m], pre_saved, "archived") for m in pre_keys}, k: (ratings, joined, "saved")}
+                     for d in game_days if d >= first_day and (not args.through or d <= args.through)}
+            try:
+                score_board(snaps, sorted(pre_keys) + [k], stems(k), args.through, board="late", after=joined)
+            except SystemExit as x:
+                print(f"late {k}: {x}")
+            continue
         for day, entries in base.items():
-            if day < joined.tz_convert("America/New_York").strftime("%Y-%m-%d"):
+            if day < first_day:
                 continue
             entries = {m: v for m, v in entries.items() if m not in pending_keys}
             if e["kind"] == "fixed":

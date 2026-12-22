@@ -93,10 +93,10 @@ Made after 298 games on the dynamic board.
 
 Made after 325 games on the dynamic board.
 
-- A metric that joins the live track after the dynamic board started gets its own table, under the dynamic board. The
-  table has only the games that tip off after the metric joined (`joined_utc` in `live/snapshots/late.json`), and
-  scores the new metric next to every dynamic-board metric on those same games, with the same harness, rules, views and
-  tests. A game counts only when every metric in the table, the new one included, has a value saved before tip-off.
+- A metric that joins the live track after the dynamic board started gets its own table (a late entry), under the
+  board it joins: a preseason forecast under the preseason board, next to every metric's preseason file; an updating
+  metric under the dynamic board, next to every metric's morning ratings. The table has only the games that tip off
+  after the metric joined (`joined_utc` in `live/snapshots/late.json`), with the same harness, rules, views and tests. A game counts only when every metric in the table, the new one included, has a value saved before tip-off.
 - Two kinds of joining metric. A fixed file (a preseason projection) is fingerprinted in `late.json` when it is
   received, and that commit is its proof of time; the same file is used for every game after it. A daily metric is
   saved each morning with the others (`live/snapshots/daily/<date>.json`); it joins with the first morning it is saved.

@@ -213,6 +213,7 @@ def live_board(docs):
                 + "</ul>")
     body.append("<p><b>Labels</b></p><ul>" + "".join(f"<li>{escape(k)}: {escape(v)}</li>" for k, v in d["labels"].items())
                 + "</ul>")
+    body.append("<p>Minutes: each team rating uses the minutes each player actually played, the same for every metric, so the differences between metrics come only from their ratings. With each player's average minutes in his team's earlier games instead (known before tip-off), the average miss on game margins falls by 0.07 to 0.15 points per game, out of about 13.5, and the order of the metrics barely changes (rank correlation .84 to .95).</p>")
     body.append('<p>Sources for the tests: game margins and team net error follow <a href="https://dunksandthrees.com/blog/'
                 'metric-comparison">Taylor Snarr\'s 2020 metric comparison</a>; team win % r is <a href="https://x.com/'
                 'knarsu3/status/1763321501766627328">Krishna Narsu\'s 2024 test</a>; the 250-minute cutoff is <a href="'
@@ -276,26 +277,32 @@ def retro(est, full):
         switch("retro", [("full", retro_table(full)), ("established", retro_table(est))])])
 
 
-def late_boards(late):
+def late_boards(late, board):
     """The since-joined tables, under the dynamic board: one tab per metric that joined after the dynamic board started
     (live/results/late.json, written by publish.py late). Tabs are radio buttons + CSS, so they work without JavaScript;
     the first metric with games is open by default."""
-    if not late or not late.get("tables"):
+    tables = [t for t in (late or {}).get("tables", []) if t.get("board", "dynamic") == board]
+    if not tables:
         return ""
     tabs, panels, css = [], [], []
-    first = next((t["id"] for t in late["tables"] if t["views"]), late["tables"][0]["id"])
-    for t in late["tables"]:
+    first = next((t["id"] for t in tables if t["views"]), tables[0]["id"])
+    other = "preseason-board" if board == "preseason" else "dynamic-board"
+    b3 = board[:3]
+    for t in tables:
         k = t["id"]
+        kk = f"{b3}-{k}"
         joined = datetime.datetime.fromisoformat(t["joined_utc"]).astimezone(datetime.timezone(datetime.timedelta(hours=-5)))
         when = f"{joined:%B} {joined.day}, {joined.year}"
         docs = {v: json.loads((RESULTS / f).read_text(encoding="utf-8")) for v, f in
                 ((v, p.rsplit("/", 1)[1]) for v, p in t["views"].items()) if (RESULTS / f).exists()}
         nm = escape(t["name"])
-        tabs.append((k, f'<label for="lt-{k}">{nm}</label>'))
-        css.append(f"#lt-{k}:checked ~ .lp-{k} {{ display: block; }} "
-                   f"#lt-{k}:checked ~ .late-tabs label[for=\"lt-{k}\"] {{ color: var(--fg); font-weight: bold; border-bottom-color: var(--fg); }}")
-        h = [f'<p class="line">{escape(t["maker"])}, joined {when}. This table covers only the games that tipped off '
-             f'after {nm} joined, and scores every dynamic-board metric on those same games.</p>']
+        tabs.append((k, f'<label for="lt-{kk}">{nm}</label>'))
+        css.append(f"#lt-{kk}:checked ~ .lp-{kk} {{ display: block; }} "
+                   f"#lt-{kk}:checked ~ .late-tabs label[for=\"lt-{kk}\"] {{ color: var(--fg); font-weight: bold; border-bottom-color: var(--fg); }}")
+        link = f'<a href="{escape(t["url"])}">{nm}</a>' if t.get("url") else nm
+        h = [f'<p class="joined">Joined {when}</p>',
+             f'<p class="line">Only games that tipped off after {link} joined. Every {other} metric is scored on the '
+             'same games.</p>']
         if not docs:
             h.append('<p class="meta">No games yet.</p>')
         else:
@@ -303,16 +310,17 @@ def late_boards(late):
             d = docs[views[0]]
             h += [f'<p class="meta"><b>{d["games"]} games</b>, {day(d["first_game"])} to {day(d["scored_through"])}</p>',
                   f'<p class="early">{escape(d["net_error_note"])}</p>' if d.get("early") else "",
-                  drawer(f"<p>{escape(d['title'])}</p><p>The columns, views and labels are the same as on the dynamic "
+                  drawer(f"<p>{escape(d['title'])}</p><p>The columns, views and labels are the same as on the {board} "
                          "board above. A game counts only when every metric in the table, the new one included, has "
                          f"ratings saved before tip-off.</p><p>Data: "
                          + ", ".join(f'<a href="{escape(p)}">{escape(p.rsplit("/", 1)[1])}</a>' for p in t["views"].values())
                          + "</p>"),
                   switch(f"late-{k}", [(v, live_table(docs[v], False)) for v in views])]
-        panels.append(f'<div class="late-panel lp-{k}" id="late-{k}">\n' + "\n".join(x for x in h if x) + "\n</div>")
-    inputs = "".join(f'<input type="radio" name="late" id="lt-{k}"{" checked" if k == first else ""}>' for k, _ in tabs)
+        panels.append(f'<div class="late-panel lp-{kk}" id="late-{k}">\n' + "\n".join(x for x in h if x) + "\n</div>")
+    inputs = "".join(f'<input type="radio" name="late-{board}" id="lt-{b3}-{k}"{" checked" if k == first else ""}>'
+                     for k, _ in tabs)
     return ("<style>" + " ".join(css) + "</style>\n"
-            + f'<div class="late" id="joined-later">{inputs}\n<p class="late-tabs">' + " ".join(l for _, l in tabs) + "</p>\n"
+            + f'<div class="late" id="late-{board}"><h3>Late entries</h3>{inputs}\n<p class="late-tabs">' + " ".join(l for _, l in tabs) + "</p>\n"
             + "\n".join(panels) + "\n</div>")
 
 
@@ -326,9 +334,11 @@ def main():
     frozen, daily = boards["frozen"]["full"] or boards["frozen"]["established"], boards["daily"]["full"]
     est, full = load(REPO / "launch" / "established-players.json"), load(REPO / "launch" / "full-forecast.json")
     empty = lambda b: f'<p class="line">{LINE[b]}</p><p class="meta">No games yet.</p>' + drawer(WHAT)   # noqa: E731
-    parts = [section("live", "2026-27 preseason", live_board(boards["frozen"]) if frozen else empty("frozen")),
+    late = load(RESULTS / "late.json")
+    parts = [section("live", "2026-27 preseason", (live_board(boards["frozen"]) if frozen else empty("frozen"))
+                     + "\n" + late_boards(late, "preseason")),
              section("daily", "2026-27 dynamic", (live_board(boards["daily"]) if daily else empty("daily"))
-                     + "\n" + late_boards(load(RESULTS / "late.json"))),
+                     + "\n" + late_boards(late, "dynamic")),
              section("retro", f"Retro {full['meta']['seasons'][0]} to {full['meta']['seasons'][-1]}", retro(est, full))]
     desc = ("Open benchmark for NBA impact metrics (EPM, DARKO, LEBRON, BPM, xRAPM, OpenRAPM, LOKI and more), computed on "
             "2026-27 games played after each metric's ratings were saved."
