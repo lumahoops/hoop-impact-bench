@@ -6,9 +6,12 @@
 Uses only what is in the repo (live/data, live/reference, live/snapshots, live/code/eval_v1.1.0.py) plus the ratings files, which are
 not published (each must match its fingerprint in live/snapshots/, or the run stops):
   <HIB_RATINGS>/preseason/<metric>.csv        the frozen board
-  <HIB_RATINGS>/daily/<date>/<metric>.csv     the daily board (one folder per snapshot day)
-Scores both boards, both views, in a temporary folder with the release harness and compares every published number in
-live/results/<stem>.json, <stem>_games.csv and <stem>_picks.csv (frozen, frozen_full, daily, daily_established). Only updated_utc and repo_commit may differ (they record when and
+  <HIB_RATINGS>/daily/<date>/<metric>.csv     the daily board (one folder per snapshot day); entries labeled backfill
+                                              are checked against their fingerprints like any other
+  <HIB_RATINGS>/late/<id>.csv                 a since-joined metric saved once (kind fixed in live/snapshots/late.json)
+Scores every board, both views, in a temporary folder with the release harness and compares every published number in
+live/results/<stem>.json, <stem>_games.csv and <stem>_picks.csv (frozen, frozen_full, daily, daily_established, and
+late_<id>, late_<id>_established for each since-joined table in live/results/late.json). Only updated_utc and repo_commit may differ (they record when and
 from which commit a run was made). Exit code 0 = reproduced.
 """
 import json
@@ -40,10 +43,16 @@ def diff(a, b, path=""):
 
 def main():
     boards = [b for b in ("frozen", "daily") if (LIVE / "results" / f"{b}.json").exists()]
+    late = LIVE / "results" / "late.json"
+    if late.exists():                         # since-joined tables (from 2026-12-21)
+        STEMS["late"] = [p.rsplit("/", 1)[1][:-5] for t in json.loads(late.read_text(encoding="utf-8"))["tables"]
+                         for p in t["views"].values()]
+        boards.append("late")
     ok = True
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, HIB_WORK=str(Path(tmp) / "work"), HIB_RESULTS=str(Path(tmp) / "results"))
-        steps = {"frozen": [["score.py"], ["publish.py", "frozen"]], "daily": [["daily_score.py"], ["publish.py", "daily"]]}
+        steps = {"frozen": [["score.py"], ["publish.py", "frozen"]], "daily": [["daily_score.py"], ["publish.py", "daily"]],
+                 "late": [["late_score.py"], ["publish.py", "late"]]}
         for board in boards:
             for step in steps[board]:
                 r = subprocess.run([sys.executable, str(HERE / step[0]), *step[1:]], env=env, capture_output=True, text=True)
