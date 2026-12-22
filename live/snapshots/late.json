@@ -47,10 +47,12 @@
    "label": "pulled",
    "kind": "daily",
    "daily_key": "phapm",
-   "source": "PHAPM (predictive time-decay HAPM), spec frozen 2026-12-19 (cdxtest commit bebd567) before its forward test; scored from the 2026-12-20 games. 2026-12-20 from the HAPM site's history (backfill), 2026-12-21 from the HAPM site's commit before that day's games (archived), saved each morning by the daily job from 2026-12-22",
+   "source": "PHAPM (predictive time-decay HAPM), spec frozen 2026-12-19 (cdxtest commit bebd567). Joined with the 2026-12-20 games; 2026-10-31 to 2026-12-20 recomputed with the frozen code (backfill), 2026-12-21 from the HAPM site's commit before that day's games (archived), saved each morning by the daily job from 2026-12-22",
    "joined_utc": "2026-12-20T05:00:00+00:00",
    "scored_from": "games that tip off after joined_utc, each using that morning's saved file",
-   "board": "dynamic"
+   "board": "dynamic",
+   "scored_from_utc": "2026-10-31T04:00:00+00:00",
+   "backfill_note": "Games before December 20, 2026 use PHAPM values recomputed later with the code frozen on December 19, labeled backfill. PHAPM was fit on the 1997-98 to 2025-26 seasons only; no 2026-27 game was used to fit it."
   }
  }
 }

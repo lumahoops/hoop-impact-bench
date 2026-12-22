@@ -109,7 +109,8 @@ def main(board="frozen", *flags):
                     (OUT / f"{stem}.json").unlink(missing_ok=True)     # never leave a table from an older run
             index.append({"id": k, "name": late[k]["name"], "maker": late[k]["maker"], "kind": late[k]["kind"],
                           "board": late[k].get("board", "dynamic"), "url": late[k].get("url"),
-                          "joined_utc": late[k]["joined_utc"],
+                          "joined_utc": late[k]["joined_utc"], "scored_from_utc": late[k].get("scored_from_utc"),
+                          "backfill_note": late[k].get("backfill_note"),
                           "views": {v: f"live/results/{late_views(k)[v][0]}.json" for v in done}})
             if not done:
                 print(f"live/results: {k} has no games since it joined; no table yet")
@@ -165,7 +166,9 @@ def publish(board, view, stem, rules, history_only=False, late_id=None):
         how = ("uses one ratings file, saved when it joined, for every game" if late["kind"] == "fixed" else
                "uses its ratings as published on the morning of each game day, like the other metrics")
         title = (f"Late entry: {late['name']} ({late['maker']}) joined on {joined:%B} {joined.day}, {joined.year}. This table "
-                 f"has only the games that tipped off after it joined. {late['name']} {how}. "
+                 + ("has the games from the start of the dynamic board. " + late["backfill_note"] + " "
+                    if late.get("backfill_note") else "has only the games that tipped off after it joined. ")
+                 + f"{late['name']} {how}. "
                  + ("Every other metric uses its ratings from before opening night, as on the preseason board." if pre else
                     "Every other metric uses its ratings as saved each morning, as on the dynamic board."))
     else:

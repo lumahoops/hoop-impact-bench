@@ -301,8 +301,10 @@ def late_boards(late, board):
                    f"#lt-{kk}:checked ~ .late-tabs label[for=\"lt-{kk}\"] {{ color: var(--fg); font-weight: bold; border-bottom-color: var(--fg); }}")
         link = f'<a href="{escape(t["url"])}">{nm}</a>' if t.get("url") else nm
         h = [f'<p class="joined">Joined {when}</p>',
-             f'<p class="line">Only games that tipped off after {link} joined. Every {other} metric is scored on the '
-             'same games.</p>']
+             (f'<p class="line">{link}: games from {day(t["scored_from_utc"])}. {escape(t["backfill_note"])} Every {other} '
+              'metric is scored on the same games.</p>' if t.get("backfill_note") else
+              f'<p class="line">Only games that tipped off after {link} joined. Every {other} metric is scored on the '
+              'same games.</p>')]
         if not docs:
             h.append('<p class="meta">No games yet.</p>')
         else:

@@ -58,7 +58,7 @@ def main():
     game_days = sorted(pd.read_csv(DATA / f"games_{SEASON}.csv").date.unique())
     for k in ids:
         e = late[k]
-        joined = pd.Timestamp(e["joined_utc"])
+        joined = pd.Timestamp(e.get("scored_from_utc", e["joined_utc"]))   # scored_from: earlier days, labeled backfill
         for s in stems(k).values():
             shutil.rmtree(RUNS / s, ignore_errors=True)       # no stale table if this metric has no games yet
         snaps = {}
