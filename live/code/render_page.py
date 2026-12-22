@@ -267,34 +267,43 @@ def retro(est, full):
 
 
 def late_boards(late):
-    """The since-joined tables, under the dynamic board: one per metric that joined after the dynamic board started
-    (live/results/late.json, written by publish.py late)."""
+    """The since-joined tables, under the dynamic board: one tab per metric that joined after the dynamic board started
+    (live/results/late.json, written by publish.py late). Tabs are radio buttons + CSS, so they work without JavaScript;
+    the first metric with games is open by default."""
     if not late or not late.get("tables"):
         return ""
-    h = []
+    tabs, panels, css = [], [], []
+    first = next((t["id"] for t in late["tables"] if t["views"]), late["tables"][0]["id"])
     for t in late["tables"]:
+        k = t["id"]
         joined = datetime.datetime.fromisoformat(t["joined_utc"]).astimezone(datetime.timezone(datetime.timedelta(hours=-5)))
         when = f"{joined:%B} {joined.day}, {joined.year}"
         docs = {v: json.loads((RESULTS / f).read_text(encoding="utf-8")) for v, f in
                 ((v, p.rsplit("/", 1)[1]) for v, p in t["views"].items()) if (RESULTS / f).exists()}
         nm = escape(t["name"])
-        h += [f'<h3 id="late-{t["id"]}">{nm}</h3>',
-              f'<p class="line">{escape(t["maker"])}, joined {when}. This table covers only the games that tipped off '
-              f'after {nm} joined, and scores every dynamic-board metric on those same games.</p>']
+        tabs.append((k, f'<label for="lt-{k}">{nm}</label>'))
+        css.append(f"#lt-{k}:checked ~ .lp-{k} {{ display: block; }} "
+                   f"#lt-{k}:checked ~ .late-tabs label[for=\"lt-{k}\"] {{ color: var(--fg); font-weight: bold; border-bottom-color: var(--fg); }}")
+        h = [f'<p class="line">{escape(t["maker"])}, joined {when}. This table covers only the games that tipped off '
+             f'after {nm} joined, and scores every dynamic-board metric on those same games.</p>']
         if not docs:
             h.append('<p class="meta">No games yet.</p>')
-            continue
-        views = [v for v in ORDER if docs.get(v)]
-        d = docs[views[0]]
-        h += [f'<p class="meta"><b>{d["games"]} games</b>, {day(d["first_game"])} to {day(d["scored_through"])}</p>',
-              f'<p class="early">{escape(d["net_error_note"])}</p>' if d.get("early") else "",
-              drawer(f"<p>{escape(d['title'])}</p><p>The columns, views and labels are the same as on the dynamic "
-                     "board above. A game counts only when every metric in the table, the new one included, has "
-                     f"ratings saved before tip-off.</p><p>Data: "
-                     + ", ".join(f'<a href="{escape(p)}">{escape(p.rsplit("/", 1)[1])}</a>' for p in t["views"].values())
-                     + "</p>"),
-              switch(f"late-{t['id']}", [(v, live_table(docs[v], False)) for v in views])]
-    return "\n".join(x for x in h if x)
+        else:
+            views = [v for v in ORDER if docs.get(v)]
+            d = docs[views[0]]
+            h += [f'<p class="meta"><b>{d["games"]} games</b>, {day(d["first_game"])} to {day(d["scored_through"])}</p>',
+                  f'<p class="early">{escape(d["net_error_note"])}</p>' if d.get("early") else "",
+                  drawer(f"<p>{escape(d['title'])}</p><p>The columns, views and labels are the same as on the dynamic "
+                         "board above. A game counts only when every metric in the table, the new one included, has "
+                         f"ratings saved before tip-off.</p><p>Data: "
+                         + ", ".join(f'<a href="{escape(p)}">{escape(p.rsplit("/", 1)[1])}</a>' for p in t["views"].values())
+                         + "</p>"),
+                  switch(f"late-{k}", [(v, live_table(docs[v], False)) for v in views])]
+        panels.append(f'<div class="late-panel lp-{k}" id="late-{k}">\n' + "\n".join(x for x in h if x) + "\n</div>")
+    inputs = "".join(f'<input type="radio" name="late" id="lt-{k}"{" checked" if k == first else ""}>' for k, _ in tabs)
+    return ("<style>" + " ".join(css) + "</style>\n"
+            + f'<div class="late" id="joined-later">{inputs}\n<p class="late-tabs">' + " ".join(l for _, l in tabs) + "</p>\n"
+            + "\n".join(panels) + "\n</div>")
 
 
 def section(tab, title, body):
