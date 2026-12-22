@@ -10,7 +10,7 @@
   "established": "live/results/late_epoch_apex_established.json"
  },
  "season": "2026-27",
- "title": "EPOCH Daily APEX (EPOCH Basketball) joined the live track on November 6, 2026, after the dynamic board started. This table has only the games that tipped off after it joined. EPOCH Daily APEX uses its ratings as published on the morning of each game day, like the other metrics. Every other metric uses its ratings as saved each morning, as on the dynamic board.",
+ "title": "Late entry: EPOCH Daily APEX (EPOCH Basketball) joined on November 6, 2026. This table has only the games that tipped off after it joined. EPOCH Daily APEX uses its ratings as published on the morning of each game day, like the other metrics. Every other metric uses its ratings as saved each morning, as on the dynamic board.",
  "rule_note": "A player with fewer than 250 minutes in 2025-26, including every rookie, counts as -2.0 for every metric (Taylor Snarr's 2020 rule), and so does a player the metric does not rate.",
  "scored_through": "2026-12-20",
  "first_game": "2026-11-06",
@@ -19,7 +19,7 @@
   "min": 17,
   "max": 21
  },
- "updated_utc": "2026-12-22T07:13:21+00:00",
+ "updated_utc": "2026-12-22T07:36:08+00:00",
  "primary_test": "net_rmse_centered",
  "net_error_shown": true,
  "early": true,
@@ -32,7 +32,7 @@
  "confidence": 0.9,
  "resamples": 2000,
  "harness_sha256": "cfde3f922e88298361c51bf293b959e8a93626fde51fe4db2c7bedc2f5d11b4a",
- "repo_commit": "c754a53893d83a0aec82b219350d1ceb9b81e1c7",
+ "repo_commit": "e1faceb4fc449a335359d210446439a2be01172c",
  "snapshot": {
   "late": "live/snapshots/late.json",
   "late_id": "epoch_apex",
@@ -177,7 +177,8 @@
   "winpct_r": "Win % r: the correlation between team ratings and team winning percentage",
   "net_rmse": "Net error, raw: the average miss, in points per 100 possessions, between team ratings at face value and opponent-adjusted team margins",
   "net_rmse_centered": "Net error (the ranking test): the same miss after each metric's team ratings are shifted so its average team is 0, like the adjusted margins",
-  "offset": "The metric's average team rating, points per 100; raw net error squared = net error squared + offset squared"
+  "offset": "The metric's average team rating, points per 100; raw net error squared = net error squared + offset squared",
+  "p_best": "P(best): the share of the resamples of the games in which the metric has the lowest net error; it adds up to 1 across the ranked metrics"
  },
  "metrics": [
   {
@@ -240,7 +241,8 @@
      "rank": [
       1,
       6
-     ]
+     ],
+     "p_best": 0.3295
     }
    }
   },
@@ -303,7 +305,8 @@
      "rank": [
       1,
       5
-     ]
+     ],
+     "p_best": 0.0655
     }
    }
   },
@@ -367,7 +370,8 @@
      "rank": [
       1,
       10
-     ]
+     ],
+     "p_best": 0.3525
     }
    }
   },
@@ -431,7 +435,8 @@
      "rank": [
       1,
       8
-     ]
+     ],
+     "p_best": 0.12
     }
    }
   },
@@ -495,7 +500,8 @@
      "rank": [
       3,
       7
-     ]
+     ],
+     "p_best": 0.005
     }
    }
   },
@@ -559,7 +565,8 @@
      "rank": [
       2,
       9
-     ]
+     ],
+     "p_best": 0.015
     }
    }
   },
@@ -623,7 +630,8 @@
      "rank": [
       1,
       11
-     ]
+     ],
+     "p_best": 0.1125
     }
    }
   },
@@ -687,7 +695,8 @@
      "rank": [
       5,
       9
-     ]
+     ],
+     "p_best": 0.0
     }
    }
   },
@@ -751,7 +760,8 @@
      "rank": [
       6,
       11
-     ]
+     ],
+     "p_best": 0.0
     }
    }
   },
@@ -815,7 +825,8 @@
      "rank": [
       8,
       11
-     ]
+     ],
+     "p_best": 0.0
     }
    }
   },
@@ -879,7 +890,8 @@
      "rank": [
       8,
       11
-     ]
+     ],
+     "p_best": 0.0
     }
    }
   }
