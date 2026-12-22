@@ -10,20 +10,20 @@
   "established": "live/results/late_epoch_apex_established.json"
  },
  "season": "2026-27",
- "title": "Late entry: EPOCH Daily APEX (EPOCH Basketball) joined on November 6, 2026. This table has only the games that tipped off after it joined. EPOCH Daily APEX uses its ratings as published on the morning of each game day, like the other metrics. Every other metric uses its ratings as saved each morning, as on the dynamic board.",
+ "title": "Late entry: EPOCH Daily APEX (EPOCH Basketball) joined on November 6, 2026. This table has the games from the start of the dynamic board. Values through December 21, 2026 come from EPOCH's dated daily file, labeled backfill; each day's value uses only games before that day. EPOCH Daily APEX uses its ratings as published on the morning of each game day, like the other metrics. Every other metric uses its ratings as saved each morning, as on the dynamic board.",
  "rule_note": "A player with fewer than 250 minutes in 2025-26, including every rookie, counts as -2.0 for every metric (Taylor Snarr's 2020 rule), and so does a player the metric does not rate.",
  "scored_through": "2026-12-20",
- "first_game": "2026-11-06",
- "games": 286,
+ "first_game": "2026-10-31",
+ "games": 325,
  "games_per_team": {
-  "min": 17,
-  "max": 21
+  "min": 20,
+  "max": 24
  },
- "updated_utc": "2026-12-22T07:53:53+00:00",
+ "updated_utc": "2026-12-22T08:06:38+00:00",
  "primary_test": "net_rmse_centered",
  "net_error_shown": true,
- "early": true,
- "net_error_note": "Early: 17-21 games per team. A few games decide each team's margin, so the ranges overlap and the floor rows score about the same as the metrics until every team has played 20.",
+ "early": false,
+ "net_error_note": "",
  "record_note": "W-L: each game counts as a win when the team the metric rates higher won (no home-court edge, the same for every metric)",
  "rules": {
   "min_minutes": 250,
@@ -32,7 +32,7 @@
  "confidence": 0.9,
  "resamples": 2000,
  "harness_sha256": "cfde3f922e88298361c51bf293b959e8a93626fde51fe4db2c7bedc2f5d11b4a",
- "repo_commit": "e1faceb4fc449a335359d210446439a2be01172c",
+ "repo_commit": "119f999089ef2582d0704135159855a1092825d8",
  "snapshot": {
   "late": "live/snapshots/late.json",
   "late_id": "epoch_apex",
@@ -40,6 +40,12 @@
   "files": "live/snapshots/daily/<date>.json",
   "latest": "2026-12-21",
   "days": [
+   "2026-10-31",
+   "2026-11-01",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
    "2026-11-06",
    "2026-11-07",
    "2026-11-08",
@@ -88,6 +94,21 @@
    "2026-12-21"
   ],
   "excluded_games": [
+   {
+    "game_id": "0022600147",
+    "date": "2026-10-31",
+    "reason": "no value saved before tip-off: arc, bpm_bbref, danny, darko, epm, epoch_apex, loki, openrapm, phapm, pulse, xpm, xrapm"
+   },
+   {
+    "game_id": "0022600187",
+    "date": "2026-11-05",
+    "reason": "no value saved before tip-off: epm"
+   },
+   {
+    "game_id": "0022600188",
+    "date": "2026-11-05",
+    "reason": "no value saved before tip-off: epm"
+   },
    {
     "game_id": "0022600381",
     "date": "2026-12-17",
@@ -183,6 +204,71 @@
  },
  "metrics": [
   {
+   "id": "bpm_bbref",
+   "name": "BPM (Basketball-Reference)",
+   "maker": "Daniel Myers / Basketball-Reference",
+   "url": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
+   "ours": false,
+   "label": "pulled",
+   "source": "basketball-reference.com 2026-27 Advanced, season-to-date BPM (Last Updated: Monday, December 21, 3:07AM); 499 matched, unmatched: none",
+   "sha256": "9a6a47fcc54e43ade367f80764d884e1a7bdf49b508e699a64f3e57da5d61297",
+   "players": 499,
+   "as_of": "2026-12-21",
+   "coverage": 0.9973,
+   "record": {
+    "w": 214,
+    "l": 111
+   },
+   "offset": -1.4376,
+   "tests": {
+    "margin_r2": {
+     "value": 0.1332,
+     "interval": [
+      0.0842,
+      0.1845
+     ],
+     "rank": [
+      2,
+      12
+     ]
+    },
+    "winpct_r": {
+     "value": 0.8162,
+     "interval": [
+      0.7129,
+      0.897
+     ],
+     "rank": [
+      1,
+      8
+     ]
+    },
+    "net_rmse": {
+     "value": 3.156,
+     "interval": [
+      2.2654,
+      3.9778
+     ],
+     "rank": [
+      1,
+      9
+     ]
+    },
+    "net_rmse_centered": {
+     "value": 2.8096,
+     "interval": [
+      2.155,
+      3.4277
+     ],
+     "rank": [
+      1,
+      11
+     ],
+     "p_best": 0.374
+    }
+   }
+  },
+  {
    "id": "epm",
    "name": "EPM",
    "maker": "Taylor Snarr, Dunks & Threes",
@@ -193,40 +279,40 @@
    "sha256": "056887ff1c5d07f1fdf9f1c9a2e1cade5fa70031866da64a0e961be0f000eb6f",
    "players": 543,
    "as_of": "2026-12-21",
-   "coverage": 0.9998,
+   "coverage": 0.9999,
    "record": {
-    "w": 189,
-    "l": 97
+    "w": 212,
+    "l": 113
    },
-   "offset": 0.5385,
+   "offset": 0.5867,
    "tests": {
     "margin_r2": {
-     "value": 0.1687,
+     "value": 0.1664,
      "interval": [
-      0.1158,
-      0.2267
+      0.1171,
+      0.2179
      ],
      "rank": [
       1,
-      2
+      4
      ]
     },
     "winpct_r": {
-     "value": 0.7234,
+     "value": 0.7347,
      "interval": [
-      0.5432,
-      0.8442
+      0.577,
+      0.8407
      ],
      "rank": [
-      2,
-      8
+      3,
+      10
      ]
     },
     "net_rmse": {
-     "value": 3.1929,
+     "value": 2.9298,
      "interval": [
-      2.43,
-      3.8631
+      2.3374,
+      3.4664
      ],
      "rank": [
       1,
@@ -234,16 +320,16 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.1472,
+     "value": 2.8704,
      "interval": [
-      2.3451,
-      3.8795
+      2.2491,
+      3.4333
      ],
      "rank": [
       1,
-      6
+      7
      ],
-     "p_best": 0.3295
+     "p_best": 0.189
     }
    }
   },
@@ -254,43 +340,43 @@
    "url": "https://epochhoops.com",
    "ours": false,
    "label": "pulled",
-   "source": "EPOCH Daily APEX (epochhoops.com), a predictive rating as of each game day from possessions before it; saved each morning from 2026-12-22, and taken from EPOCH's dated daily file for 2026-11-06 to 2026-12-21 (label backfill)",
+   "source": "EPOCH Daily APEX (epochhoops.com), a predictive rating as of each game day from possessions before it. EPOCH joined on 2026-11-06; saved each morning from 2026-12-22, and taken from EPOCH's dated daily file for 2026-10-31 to 2026-12-21 (label backfill)",
    "sha256": "28b284a71dfd886da0482b00f9d6cc7b3c9cffd269b2d52a9ee97e8a16353afd",
    "players": 501,
-   "coverage": 0.9978,
+   "coverage": 0.9971,
    "record": {
-    "w": 184,
-    "l": 102
+    "w": 211,
+    "l": 114
    },
-   "offset": -0.3757,
+   "offset": -0.3322,
    "tests": {
     "margin_r2": {
-     "value": 0.1543,
+     "value": 0.1575,
      "interval": [
-      0.1018,
-      0.2108
+      0.1071,
+      0.2099
      ],
      "rank": [
-      2,
-      4
+      1,
+      5
      ]
     },
     "winpct_r": {
-     "value": 0.7148,
+     "value": 0.7286,
      "interval": [
-      0.5515,
-      0.8255
+      0.5738,
+      0.8285
      ],
      "rank": [
-      3,
-      8
+      4,
+      9
      ]
     },
     "net_rmse": {
-     "value": 3.2033,
+     "value": 2.9021,
      "interval": [
-      2.5931,
-      3.7841
+      2.3922,
+      3.3722
      ],
      "rank": [
       1,
@@ -298,16 +384,81 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.1812,
+     "value": 2.883,
      "interval": [
-      2.5936,
-      3.7272
+      2.4031,
+      3.3274
      ],
      "rank": [
       1,
-      5
+      6
      ],
-     "p_best": 0.0655
+     "p_best": 0.068
+    }
+   }
+  },
+  {
+   "id": "xrapm",
+   "name": "xRAPM",
+   "maker": "Jeremias Engelmann",
+   "url": "https://xrapm.com/",
+   "ours": false,
+   "label": "pulled",
+   "source": "xrapm.com Total (metrics updated 2026-12-19)",
+   "sha256": "c20b7c2d07917be4529c9884d8ac8ad19e082833139369706a396dd0c57b15a5",
+   "players": 499,
+   "as_of": "2026-12-19",
+   "coverage": 0.9971,
+   "record": {
+    "w": 215,
+    "l": 110
+   },
+   "offset": 0.8487,
+   "tests": {
+    "margin_r2": {
+     "value": 0.1464,
+     "interval": [
+      0.0945,
+      0.1985
+     ],
+     "rank": [
+      2,
+      10
+     ]
+    },
+    "winpct_r": {
+     "value": 0.756,
+     "interval": [
+      0.6043,
+      0.8534
+     ],
+     "rank": [
+      2,
+      9
+     ]
+    },
+    "net_rmse": {
+     "value": 3.0527,
+     "interval": [
+      2.5142,
+      3.5396
+     ],
+     "rank": [
+      1,
+      7
+     ]
+    },
+    "net_rmse_centered": {
+     "value": 2.9323,
+     "interval": [
+      2.3677,
+      3.4726
+     ],
+     "rank": [
+      1,
+      9
+     ],
+     "p_best": 0.0895
     }
    }
   },
@@ -324,92 +475,92 @@
    "as_of": "2026-12-20",
    "coverage": 1.0,
    "record": {
-    "w": 189,
-    "l": 97
+    "w": 217,
+    "l": 108
    },
-   "offset": -0.8478,
+   "offset": -0.8367,
    "tests": {
     "margin_r2": {
-     "value": 0.1141,
+     "value": 0.1125,
      "interval": [
-      0.0646,
-      0.1685
+      0.0675,
+      0.1632
      ],
      "rank": [
-      5,
-      11
+      7,
+      12
      ]
     },
     "winpct_r": {
-     "value": 0.8313,
+     "value": 0.8385,
      "interval": [
-      0.7126,
-      0.9106
+      0.7136,
+      0.9178
      ],
      "rank": [
       1,
-      2
+      3
      ]
     },
     "net_rmse": {
-     "value": 3.3171,
+     "value": 3.0769,
      "interval": [
-      2.778,
-      3.8227
+      2.6353,
+      3.5205
      ],
      "rank": [
       1,
-      7
+      8
      ]
     },
     "net_rmse_centered": {
-     "value": 3.2069,
+     "value": 2.961,
      "interval": [
-      2.6351,
-      3.727
+      2.5352,
+      3.3439
      ],
      "rank": [
       1,
-      10
+      12
      ],
-     "p_best": 0.3525
+     "p_best": 0.1975
     }
    }
   },
   {
-   "id": "xrapm",
-   "name": "xRAPM",
-   "maker": "Jeremias Engelmann",
-   "url": "https://xrapm.com/",
-   "ours": false,
-   "label": "pulled",
-   "source": "xrapm.com Total (metrics updated 2026-12-19)",
-   "sha256": "c20b7c2d07917be4529c9884d8ac8ad19e082833139369706a396dd0c57b15a5",
-   "players": 499,
-   "as_of": "2026-12-19",
-   "coverage": 0.9967,
+   "id": "phapm",
+   "name": "PHAPM",
+   "maker": "LUMA Basketball Research",
+   "url": "https://hapm.github.lumahoops.org",
+   "ours": true,
+   "label": "archived",
+   "source": "hapm.github.lumahoops.org PHAPM at commit 272cab3 (2026-12-21 08:16 UTC), as of the morning of 2026-12-21; spec frozen 2026-12-19 (cdxtest commit bebd567)",
+   "sha256": "4c38f5e628b49b96738aa61b79cd32d93a2b4fa6ee85e6d24213673e97cd6a54",
+   "players": 418,
+   "as_of": "2026-12-21",
+   "coverage": 0.9568,
    "record": {
-    "w": 190,
-    "l": 96
+    "w": 209,
+    "l": 116
    },
-   "offset": 0.7782,
+   "offset": 13.1982,
    "tests": {
     "margin_r2": {
-     "value": 0.1451,
+     "value": 0.1364,
      "interval": [
-      0.0926,
-      0.2018
+      0.0804,
+      0.1979
      ],
      "rank": [
-      2,
-      8
+      3,
+      11
      ]
     },
     "winpct_r": {
-     "value": 0.7494,
+     "value": 0.7636,
      "interval": [
-      0.5811,
-      0.8613
+      0.6158,
+      0.8607
      ],
      "rank": [
       2,
@@ -417,27 +568,27 @@
      ]
     },
     "net_rmse": {
-     "value": 3.3613,
+     "value": 13.5361,
      "interval": [
-      2.688,
-      3.9585
+      12.7068,
+      14.3489
      ],
      "rank": [
-      1,
-      7
+      12,
+      12
      ]
     },
     "net_rmse_centered": {
-     "value": 3.27,
+     "value": 3.0055,
      "interval": [
-      2.5235,
-      3.9435
+      2.4766,
+      3.5112
      ],
      "rank": [
-      1,
-      8
+      2,
+      10
      ],
-     "p_best": 0.12
+     "p_best": 0.0365
     }
    }
   },
@@ -454,16 +605,16 @@
    "as_of": "2026-12-20",
    "coverage": 1.0,
    "record": {
-    "w": 175,
-    "l": 111
+    "w": 202,
+    "l": 123
    },
-   "offset": 0.7976,
+   "offset": 0.8662,
    "tests": {
     "margin_r2": {
-     "value": 0.1376,
+     "value": 0.1473,
      "interval": [
-      0.086,
-      0.1961
+      0.0949,
+      0.203
      ],
      "rank": [
       3,
@@ -471,38 +622,38 @@
      ]
     },
     "winpct_r": {
-     "value": 0.7083,
+     "value": 0.7296,
      "interval": [
-      0.5378,
-      0.8288
+      0.5819,
+      0.8319
      ],
      "rank": [
-      4,
-      8
+      3,
+      9
      ]
     },
     "net_rmse": {
-     "value": 3.4786,
+     "value": 3.1396,
      "interval": [
-      2.7508,
-      4.1296
+      2.5423,
+      3.7182
      ],
      "rank": [
-      3,
-      6
+      2,
+      7
      ]
     },
     "net_rmse_centered": {
-     "value": 3.3859,
+     "value": 3.0177,
      "interval": [
-      2.6172,
-      4.0606
+      2.3704,
+      3.5952
      ],
      "rank": [
-      3,
-      7
+      2,
+      8
      ],
-     "p_best": 0.005
+     "p_best": 0.0195
     }
    }
   },
@@ -519,38 +670,38 @@
    "as_of": "2026-12-19",
    "coverage": 1.0,
    "record": {
-    "w": 180,
-    "l": 106
+    "w": 207,
+    "l": 118
    },
-   "offset": 10.3538,
+   "offset": 10.4092,
    "tests": {
     "margin_r2": {
-     "value": 0.1414,
+     "value": 0.1463,
      "interval": [
-      0.0786,
-      0.2109
+      0.0854,
+      0.2132
      ],
      "rank": [
       1,
-      10
+      11
      ]
     },
     "winpct_r": {
-     "value": 0.6769,
+     "value": 0.6907,
      "interval": [
-      0.4917,
-      0.8086
+      0.5198,
+      0.8117
      ],
      "rank": [
-      4,
-      10
+      5,
+      12
      ]
     },
     "net_rmse": {
-     "value": 10.918,
+     "value": 10.8763,
      "interval": [
-      9.9122,
-      11.8908
+      9.9837,
+      11.7491
      ],
      "rank": [
       11,
@@ -558,81 +709,16 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.4643,
+     "value": 3.1532,
      "interval": [
-      2.8104,
-      4.085
+      2.6578,
+      3.5885
      ],
      "rank": [
-      2,
-      9
-     ],
-     "p_best": 0.015
-    }
-   }
-  },
-  {
-   "id": "bpm_bbref",
-   "name": "BPM (Basketball-Reference)",
-   "maker": "Daniel Myers / Basketball-Reference",
-   "url": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
-   "ours": false,
-   "label": "pulled",
-   "source": "basketball-reference.com 2026-27 Advanced, season-to-date BPM (Last Updated: Monday, December 21, 3:07AM); 499 matched, unmatched: none",
-   "sha256": "9a6a47fcc54e43ade367f80764d884e1a7bdf49b508e699a64f3e57da5d61297",
-   "players": 499,
-   "as_of": "2026-12-21",
-   "coverage": 0.9977,
-   "record": {
-    "w": 183,
-    "l": 103
-   },
-   "offset": -1.2617,
-   "tests": {
-    "margin_r2": {
-     "value": 0.1202,
-     "interval": [
-      0.0688,
-      0.1753
-     ],
-     "rank": [
-      2,
-      11
-     ]
-    },
-    "winpct_r": {
-     "value": 0.7955,
-     "interval": [
-      0.6789,
-      0.8888
-     ],
-     "rank": [
-      1,
-      8
-     ]
-    },
-    "net_rmse": {
-     "value": 3.7061,
-     "interval": [
-      2.8164,
-      4.5174
-     ],
-     "rank": [
-      1,
-      10
-     ]
-    },
-    "net_rmse_centered": {
-     "value": 3.4848,
-     "interval": [
-      2.758,
-      4.1301
-     ],
-     "rank": [
-      1,
+      3,
       11
      ],
-     "p_best": 0.1125
+     "p_best": 0.016
     }
    }
   },
@@ -649,55 +735,55 @@
    "as_of": "2026-12-19",
    "coverage": 0.9997,
    "record": {
-    "w": 179,
-    "l": 107
+    "w": 206,
+    "l": 119
    },
-   "offset": 0.471,
+   "offset": 0.5212,
    "tests": {
     "margin_r2": {
-     "value": 0.128,
+     "value": 0.1392,
      "interval": [
-      0.0723,
-      0.1926
+      0.0819,
+      0.204
      ],
      "rank": [
-      4,
+      3,
       10
      ]
     },
     "winpct_r": {
-     "value": 0.6565,
+     "value": 0.6924,
      "interval": [
-      0.4593,
-      0.8021
+      0.5255,
+      0.815
      ],
      "rank": [
-      7,
+      6,
       11
      ]
     },
     "net_rmse": {
-     "value": 3.6496,
+     "value": 3.2242,
      "interval": [
-      2.887,
-      4.3199
+      2.6578,
+      3.7649
      ],
      "rank": [
-      4,
+      3,
       7
      ]
     },
     "net_rmse_centered": {
-     "value": 3.619,
+     "value": 3.1818,
      "interval": [
-      2.8508,
-      4.3111
+      2.577,
+      3.7438
      ],
      "rank": [
-      5,
-      9
+      4,
+      10
      ],
-     "p_best": 0.0
+     "p_best": 0.0005
     }
    }
   },
@@ -714,38 +800,38 @@
    "as_of": "2026-12-14",
    "coverage": 1.0,
    "record": {
-    "w": 175,
-    "l": 111
+    "w": 205,
+    "l": 120
    },
-   "offset": 1.55,
+   "offset": 1.6079,
    "tests": {
     "margin_r2": {
-     "value": 0.1154,
+     "value": 0.1259,
      "interval": [
-      0.0613,
-      0.1781
+      0.0713,
+      0.1858
      ],
      "rank": [
-      7,
-      11
+      6,
+      12
      ]
     },
     "winpct_r": {
-     "value": 0.6574,
+     "value": 0.6924,
      "interval": [
-      0.4556,
-      0.8203
+      0.516,
+      0.8307
      ],
      "rank": [
-      4,
-      11
+      3,
+      12
      ]
     },
     "net_rmse": {
-     "value": 4.1484,
+     "value": 3.7952,
      "interval": [
-      3.2359,
-      5.0115
+      3.0169,
+      4.566
      ],
      "rank": [
       6,
@@ -753,16 +839,16 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 3.8479,
+     "value": 3.4378,
      "interval": [
-      2.9968,
-      4.6014
+      2.6687,
+      4.1357
      ],
      "rank": [
       6,
-      11
+      12
      ],
-     "p_best": 0.0
+     "p_best": 0.0075
     }
    }
   },
@@ -779,38 +865,38 @@
    "as_of": "2026-12-13",
    "coverage": 1.0,
    "record": {
-    "w": 175,
-    "l": 111
+    "w": 204,
+    "l": 121
    },
-   "offset": 2.8038,
+   "offset": 2.8576,
    "tests": {
     "margin_r2": {
-     "value": 0.1102,
+     "value": 0.1236,
      "interval": [
-      0.0598,
-      0.17
+      0.072,
+      0.1794
      ],
      "rank": [
-      7,
-      11
+      6,
+      12
      ]
     },
     "winpct_r": {
-     "value": 0.6434,
+     "value": 0.6878,
      "interval": [
-      0.4451,
-      0.8032
+      0.5145,
+      0.8166
      ],
      "rank": [
-      4,
-      11
+      3,
+      12
      ]
     },
     "net_rmse": {
-     "value": 4.8861,
+     "value": 4.5354,
      "interval": [
-      3.9047,
-      5.7963
+      3.7256,
+      5.3207
      ],
      "rank": [
       9,
@@ -818,16 +904,16 @@
      ]
     },
     "net_rmse_centered": {
-     "value": 4.0016,
+     "value": 3.5219,
      "interval": [
-      3.1157,
-      4.7793
+      2.7665,
+      4.1962
      ],
      "rank": [
-      8,
-      11
+      7,
+      12
      ],
-     "p_best": 0.0
+     "p_best": 0.002
     }
    }
   },
@@ -844,53 +930,53 @@
    "as_of": "preseason",
    "coverage": 1.0,
    "record": {
-    "w": 184,
-    "l": 102
+    "w": 210,
+    "l": 115
    },
-   "offset": 1.5821,
+   "offset": 1.6278,
    "tests": {
     "margin_r2": {
-     "value": 0.1313,
+     "value": 0.1334,
      "interval": [
-      0.0746,
-      0.1967
+      0.0812,
+      0.1906
      ],
      "rank": [
-      3,
-      8
+      4,
+      11
      ]
     },
     "winpct_r": {
-     "value": 0.6009,
+     "value": 0.6311,
      "interval": [
-      0.3793,
-      0.7726
+      0.429,
+      0.7827
      ],
      "rank": [
-      8,
-      11
+      9,
+      12
      ]
     },
     "net_rmse": {
-     "value": 4.3237,
+     "value": 4.0735,
      "interval": [
-      3.4342,
-      5.1054
-     ],
-     "rank": [
-      7,
-      9
-     ]
-    },
-    "net_rmse_centered": {
-     "value": 4.0238,
-     "interval": [
-      3.1473,
-      4.7584
+      3.2994,
+      4.8007
      ],
      "rank": [
       8,
-      11
+      10
+     ]
+    },
+    "net_rmse_centered": {
+     "value": 3.7342,
+     "interval": [
+      2.9337,
+      4.4284
+     ],
+     "rank": [
+      10,
+      12
      ],
      "p_best": 0.0
     }
@@ -902,34 +988,34 @@
    "id": "ceiling_rapm_same_season",
    "name": "Same-season RAPM (ceiling)",
    "description": "Plain RAPM fit on this season's games so far: it has seen the games it is computed on.",
-   "offset": -0.8187,
+   "offset": -0.8053,
    "tests": {
     "margin_r2": {
-     "value": 0.2052,
+     "value": 0.2101,
      "interval": [
-      0.1465,
-      0.2613
+      0.1495,
+      0.2667
      ]
     },
     "winpct_r": {
-     "value": 0.8397,
+     "value": 0.8551,
      "interval": [
-      0.7495,
-      0.9093
+      0.7702,
+      0.9178
      ]
     },
     "net_rmse": {
-     "value": 3.2508,
+     "value": 2.9,
      "interval": [
-      2.6916,
-      3.7711
+      2.4441,
+      3.321
      ]
     },
     "net_rmse_centered": {
-     "value": 3.146,
+     "value": 2.786,
      "interval": [
-      2.5156,
-      3.7236
+      2.3127,
+      3.2219
      ]
     }
    }
@@ -938,34 +1024,34 @@
    "id": "consensus",
    "name": "Consensus of all metrics",
    "description": "Each player's average across the ranked metrics that rate him (equal weights).",
-   "offset": 1.4944,
+   "offset": 2.5037,
    "tests": {
     "margin_r2": {
-     "value": 0.1497,
+     "value": 0.1575,
      "interval": [
-      0.0933,
-      0.2115
+      0.1021,
+      0.2155
      ]
     },
     "winpct_r": {
-     "value": 0.7436,
+     "value": 0.7673,
      "interval": [
-      0.5871,
-      0.8547
+      0.631,
+      0.8604
      ]
     },
     "net_rmse": {
-     "value": 3.4668,
+     "value": 3.6682,
      "interval": [
-      2.7583,
-      4.1216
+      3.0871,
+      4.2572
      ]
     },
     "net_rmse_centered": {
-     "value": 3.1281,
+     "value": 2.6809,
      "interval": [
-      2.4249,
-      3.7357
+      2.1412,
+      3.1486
      ]
     }
    }
@@ -974,34 +1060,34 @@
    "id": "rapm_last_season",
    "name": "Last season's RAPM, no prior",
    "description": "Plain RAPM fit on 2025-26 only, carried forward.",
-   "offset": 0.0546,
+   "offset": 0.0894,
    "tests": {
     "margin_r2": {
-     "value": 0.107,
+     "value": 0.1081,
      "interval": [
-      0.0581,
-      0.1669
+      0.0585,
+      0.1663
      ]
     },
     "winpct_r": {
-     "value": 0.5309,
+     "value": 0.5406,
      "interval": [
-      0.2813,
-      0.7065
+      0.3069,
+      0.7139
      ]
     },
     "net_rmse": {
-     "value": 3.8665,
+     "value": 3.6327,
      "interval": [
-      3.288,
-      4.3959
+      3.0458,
+      4.1614
      ]
     },
     "net_rmse_centered": {
-     "value": 3.8661,
+     "value": 3.6316,
      "interval": [
-      3.2869,
-      4.3879
+      3.039,
+      4.1622
      ]
     }
    }
@@ -1010,34 +1096,34 @@
    "id": "baseline_last_team",
    "name": "Last season's team (floor)",
    "description": "Each player = his main team's opponent-adjusted margin last season / 5.",
-   "offset": -1.0095,
+   "offset": -0.9788,
    "tests": {
     "margin_r2": {
-     "value": 0.1,
+     "value": 0.0988,
      "interval": [
-      0.0513,
-      0.1627
+      0.0517,
+      0.1591
      ]
     },
     "winpct_r": {
-     "value": 0.4771,
+     "value": 0.4876,
      "interval": [
-      0.2102,
-      0.6656
+      0.2397,
+      0.6722
      ]
     },
     "net_rmse": {
-     "value": 4.2895,
+     "value": 4.1012,
      "interval": [
-      3.5213,
-      4.9983
+      3.3367,
+      4.7875
      ]
     },
     "net_rmse_centered": {
-     "value": 4.169,
+     "value": 3.9827,
      "interval": [
-      3.4899,
-      4.7547
+      3.2873,
+      4.5854
      ]
     }
    }
@@ -1046,34 +1132,34 @@
    "id": "baseline_zero",
    "name": "Everyone 0 (floor)",
    "description": "Every player 0; only the -2.0 for players under 250 minutes in 2025-26 separates teams.",
-   "offset": -1.1942,
+   "offset": -1.187,
    "tests": {
     "margin_r2": {
-     "value": 0.0269,
+     "value": 0.0284,
      "interval": [
-      0.0012,
-      0.0895
+      0.0014,
+      0.0904
      ]
     },
     "winpct_r": {
-     "value": 0.2824,
+     "value": 0.2682,
      "interval": [
-      0.0173,
-      0.5406
+      0.0109,
+      0.5291
      ]
     },
     "net_rmse": {
-     "value": 4.8717,
+     "value": 4.7062,
      "interval": [
-      4.0037,
-      5.6179
+      3.8652,
+      5.4659
      ]
     },
     "net_rmse_centered": {
-     "value": 4.7231,
+     "value": 4.5541,
      "interval": [
-      3.8175,
-      5.4993
+      3.7579,
+      5.2511
      ]
     }
    }
@@ -1084,10 +1170,10 @@
    "test": "margin_r2",
    "a": "arc",
    "b": "bpm_bbref",
-   "diff": -0.01,
+   "diff": -0.0097,
    "interval": [
-    -0.0468,
-    0.03
+    -0.0442,
+    0.0276
    ],
    "separated": false
   },
@@ -1095,86 +1181,20 @@
    "test": "margin_r2",
    "a": "arc",
    "b": "danny",
-   "diff": -0.0211,
+   "diff": -0.0099,
    "interval": [
-    -0.0428,
-    -0.0017
+    -0.0284,
+    0.0081
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "margin_r2",
    "a": "arc",
    "b": "darko",
-   "diff": -0.0178,
+   "diff": -0.0157,
    "interval": [
-    -0.0426,
-    0.0044
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "arc",
-   "b": "epm",
-   "diff": -0.0585,
-   "interval": [
-    -0.0817,
-    -0.0338
-   ],
-   "separated": true
-  },
-  {
-   "test": "margin_r2",
-   "a": "arc",
-   "b": "epoch_apex",
-   "diff": -0.0441,
-   "interval": [
-    -0.0662,
-    -0.0208
-   ],
-   "separated": true
-  },
-  {
-   "test": "margin_r2",
-   "a": "arc",
-   "b": "loki",
-   "diff": -0.0052,
-   "interval": [
-    -0.0215,
-    0.0099
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "arc",
-   "b": "openrapm",
-   "diff": -0.004,
-   "interval": [
-    -0.0326,
-    0.0255
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "arc",
-   "b": "pulse",
-   "diff": -0.0274,
-   "interval": [
-    -0.0469,
-    -0.0074
-   ],
-   "separated": true
-  },
-  {
-   "test": "margin_r2",
-   "a": "arc",
-   "b": "xpm",
-   "diff": -0.0312,
-   "interval": [
-    -0.0664,
+    -0.0396,
     0.0037
    ],
    "separated": false
@@ -1182,22 +1202,99 @@
   {
    "test": "margin_r2",
    "a": "arc",
-   "b": "xrapm",
-   "diff": -0.035,
+   "b": "epm",
+   "diff": -0.0428,
    "interval": [
-    -0.0649,
-    -0.0022
+    -0.0612,
+    -0.0219
    ],
    "separated": true
+  },
+  {
+   "test": "margin_r2",
+   "a": "arc",
+   "b": "epoch_apex",
+   "diff": -0.034,
+   "interval": [
+    -0.0537,
+    -0.0135
+   ],
+   "separated": true
+  },
+  {
+   "test": "margin_r2",
+   "a": "arc",
+   "b": "loki",
+   "diff": -0.0024,
+   "interval": [
+    -0.0166,
+    0.0115
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "arc",
+   "b": "openrapm",
+   "diff": 0.0111,
+   "interval": [
+    -0.0168,
+    0.0414
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "arc",
+   "b": "phapm",
+   "diff": -0.0129,
+   "interval": [
+    -0.0392,
+    0.0137
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "arc",
+   "b": "pulse",
+   "diff": -0.0237,
+   "interval": [
+    -0.0406,
+    -0.0068
+   ],
+   "separated": true
+  },
+  {
+   "test": "margin_r2",
+   "a": "arc",
+   "b": "xpm",
+   "diff": -0.0227,
+   "interval": [
+    -0.0546,
+    0.0085
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "arc",
+   "b": "xrapm",
+   "diff": -0.0229,
+   "interval": [
+    -0.0501,
+    0.0073
+   ],
+   "separated": false
   },
   {
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "danny",
-   "diff": -0.0111,
+   "diff": -0.0002,
    "interval": [
-    -0.055,
-    0.0284
+    -0.0414,
+    0.0376
    ],
    "separated": false
   },
@@ -1205,10 +1302,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "darko",
-   "diff": -0.0079,
+   "diff": -0.006,
    "interval": [
-    -0.0567,
-    0.0355
+    -0.0525,
+    0.0337
    ],
    "separated": false
   },
@@ -1216,10 +1313,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "epm",
-   "diff": -0.0485,
+   "diff": -0.0331,
    "interval": [
-    -0.0838,
-    -0.0147
+    -0.0652,
+    -0.0007
    ],
    "separated": true
   },
@@ -1227,10 +1324,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "epoch_apex",
-   "diff": -0.0342,
+   "diff": -0.0243,
    "interval": [
-    -0.0738,
-    0.0056
+    -0.0601,
+    0.0125
    ],
    "separated": false
   },
@@ -1238,10 +1335,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "loki",
-   "diff": 0.0048,
+   "diff": 0.0073,
    "interval": [
-    -0.0371,
-    0.042
+    -0.0332,
+    0.0439
    ],
    "separated": false
   },
@@ -1249,10 +1346,21 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "openrapm",
-   "diff": 0.006,
+   "diff": 0.0207,
    "interval": [
-    -0.028,
-    0.0417
+    -0.0147,
+    0.0571
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "bpm_bbref",
+   "b": "phapm",
+   "diff": -0.0032,
+   "interval": [
+    -0.0477,
+    0.0389
    ],
    "separated": false
   },
@@ -1260,10 +1368,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "pulse",
-   "diff": -0.0174,
+   "diff": -0.014,
    "interval": [
-    -0.0566,
-    0.0201
+    -0.0508,
+    0.0214
    ],
    "separated": false
   },
@@ -1271,10 +1379,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": -0.0212,
+   "diff": -0.013,
    "interval": [
-    -0.0769,
-    0.0329
+    -0.064,
+    0.0356
    ],
    "separated": false
   },
@@ -1282,10 +1390,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "xrapm",
-   "diff": -0.025,
+   "diff": -0.0132,
    "interval": [
-    -0.0619,
-    0.0114
+    -0.049,
+    0.0229
    ],
    "separated": false
   },
@@ -1293,10 +1401,10 @@
    "test": "margin_r2",
    "a": "danny",
    "b": "darko",
-   "diff": 0.0033,
+   "diff": -0.0058,
    "interval": [
-    -0.021,
-    0.0278
+    -0.0292,
+    0.0171
    ],
    "separated": false
   },
@@ -1304,10 +1412,10 @@
    "test": "margin_r2",
    "a": "danny",
    "b": "epm",
-   "diff": -0.0374,
+   "diff": -0.033,
    "interval": [
-    -0.0555,
-    -0.0169
+    -0.0502,
+    -0.0152
    ],
    "separated": true
   },
@@ -1315,10 +1423,10 @@
    "test": "margin_r2",
    "a": "danny",
    "b": "epoch_apex",
-   "diff": -0.023,
+   "diff": -0.0241,
    "interval": [
-    -0.0417,
-    -0.0012
+    -0.0412,
+    -0.0056
    ],
    "separated": true
   },
@@ -1326,21 +1434,32 @@
    "test": "margin_r2",
    "a": "danny",
    "b": "loki",
-   "diff": 0.0159,
+   "diff": 0.0075,
    "interval": [
-    0.001,
-    0.0317
+    -0.0068,
+    0.0211
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "margin_r2",
    "a": "danny",
    "b": "openrapm",
-   "diff": 0.0172,
+   "diff": 0.0209,
    "interval": [
-    -0.007,
-    0.045
+    -0.0035,
+    0.048
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "danny",
+   "b": "phapm",
+   "diff": -0.003,
+   "interval": [
+    -0.0297,
+    0.0255
    ],
    "separated": false
   },
@@ -1348,10 +1467,10 @@
    "test": "margin_r2",
    "a": "danny",
    "b": "pulse",
-   "diff": -0.0063,
+   "diff": -0.0139,
    "interval": [
-    -0.0271,
-    0.0178
+    -0.0331,
+    0.0074
    ],
    "separated": false
   },
@@ -1359,10 +1478,10 @@
    "test": "margin_r2",
    "a": "danny",
    "b": "xpm",
-   "diff": -0.0101,
+   "diff": -0.0129,
    "interval": [
-    -0.04,
-    0.0204
+    -0.0424,
+    0.0157
    ],
    "separated": false
   },
@@ -1370,10 +1489,10 @@
    "test": "margin_r2",
    "a": "danny",
    "b": "xrapm",
-   "diff": -0.0138,
+   "diff": -0.013,
    "interval": [
-    -0.0411,
-    0.019
+    -0.0377,
+    0.016
    ],
    "separated": false
   },
@@ -1381,10 +1500,10 @@
    "test": "margin_r2",
    "a": "darko",
    "b": "epm",
-   "diff": -0.0407,
+   "diff": -0.0271,
    "interval": [
-    -0.0647,
-    -0.0157
+    -0.0499,
+    -0.0032
    ],
    "separated": true
   },
@@ -1392,20 +1511,20 @@
    "test": "margin_r2",
    "a": "darko",
    "b": "epoch_apex",
-   "diff": -0.0263,
+   "diff": -0.0183,
    "interval": [
-    -0.0443,
-    -0.0053
+    -0.0363,
+    0.0033
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "margin_r2",
    "a": "darko",
    "b": "loki",
-   "diff": 0.0126,
+   "diff": 0.0133,
    "interval": [
-    -0.0063,
+    -0.0041,
     0.0328
    ],
    "separated": false
@@ -1414,10 +1533,21 @@
    "test": "margin_r2",
    "a": "darko",
    "b": "openrapm",
-   "diff": 0.0139,
+   "diff": 0.0267,
    "interval": [
-    -0.0216,
-    0.0525
+    -0.0076,
+    0.0655
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "darko",
+   "b": "phapm",
+   "diff": 0.0028,
+   "interval": [
+    -0.0155,
+    0.0261
    ],
    "separated": false
   },
@@ -1425,10 +1555,10 @@
    "test": "margin_r2",
    "a": "darko",
    "b": "pulse",
-   "diff": -0.0095,
+   "diff": -0.008,
    "interval": [
-    -0.0222,
-    0.0071
+    -0.02,
+    0.0085
    ],
    "separated": false
   },
@@ -1436,10 +1566,10 @@
    "test": "margin_r2",
    "a": "darko",
    "b": "xpm",
-   "diff": -0.0134,
+   "diff": -0.007,
    "interval": [
-    -0.0415,
-    0.0156
+    -0.0327,
+    0.0204
    ],
    "separated": false
   },
@@ -1447,10 +1577,10 @@
    "test": "margin_r2",
    "a": "darko",
    "b": "xrapm",
-   "diff": -0.0171,
+   "diff": -0.0072,
    "interval": [
-    -0.0405,
-    0.0112
+    -0.0314,
+    0.0239
    ],
    "separated": false
   },
@@ -1458,10 +1588,10 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "epoch_apex",
-   "diff": 0.0143,
+   "diff": 0.0088,
    "interval": [
-    -0.0011,
-    0.0314
+    -0.0074,
+    0.0261
    ],
    "separated": false
   },
@@ -1469,10 +1599,10 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "loki",
-   "diff": 0.0533,
+   "diff": 0.0405,
    "interval": [
-    0.0306,
-    0.0732
+    0.0197,
+    0.0579
    ],
    "separated": true
   },
@@ -1480,10 +1610,21 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "openrapm",
-   "diff": 0.0545,
+   "diff": 0.0539,
    "interval": [
-    0.0288,
-    0.0809
+    0.0285,
+    0.0792
+   ],
+   "separated": true
+  },
+  {
+   "test": "margin_r2",
+   "a": "epm",
+   "b": "phapm",
+   "diff": 0.0299,
+   "interval": [
+    0.0014,
+    0.0598
    ],
    "separated": true
   },
@@ -1491,43 +1632,43 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "pulse",
-   "diff": 0.0311,
+   "diff": 0.0191,
+   "interval": [
+    0.002,
+    0.0369
+   ],
+   "separated": true
+  },
+  {
+   "test": "margin_r2",
+   "a": "epm",
+   "b": "xpm",
+   "diff": 0.0201,
+   "interval": [
+    -0.015,
+    0.0561
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "epm",
+   "b": "xrapm",
+   "diff": 0.0199,
+   "interval": [
+    -0.003,
+    0.0448
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "epoch_apex",
+   "b": "loki",
+   "diff": 0.0316,
    "interval": [
     0.0119,
-    0.0512
-   ],
-   "separated": true
-  },
-  {
-   "test": "margin_r2",
-   "a": "epm",
-   "b": "xpm",
-   "diff": 0.0273,
-   "interval": [
-    -0.0103,
-    0.0665
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "epm",
-   "b": "xrapm",
-   "diff": 0.0235,
-   "interval": [
-    -0.0002,
-    0.05
-   ],
-   "separated": false
-  },
-  {
-   "test": "margin_r2",
-   "a": "epoch_apex",
-   "b": "loki",
-   "diff": 0.0389,
-   "interval": [
-    0.0163,
-    0.0585
+    0.0498
    ],
    "separated": true
   },
@@ -1535,32 +1676,43 @@
    "test": "margin_r2",
    "a": "epoch_apex",
    "b": "openrapm",
-   "diff": 0.0402,
+   "diff": 0.0451,
    "interval": [
-    0.0134,
-    0.0681
+    0.0165,
+    0.0737
    ],
    "separated": true
+  },
+  {
+   "test": "margin_r2",
+   "a": "epoch_apex",
+   "b": "phapm",
+   "diff": 0.0211,
+   "interval": [
+    -0.0025,
+    0.0439
+   ],
+   "separated": false
   },
   {
    "test": "margin_r2",
    "a": "epoch_apex",
    "b": "pulse",
-   "diff": 0.0168,
+   "diff": 0.0103,
    "interval": [
-    0.0023,
-    0.0305
+    -0.0033,
+    0.0236
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "margin_r2",
    "a": "epoch_apex",
    "b": "xpm",
-   "diff": 0.0129,
+   "diff": 0.0113,
    "interval": [
-    -0.0161,
-    0.0414
+    -0.0167,
+    0.0382
    ],
    "separated": false
   },
@@ -1568,10 +1720,10 @@
    "test": "margin_r2",
    "a": "epoch_apex",
    "b": "xrapm",
-   "diff": 0.0092,
+   "diff": 0.0111,
    "interval": [
-    -0.012,
-    0.0317
+    -0.0093,
+    0.0338
    ],
    "separated": false
   },
@@ -1579,10 +1731,21 @@
    "test": "margin_r2",
    "a": "loki",
    "b": "openrapm",
-   "diff": 0.0012,
+   "diff": 0.0134,
    "interval": [
-    -0.0278,
-    0.032
+    -0.0156,
+    0.0455
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "loki",
+   "b": "phapm",
+   "diff": -0.0105,
+   "interval": [
+    -0.0342,
+    0.0156
    ],
    "separated": false
   },
@@ -1590,10 +1753,10 @@
    "test": "margin_r2",
    "a": "loki",
    "b": "pulse",
-   "diff": -0.0222,
+   "diff": -0.0214,
    "interval": [
-    -0.0404,
-    -0.0013
+    -0.0382,
+    -0.0029
    ],
    "separated": true
   },
@@ -1601,10 +1764,10 @@
    "test": "margin_r2",
    "a": "loki",
    "b": "xpm",
-   "diff": -0.026,
+   "diff": -0.0204,
    "interval": [
-    -0.0561,
-    0.0046
+    -0.0482,
+    0.0085
    ],
    "separated": false
   },
@@ -1612,10 +1775,21 @@
    "test": "margin_r2",
    "a": "loki",
    "b": "xrapm",
-   "diff": -0.0298,
+   "diff": -0.0205,
    "interval": [
-    -0.0555,
-    0.001
+    -0.0454,
+    0.0091
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "openrapm",
+   "b": "phapm",
+   "diff": -0.0239,
+   "interval": [
+    -0.0611,
+    0.0116
    ],
    "separated": false
   },
@@ -1623,21 +1797,21 @@
    "test": "margin_r2",
    "a": "openrapm",
    "b": "pulse",
-   "diff": -0.0234,
+   "diff": -0.0348,
    "interval": [
-    -0.0556,
-    0.0065
+    -0.0693,
+    -0.0032
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "margin_r2",
    "a": "openrapm",
    "b": "xpm",
-   "diff": -0.0273,
+   "diff": -0.0338,
    "interval": [
-    -0.0667,
-    0.0084
+    -0.0751,
+    0.0031
    ],
    "separated": false
   },
@@ -1645,10 +1819,43 @@
    "test": "margin_r2",
    "a": "openrapm",
    "b": "xrapm",
-   "diff": -0.031,
+   "diff": -0.034,
    "interval": [
-    -0.0648,
-    0.004
+    -0.0693,
+    0.0024
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "phapm",
+   "b": "pulse",
+   "diff": -0.0108,
+   "interval": [
+    -0.0322,
+    0.0098
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "phapm",
+   "b": "xpm",
+   "diff": -0.0098,
+   "interval": [
+    -0.0342,
+    0.0116
+   ],
+   "separated": false
+  },
+  {
+   "test": "margin_r2",
+   "a": "phapm",
+   "b": "xrapm",
+   "diff": -0.01,
+   "interval": [
+    -0.0312,
+    0.014
    ],
    "separated": false
   },
@@ -1656,10 +1863,10 @@
    "test": "margin_r2",
    "a": "pulse",
    "b": "xpm",
-   "diff": -0.0038,
+   "diff": 0.001,
    "interval": [
-    -0.0347,
-    0.0245
+    -0.0269,
+    0.0274
    ],
    "separated": false
   },
@@ -1667,10 +1874,10 @@
    "test": "margin_r2",
    "a": "pulse",
    "b": "xrapm",
-   "diff": -0.0076,
+   "diff": 0.0008,
    "interval": [
-    -0.0276,
-    0.0139
+    -0.019,
+    0.0225
    ],
    "separated": false
   },
@@ -1678,10 +1885,10 @@
    "test": "margin_r2",
    "a": "xpm",
    "b": "xrapm",
-   "diff": -0.0038,
+   "diff": -0.0002,
    "interval": [
-    -0.0371,
-    0.0345
+    -0.0318,
+    0.037
    ],
    "separated": false
   },
@@ -1689,10 +1896,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "bpm_bbref",
-   "diff": -0.1521,
+   "diff": -0.1284,
    "interval": [
-    -0.3373,
-    0.0145
+    -0.2881,
+    0.0136
    ],
    "separated": false
   },
@@ -1700,10 +1907,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "danny",
-   "diff": 0.0424,
+   "diff": 0.0566,
    "interval": [
-    -0.0321,
-    0.1373
+    -0.0147,
+    0.1584
    ],
    "separated": false
   },
@@ -1711,10 +1918,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "darko",
-   "diff": -0.0131,
+   "diff": -0.0046,
    "interval": [
-    -0.1062,
-    0.0781
+    -0.0903,
+    0.0844
    ],
    "separated": false
   },
@@ -1722,10 +1929,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "epm",
-   "diff": -0.08,
+   "diff": -0.0469,
    "interval": [
-    -0.1858,
-    0.0121
+    -0.139,
+    0.0392
    ],
    "separated": false
   },
@@ -1733,10 +1940,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "epoch_apex",
-   "diff": -0.0715,
+   "diff": -0.0409,
    "interval": [
-    -0.171,
-    0.0217
+    -0.1267,
+    0.0522
    ],
    "separated": false
   },
@@ -1744,10 +1951,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "loki",
-   "diff": -0.0141,
+   "diff": -0.0046,
    "interval": [
-    -0.0805,
-    0.0577
+    -0.0652,
+    0.0621
    ],
    "separated": false
   },
@@ -1755,21 +1962,32 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "openrapm",
-   "diff": -0.188,
+   "diff": -0.1508,
    "interval": [
-    -0.3337,
-    -0.0609
+    -0.2845,
+    -0.0256
    ],
    "separated": true
   },
   {
    "test": "winpct_r",
    "a": "arc",
-   "b": "pulse",
-   "diff": -0.0649,
+   "b": "phapm",
+   "diff": -0.0758,
    "interval": [
-    -0.1598,
-    0.0264
+    -0.1777,
+    0.0288
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "arc",
+   "b": "pulse",
+   "diff": -0.0418,
+   "interval": [
+    -0.1234,
+    0.0453
    ],
    "separated": false
   },
@@ -1777,10 +1995,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "xpm",
-   "diff": -0.0336,
+   "diff": -0.003,
    "interval": [
-    -0.1301,
-    0.0739
+    -0.0977,
+    0.1138
    ],
    "separated": false
   },
@@ -1788,10 +2006,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "xrapm",
-   "diff": -0.1061,
+   "diff": -0.0682,
    "interval": [
-    -0.2226,
-    0.0144
+    -0.1676,
+    0.0422
    ],
    "separated": false
   },
@@ -1799,10 +2017,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "danny",
-   "diff": 0.1945,
+   "diff": 0.1851,
    "interval": [
-    0.0219,
-    0.3891
+    0.0329,
+    0.37
    ],
    "separated": true
   },
@@ -1810,10 +2028,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "darko",
-   "diff": 0.139,
+   "diff": 0.1238,
    "interval": [
-    0.0052,
-    0.2953
+    0.0091,
+    0.2573
    ],
    "separated": true
   },
@@ -1821,10 +2039,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "epm",
-   "diff": 0.0721,
+   "diff": 0.0815,
    "interval": [
-    -0.0577,
-    0.23
+    -0.0305,
+    0.2182
    ],
    "separated": false
   },
@@ -1832,10 +2050,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "epoch_apex",
-   "diff": 0.0806,
+   "diff": 0.0876,
    "interval": [
-    -0.0377,
-    0.2167
+    -0.0161,
+    0.2168
    ],
    "separated": false
   },
@@ -1843,10 +2061,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "loki",
-   "diff": 0.138,
+   "diff": 0.1238,
    "interval": [
-    -0.0217,
-    0.3149
+    -0.0121,
+    0.2796
    ],
    "separated": false
   },
@@ -1854,10 +2072,21 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "openrapm",
-   "diff": -0.0359,
+   "diff": -0.0223,
    "interval": [
-    -0.131,
-    0.0579
+    -0.122,
+    0.0813
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "bpm_bbref",
+   "b": "phapm",
+   "diff": 0.0526,
+   "interval": [
+    -0.0422,
+    0.1694
    ],
    "separated": false
   },
@@ -1865,10 +2094,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "pulse",
-   "diff": 0.0872,
+   "diff": 0.0866,
    "interval": [
-    -0.0317,
-    0.2214
+    -0.0177,
+    0.206
    ],
    "separated": false
   },
@@ -1876,21 +2105,21 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": 0.1185,
+   "diff": 0.1255,
    "interval": [
-    -0.0052,
-    0.2687
+    0.0085,
+    0.2722
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "xrapm",
-   "diff": 0.046,
+   "diff": 0.0602,
    "interval": [
-    -0.0554,
-    0.1663
+    -0.0234,
+    0.164
    ],
    "separated": false
   },
@@ -1898,10 +2127,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "darko",
-   "diff": -0.0556,
+   "diff": -0.0613,
    "interval": [
-    -0.1496,
-    0.0205
+    -0.1533,
+    0.014
    ],
    "separated": false
   },
@@ -1909,10 +2138,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "epm",
-   "diff": -0.1225,
+   "diff": -0.1036,
    "interval": [
-    -0.2156,
-    -0.0484
+    -0.1902,
+    -0.0339
    ],
    "separated": true
   },
@@ -1920,10 +2149,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "epoch_apex",
-   "diff": -0.1139,
+   "diff": -0.0975,
    "interval": [
-    -0.2022,
-    -0.0369
+    -0.1782,
+    -0.0276
    ],
    "separated": true
   },
@@ -1931,10 +2160,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "loki",
-   "diff": -0.0565,
+   "diff": -0.0613,
    "interval": [
-    -0.1575,
-    0.024
+    -0.1627,
+    0.0261
    ],
    "separated": false
   },
@@ -1942,10 +2171,21 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "openrapm",
-   "diff": -0.2304,
+   "diff": -0.2074,
    "interval": [
-    -0.391,
-    -0.097
+    -0.3608,
+    -0.0797
+   ],
+   "separated": true
+  },
+  {
+   "test": "winpct_r",
+   "a": "danny",
+   "b": "phapm",
+   "diff": -0.1325,
+   "interval": [
+    -0.2315,
+    -0.0438
    ],
    "separated": true
   },
@@ -1953,10 +2193,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "pulse",
-   "diff": -0.1073,
+   "diff": -0.0984,
    "interval": [
-    -0.2035,
-    -0.0277
+    -0.1885,
+    -0.0235
    ],
    "separated": true
   },
@@ -1964,10 +2204,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "xpm",
-   "diff": -0.076,
+   "diff": -0.0596,
    "interval": [
-    -0.1722,
-    0.0118
+    -0.1491,
+    0.026
    ],
    "separated": false
   },
@@ -1975,10 +2215,10 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "xrapm",
-   "diff": -0.1485,
+   "diff": -0.1249,
    "interval": [
-    -0.2714,
-    -0.0361
+    -0.2337,
+    -0.0249
    ],
    "separated": true
   },
@@ -1986,20 +2226,53 @@
    "test": "winpct_r",
    "a": "darko",
    "b": "epm",
-   "diff": -0.0669,
+   "diff": -0.0423,
    "interval": [
-    -0.1215,
-    -0.0124
+    -0.0925,
+    0.0093
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "darko",
+   "b": "epoch_apex",
+   "diff": -0.0363,
+   "interval": [
+    -0.0888,
+    0.0161
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "darko",
+   "b": "loki",
+   "diff": 0.0,
+   "interval": [
+    -0.0761,
+    0.0733
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "darko",
+   "b": "openrapm",
+   "diff": -0.1462,
+   "interval": [
+    -0.2531,
+    -0.0525
    ],
    "separated": true
   },
   {
    "test": "winpct_r",
    "a": "darko",
-   "b": "epoch_apex",
-   "diff": -0.0583,
+   "b": "phapm",
+   "diff": -0.0712,
    "interval": [
-    -0.1165,
+    -0.1369,
     -0.0028
    ],
    "separated": true
@@ -2007,44 +2280,22 @@
   {
    "test": "winpct_r",
    "a": "darko",
-   "b": "loki",
-   "diff": -0.0009,
+   "b": "pulse",
+   "diff": -0.0372,
    "interval": [
-    -0.0773,
-    0.0717
+    -0.0864,
+    0.0081
    ],
    "separated": false
   },
   {
    "test": "winpct_r",
    "a": "darko",
-   "b": "openrapm",
-   "diff": -0.1748,
-   "interval": [
-    -0.2994,
-    -0.0749
-   ],
-   "separated": true
-  },
-  {
-   "test": "winpct_r",
-   "a": "darko",
-   "b": "pulse",
-   "diff": -0.0518,
-   "interval": [
-    -0.1027,
-    -0.0045
-   ],
-   "separated": true
-  },
-  {
-   "test": "winpct_r",
-   "a": "darko",
    "b": "xpm",
-   "diff": -0.0204,
+   "diff": 0.0017,
    "interval": [
-    -0.0911,
-    0.0555
+    -0.0704,
+    0.0836
    ],
    "separated": false
   },
@@ -2052,21 +2303,21 @@
    "test": "winpct_r",
    "a": "darko",
    "b": "xrapm",
-   "diff": -0.0929,
+   "diff": -0.0636,
    "interval": [
-    -0.1623,
-    -0.019
+    -0.1257,
+    0.001
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "winpct_r",
    "a": "epm",
    "b": "epoch_apex",
-   "diff": 0.0086,
+   "diff": 0.006,
    "interval": [
-    -0.0281,
-    0.0435
+    -0.0286,
+    0.0419
    ],
    "separated": false
   },
@@ -2074,10 +2325,10 @@
    "test": "winpct_r",
    "a": "epm",
    "b": "loki",
-   "diff": 0.066,
+   "diff": 0.0423,
    "interval": [
-    -0.0304,
-    0.1611
+    -0.0544,
+    0.1348
    ],
    "separated": false
   },
@@ -2085,21 +2336,32 @@
    "test": "winpct_r",
    "a": "epm",
    "b": "openrapm",
-   "diff": -0.1079,
+   "diff": -0.1039,
    "interval": [
-    -0.2203,
-    -0.0192
+    -0.2027,
+    -0.0195
    ],
    "separated": true
   },
   {
    "test": "winpct_r",
    "a": "epm",
-   "b": "pulse",
-   "diff": 0.0151,
+   "b": "phapm",
+   "diff": -0.0289,
    "interval": [
-    -0.0409,
-    0.0645
+    -0.0858,
+    0.0291
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "epm",
+   "b": "pulse",
+   "diff": 0.0051,
+   "interval": [
+    -0.0543,
+    0.0564
    ],
    "separated": false
   },
@@ -2107,10 +2369,10 @@
    "test": "winpct_r",
    "a": "epm",
    "b": "xpm",
-   "diff": 0.0465,
+   "diff": 0.0439,
    "interval": [
-    -0.0409,
-    0.1388
+    -0.0377,
+    0.135
    ],
    "separated": false
   },
@@ -2118,10 +2380,10 @@
    "test": "winpct_r",
    "a": "epm",
    "b": "xrapm",
-   "diff": -0.026,
+   "diff": -0.0213,
    "interval": [
-    -0.0916,
-    0.0523
+    -0.0796,
+    0.0486
    ],
    "separated": false
   },
@@ -2129,10 +2391,10 @@
    "test": "winpct_r",
    "a": "epoch_apex",
    "b": "loki",
-   "diff": 0.0574,
+   "diff": 0.0363,
    "interval": [
-    -0.0303,
-    0.1416
+    -0.0494,
+    0.1179
    ],
    "separated": false
   },
@@ -2140,21 +2402,32 @@
    "test": "winpct_r",
    "a": "epoch_apex",
    "b": "openrapm",
-   "diff": -0.1165,
+   "diff": -0.1099,
    "interval": [
-    -0.2196,
-    -0.0346
+    -0.2078,
+    -0.0287
    ],
    "separated": true
   },
   {
    "test": "winpct_r",
    "a": "epoch_apex",
-   "b": "pulse",
-   "diff": 0.0066,
+   "b": "phapm",
+   "diff": -0.035,
    "interval": [
-    -0.0316,
-    0.0412
+    -0.0863,
+    0.0142
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "epoch_apex",
+   "b": "pulse",
+   "diff": -0.0009,
+   "interval": [
+    -0.0418,
+    0.0328
    ],
    "separated": false
   },
@@ -2164,8 +2437,8 @@
    "b": "xpm",
    "diff": 0.0379,
    "interval": [
-    -0.0286,
-    0.1145
+    -0.0224,
+    0.1078
    ],
    "separated": false
   },
@@ -2173,10 +2446,10 @@
    "test": "winpct_r",
    "a": "epoch_apex",
    "b": "xrapm",
-   "diff": -0.0346,
+   "diff": -0.0273,
    "interval": [
-    -0.0899,
-    0.0248
+    -0.076,
+    0.0246
    ],
    "separated": false
   },
@@ -2184,21 +2457,32 @@
    "test": "winpct_r",
    "a": "loki",
    "b": "openrapm",
-   "diff": -0.1739,
+   "diff": -0.1462,
    "interval": [
-    -0.3235,
-    -0.0359
+    -0.2861,
+    -0.0137
    ],
    "separated": true
   },
   {
    "test": "winpct_r",
    "a": "loki",
-   "b": "pulse",
-   "diff": -0.0508,
+   "b": "phapm",
+   "diff": -0.0712,
    "interval": [
-    -0.1228,
-    0.0251
+    -0.1726,
+    0.0328
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "loki",
+   "b": "pulse",
+   "diff": -0.0372,
+   "interval": [
+    -0.1064,
+    0.0359
    ],
    "separated": false
   },
@@ -2206,10 +2490,10 @@
    "test": "winpct_r",
    "a": "loki",
    "b": "xpm",
-   "diff": -0.0195,
+   "diff": 0.0016,
    "interval": [
-    -0.1067,
-    0.0766
+    -0.0879,
+    0.1065
    ],
    "separated": false
   },
@@ -2217,10 +2501,21 @@
    "test": "winpct_r",
    "a": "loki",
    "b": "xrapm",
-   "diff": -0.092,
+   "diff": -0.0636,
    "interval": [
-    -0.1865,
-    0.0041
+    -0.1539,
+    0.0296
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "openrapm",
+   "b": "phapm",
+   "diff": 0.0749,
+   "interval": [
+    -0.0045,
+    0.1625
    ],
    "separated": false
   },
@@ -2228,10 +2523,10 @@
    "test": "winpct_r",
    "a": "openrapm",
    "b": "pulse",
-   "diff": 0.1231,
+   "diff": 0.109,
    "interval": [
-    0.0359,
-    0.2331
+    0.0228,
+    0.2087
    ],
    "separated": true
   },
@@ -2239,10 +2534,10 @@
    "test": "winpct_r",
    "a": "openrapm",
    "b": "xpm",
-   "diff": 0.1544,
+   "diff": 0.1478,
    "interval": [
-    0.0585,
-    0.2701
+    0.0577,
+    0.2568
    ],
    "separated": true
   },
@@ -2250,10 +2545,43 @@
    "test": "winpct_r",
    "a": "openrapm",
    "b": "xrapm",
-   "diff": 0.0819,
+   "diff": 0.0825,
    "interval": [
-    -0.0061,
-    0.1986
+    -0.0036,
+    0.186
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "phapm",
+   "b": "pulse",
+   "diff": 0.034,
+   "interval": [
+    -0.0219,
+    0.0863
+   ],
+   "separated": false
+  },
+  {
+   "test": "winpct_r",
+   "a": "phapm",
+   "b": "xpm",
+   "diff": 0.0729,
+   "interval": [
+    0.0146,
+    0.1389
+   ],
+   "separated": true
+  },
+  {
+   "test": "winpct_r",
+   "a": "phapm",
+   "b": "xrapm",
+   "diff": 0.0076,
+   "interval": [
+    -0.0383,
+    0.0506
    ],
    "separated": false
   },
@@ -2261,10 +2589,10 @@
    "test": "winpct_r",
    "a": "pulse",
    "b": "xpm",
-   "diff": 0.0313,
+   "diff": 0.0388,
    "interval": [
-    -0.0304,
-    0.1058
+    -0.019,
+    0.1142
    ],
    "separated": false
   },
@@ -2272,10 +2600,10 @@
    "test": "winpct_r",
    "a": "pulse",
    "b": "xrapm",
-   "diff": -0.0412,
+   "diff": -0.0264,
    "interval": [
-    -0.0937,
-    0.0163
+    -0.0756,
+    0.0272
    ],
    "separated": false
   },
@@ -2283,10 +2611,10 @@
    "test": "winpct_r",
    "a": "xpm",
    "b": "xrapm",
-   "diff": -0.0725,
+   "diff": -0.0653,
    "interval": [
-    -0.1556,
-    0.0015
+    -0.1475,
+    0.0086
    ],
    "separated": false
   },
@@ -2294,32 +2622,32 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "bpm_bbref",
-   "diff": 1.18,
+   "diff": 1.3794,
    "interval": [
-    -0.2131,
-    2.5662
+    0.0946,
+    2.7162
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse",
    "a": "arc",
    "b": "danny",
-   "diff": 0.5625,
+   "diff": 0.4618,
    "interval": [
-    0.084,
-    0.9778
+    -0.0733,
+    0.9192
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "net_rmse",
    "a": "arc",
    "b": "darko",
-   "diff": 1.2366,
+   "diff": 1.3112,
    "interval": [
-    0.4995,
-    1.8732
+    0.6166,
+    1.9185
    ],
    "separated": true
   },
@@ -2327,10 +2655,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "epm",
-   "diff": 1.6932,
+   "diff": 1.6056,
    "interval": [
-    0.8435,
-    2.4748
+    0.8642,
+    2.3008
    ],
    "separated": true
   },
@@ -2338,10 +2666,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "epoch_apex",
-   "diff": 1.6828,
+   "diff": 1.6333,
    "interval": [
-    0.7385,
-    2.5677
+    0.7461,
+    2.4612
    ],
    "separated": true
   },
@@ -2349,10 +2677,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "loki",
-   "diff": 0.7378,
+   "diff": 0.7402,
    "interval": [
-    0.4025,
-    1.0427
+    0.4326,
+    1.0404
    ],
    "separated": true
   },
@@ -2360,10 +2688,21 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "openrapm",
-   "diff": 1.5691,
+   "diff": 1.4585,
    "interval": [
-    0.5282,
-    2.5885
+    0.4765,
+    2.4561
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "arc",
+   "b": "phapm",
+   "diff": -9.0007,
+   "interval": [
+    -9.8217,
+    -8.2368
    ],
    "separated": true
   },
@@ -2371,10 +2710,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "pulse",
-   "diff": 1.4076,
+   "diff": 1.3958,
    "interval": [
-    0.731,
-    2.0118
+    0.7615,
+    1.9685
    ],
    "separated": true
   },
@@ -2382,10 +2721,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "xpm",
-   "diff": -6.0319,
+   "diff": -6.3409,
    "interval": [
-    -6.758,
-    -5.3449
+    -7.0501,
+    -5.6602
    ],
    "separated": true
   },
@@ -2393,10 +2732,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "xrapm",
-   "diff": 1.5248,
+   "diff": 1.4827,
    "interval": [
-    0.6726,
-    2.297
+    0.6993,
+    2.1968
    ],
    "separated": true
   },
@@ -2404,10 +2743,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "danny",
-   "diff": -0.6175,
+   "diff": -0.9175,
    "interval": [
-    -1.8288,
-    0.5834
+    -2.1291,
+    0.2642
    ],
    "separated": false
   },
@@ -2415,10 +2754,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "darko",
-   "diff": 0.0566,
+   "diff": -0.0682,
    "interval": [
-    -0.9702,
-    1.1085
+    -1.1462,
+    0.963
    ],
    "separated": false
   },
@@ -2426,10 +2765,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "epm",
-   "diff": 0.5133,
+   "diff": 0.2262,
    "interval": [
-    -0.5201,
-    1.5323
+    -0.8394,
+    1.23
    ],
    "separated": false
   },
@@ -2437,10 +2776,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "epoch_apex",
-   "diff": 0.5028,
+   "diff": 0.2539,
    "interval": [
-    -0.4621,
-    1.4061
+    -0.7251,
+    1.1307
    ],
    "separated": false
   },
@@ -2448,10 +2787,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "loki",
-   "diff": -0.4422,
+   "diff": -0.6392,
    "interval": [
-    -1.7197,
-    0.8495
+    -1.9216,
+    0.5736
    ],
    "separated": false
   },
@@ -2459,21 +2798,32 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "openrapm",
-   "diff": 0.3891,
+   "diff": 0.0791,
    "interval": [
-    -0.6366,
-    1.3733
+    -0.9833,
+    1.0625
    ],
    "separated": false
   },
   {
    "test": "net_rmse",
    "a": "bpm_bbref",
-   "b": "pulse",
-   "diff": 0.2276,
+   "b": "phapm",
+   "diff": -10.3801,
    "interval": [
-    -0.7877,
-    1.1989
+    -11.754,
+    -9.0141
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "bpm_bbref",
+   "b": "pulse",
+   "diff": 0.0164,
+   "interval": [
+    -1.0424,
+    1.0351
    ],
    "separated": false
   },
@@ -2481,10 +2831,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": -7.2119,
+   "diff": -7.7203,
    "interval": [
-    -8.5801,
-    -5.8311
+    -8.9842,
+    -6.4393
    ],
    "separated": true
   },
@@ -2492,10 +2842,10 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "xrapm",
-   "diff": 0.3448,
+   "diff": 0.1033,
    "interval": [
-    -0.6297,
-    1.2758
+    -0.8526,
+    0.9679
    ],
    "separated": false
   },
@@ -2503,10 +2853,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "darko",
-   "diff": 0.6741,
+   "diff": 0.8494,
    "interval": [
-    0.2093,
-    1.0986
+    0.3848,
+    1.2591
    ],
    "separated": true
   },
@@ -2514,10 +2864,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "epm",
-   "diff": 1.1308,
+   "diff": 1.1438,
    "interval": [
-    0.5827,
-    1.6399
+    0.6595,
+    1.5738
    ],
    "separated": true
   },
@@ -2525,10 +2875,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "epoch_apex",
-   "diff": 1.1203,
+   "diff": 1.1714,
    "interval": [
-    0.4568,
-    1.7616
+    0.5512,
+    1.7656
    ],
    "separated": true
   },
@@ -2536,10 +2886,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "loki",
-   "diff": 0.1753,
+   "diff": 0.2783,
    "interval": [
-    -0.1656,
-    0.5417
+    -0.1065,
+    0.7032
    ],
    "separated": false
   },
@@ -2547,10 +2897,21 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "openrapm",
-   "diff": 1.0066,
+   "diff": 0.9966,
    "interval": [
-    0.0858,
-    1.9239
+    0.0838,
+    1.8927
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "danny",
+   "b": "phapm",
+   "diff": -9.4626,
+   "interval": [
+    -10.3489,
+    -8.6293
    ],
    "separated": true
   },
@@ -2558,10 +2919,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "pulse",
-   "diff": 0.8451,
+   "diff": 0.9339,
    "interval": [
-    0.415,
-    1.2362
+    0.5675,
+    1.2709
    ],
    "separated": true
   },
@@ -2569,10 +2930,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "xpm",
-   "diff": -6.5944,
+   "diff": -6.8027,
    "interval": [
-    -7.53,
-    -5.6918
+    -7.6434,
+    -5.9699
    ],
    "separated": true
   },
@@ -2580,10 +2941,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "xrapm",
-   "diff": 0.9624,
+   "diff": 1.0209,
    "interval": [
-    0.2584,
-    1.5891
+    0.3564,
+    1.6159
    ],
    "separated": true
   },
@@ -2591,10 +2952,10 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "epm",
-   "diff": 0.4567,
+   "diff": 0.2944,
    "interval": [
-    0.1743,
-    0.7581
+    0.0551,
+    0.5419
    ],
    "separated": true
   },
@@ -2602,43 +2963,54 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "epoch_apex",
-   "diff": 0.4462,
+   "diff": 0.3221,
    "interval": [
-    0.0863,
-    0.8024
+    -0.031,
+    0.663
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse",
+   "a": "darko",
+   "b": "loki",
+   "diff": -0.5711,
+   "interval": [
+    -1.0745,
+    -0.0461
    ],
    "separated": true
   },
   {
    "test": "net_rmse",
    "a": "darko",
-   "b": "loki",
-   "diff": -0.4988,
+   "b": "openrapm",
+   "diff": 0.1473,
    "interval": [
-    -1.0124,
-    0.0456
+    -0.562,
+    0.8669
    ],
    "separated": false
   },
   {
    "test": "net_rmse",
    "a": "darko",
-   "b": "openrapm",
-   "diff": 0.3325,
+   "b": "phapm",
+   "diff": -10.3119,
    "interval": [
-    -0.4158,
-    1.0441
+    -11.255,
+    -9.3246
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse",
    "a": "darko",
    "b": "pulse",
-   "diff": 0.171,
+   "diff": 0.0846,
    "interval": [
-    -0.1116,
-    0.4195
+    -0.1947,
+    0.3452
    ],
    "separated": false
   },
@@ -2646,10 +3018,10 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "xpm",
-   "diff": -7.2685,
+   "diff": -7.6521,
    "interval": [
-    -8.3177,
-    -6.1533
+    -8.6267,
+    -6.6422
    ],
    "separated": true
   },
@@ -2657,10 +3029,10 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "xrapm",
-   "diff": 0.2882,
+   "diff": 0.1715,
    "interval": [
-    -0.1903,
-    0.7169
+    -0.3254,
+    0.5981
    ],
    "separated": false
   },
@@ -2668,10 +3040,10 @@
    "test": "net_rmse",
    "a": "epm",
    "b": "epoch_apex",
-   "diff": -0.0104,
+   "diff": 0.0277,
    "interval": [
-    -0.3652,
-    0.3075
+    -0.3161,
+    0.3453
    ],
    "separated": false
   },
@@ -2679,10 +3051,10 @@
    "test": "net_rmse",
    "a": "epm",
    "b": "loki",
-   "diff": -0.9555,
+   "diff": -0.8655,
    "interval": [
-    -1.5791,
-    -0.302
+    -1.4429,
+    -0.2642
    ],
    "separated": true
   },
@@ -2690,21 +3062,32 @@
    "test": "net_rmse",
    "a": "epm",
    "b": "openrapm",
-   "diff": -0.1242,
+   "diff": -0.1471,
    "interval": [
-    -0.9662,
-    0.6566
+    -0.8851,
+    0.5859
    ],
    "separated": false
   },
   {
    "test": "net_rmse",
    "a": "epm",
-   "b": "pulse",
-   "diff": -0.2857,
+   "b": "phapm",
+   "diff": -10.6064,
    "interval": [
-    -0.5991,
-    0.0167
+    -11.5784,
+    -9.6153
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "epm",
+   "b": "pulse",
+   "diff": -0.2098,
+   "interval": [
+    -0.4951,
+    0.0658
    ],
    "separated": false
   },
@@ -2712,10 +3095,10 @@
    "test": "net_rmse",
    "a": "epm",
    "b": "xpm",
-   "diff": -7.7251,
+   "diff": -7.9465,
    "interval": [
-    -8.9008,
-    -6.5603
+    -8.9429,
+    -6.9611
    ],
    "separated": true
   },
@@ -2723,10 +3106,10 @@
    "test": "net_rmse",
    "a": "epm",
    "b": "xrapm",
-   "diff": -0.1684,
+   "diff": -0.1229,
    "interval": [
-    -0.6331,
-    0.1758
+    -0.6072,
+    0.2409
    ],
    "separated": false
   },
@@ -2734,10 +3117,10 @@
    "test": "net_rmse",
    "a": "epoch_apex",
    "b": "loki",
-   "diff": -0.945,
+   "diff": -0.8931,
    "interval": [
-    -1.6603,
-    -0.1977
+    -1.5932,
+    -0.1875
    ],
    "separated": true
   },
@@ -2745,21 +3128,32 @@
    "test": "net_rmse",
    "a": "epoch_apex",
    "b": "openrapm",
-   "diff": -0.1137,
+   "diff": -0.1748,
    "interval": [
-    -0.8296,
-    0.5329
+    -0.8344,
+    0.4358
    ],
    "separated": false
   },
   {
    "test": "net_rmse",
    "a": "epoch_apex",
-   "b": "pulse",
-   "diff": -0.2752,
+   "b": "phapm",
+   "diff": -10.634,
    "interval": [
-    -0.6788,
-    0.1086
+    -11.7082,
+    -9.5479
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "epoch_apex",
+   "b": "pulse",
+   "diff": -0.2375,
+   "interval": [
+    -0.6388,
+    0.1413
    ],
    "separated": false
   },
@@ -2767,10 +3161,10 @@
    "test": "net_rmse",
    "a": "epoch_apex",
    "b": "xpm",
-   "diff": -7.7147,
+   "diff": -7.9742,
    "interval": [
-    -8.9644,
-    -6.4611
+    -9.0903,
+    -6.8109
    ],
    "separated": true
   },
@@ -2778,10 +3172,10 @@
    "test": "net_rmse",
    "a": "epoch_apex",
    "b": "xrapm",
-   "diff": -0.158,
+   "diff": -0.1506,
    "interval": [
-    -0.6336,
-    0.2682
+    -0.6466,
+    0.3203
    ],
    "separated": false
   },
@@ -2789,21 +3183,32 @@
    "test": "net_rmse",
    "a": "loki",
    "b": "openrapm",
-   "diff": 0.8313,
+   "diff": 0.7183,
    "interval": [
-    -0.0828,
-    1.7836
+    -0.2234,
+    1.6998
    ],
    "separated": false
   },
   {
    "test": "net_rmse",
    "a": "loki",
-   "b": "pulse",
-   "diff": 0.6698,
+   "b": "phapm",
+   "diff": -9.7409,
    "interval": [
-    0.1761,
-    1.1138
+    -10.6249,
+    -8.8983
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "loki",
+   "b": "pulse",
+   "diff": 0.6556,
+   "interval": [
+    0.1839,
+    1.0592
    ],
    "separated": true
   },
@@ -2811,10 +3216,10 @@
    "test": "net_rmse",
    "a": "loki",
    "b": "xpm",
-   "diff": -6.7697,
+   "diff": -7.081,
    "interval": [
-    -7.6355,
-    -5.9051
+    -7.9191,
+    -6.2558
    ],
    "separated": true
   },
@@ -2822,10 +3227,21 @@
    "test": "net_rmse",
    "a": "loki",
    "b": "xrapm",
-   "diff": 0.787,
+   "diff": 0.7425,
    "interval": [
-    0.076,
-    1.4536
+    0.0924,
+    1.3601
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "openrapm",
+   "b": "phapm",
+   "diff": -10.4592,
+   "interval": [
+    -11.4356,
+    -9.5199
    ],
    "separated": true
   },
@@ -2833,10 +3249,10 @@
    "test": "net_rmse",
    "a": "openrapm",
    "b": "pulse",
-   "diff": -0.1615,
+   "diff": -0.0627,
    "interval": [
-    -0.9556,
-    0.6441
+    -0.8578,
+    0.7215
    ],
    "separated": false
   },
@@ -2844,10 +3260,10 @@
    "test": "net_rmse",
    "a": "openrapm",
    "b": "xpm",
-   "diff": -7.601,
+   "diff": -7.7994,
    "interval": [
-    -8.7422,
-    -6.4384
+    -8.9135,
+    -6.6715
    ],
    "separated": true
   },
@@ -2855,21 +3271,54 @@
    "test": "net_rmse",
    "a": "openrapm",
    "b": "xrapm",
-   "diff": -0.0443,
+   "diff": 0.0242,
    "interval": [
-    -0.8029,
-    0.7927
+    -0.7034,
+    0.7933
    ],
    "separated": false
   },
   {
    "test": "net_rmse",
+   "a": "phapm",
+   "b": "pulse",
+   "diff": 10.3965,
+   "interval": [
+    9.5276,
+    11.283
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "phapm",
+   "b": "xpm",
+   "diff": 2.6598,
+   "interval": [
+    2.035,
+    3.3248
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
+   "a": "phapm",
+   "b": "xrapm",
+   "diff": 10.4834,
+   "interval": [
+    9.5533,
+    11.3248
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse",
    "a": "pulse",
    "b": "xpm",
-   "diff": -7.4395,
+   "diff": -7.7367,
    "interval": [
-    -8.4734,
-    -6.4001
+    -8.6464,
+    -6.8335
    ],
    "separated": true
   },
@@ -2877,10 +3326,10 @@
    "test": "net_rmse",
    "a": "pulse",
    "b": "xrapm",
-   "diff": 0.1172,
+   "diff": 0.0869,
    "interval": [
-    -0.2721,
-    0.4749
+    -0.3372,
+    0.4613
    ],
    "separated": false
   },
@@ -2888,10 +3337,10 @@
    "test": "net_rmse",
    "a": "xpm",
    "b": "xrapm",
-   "diff": 7.5567,
+   "diff": 7.8236,
    "interval": [
-    6.4308,
-    8.6483
+    6.8394,
+    8.7545
    ],
    "separated": true
   },
@@ -2899,10 +3348,10 @@
    "test": "net_rmse_centered",
    "a": "arc",
    "b": "bpm_bbref",
-   "diff": 0.5169,
+   "diff": 0.7123,
    "interval": [
-    -0.4662,
-    1.4262
+    -0.152,
+    1.593
    ],
    "separated": false
   },
@@ -2910,10 +3359,10 @@
    "test": "net_rmse_centered",
    "a": "arc",
    "b": "danny",
-   "diff": -0.0222,
+   "diff": -0.2123,
    "interval": [
-    -0.3673,
-    0.2994
+    -0.6043,
+    0.166
    ],
    "separated": false
   },
@@ -2921,21 +3370,21 @@
    "test": "net_rmse_centered",
    "a": "arc",
    "b": "darko",
-   "diff": 0.3826,
+   "diff": 0.3401,
    "interval": [
-    0.001,
-    0.7419
+    -0.0715,
+    0.729
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "net_rmse_centered",
    "a": "arc",
    "b": "epm",
-   "diff": 0.8545,
+   "diff": 0.6515,
    "interval": [
-    0.3675,
-    1.3619
+    0.1499,
+    1.126
    ],
    "separated": true
   },
@@ -2943,10 +3392,10 @@
    "test": "net_rmse_centered",
    "a": "arc",
    "b": "epoch_apex",
-   "diff": 0.8204,
+   "diff": 0.6388,
    "interval": [
-    0.3552,
-    1.2159
+    0.1403,
+    1.072
    ],
    "separated": true
   },
@@ -2954,10 +3403,10 @@
    "test": "net_rmse_centered",
    "a": "arc",
    "b": "loki",
-   "diff": 0.1537,
+   "diff": 0.0841,
    "interval": [
-    -0.1241,
-    0.4266
+    -0.1479,
+    0.3147
    ],
    "separated": false
   },
@@ -2965,98 +3414,109 @@
    "test": "net_rmse_centered",
    "a": "arc",
    "b": "openrapm",
-   "diff": 0.7948,
+   "diff": 0.5609,
    "interval": [
-    -0.0751,
-    1.5764
+    -0.3143,
+    1.3579
    ],
    "separated": false
   },
   {
    "test": "net_rmse_centered",
    "a": "arc",
-   "b": "pulse",
-   "diff": 0.6157,
+   "b": "phapm",
+   "diff": 0.5163,
    "interval": [
-    0.2757,
-    0.9542
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "xpm",
-   "diff": 0.5373,
-   "interval": [
-    0.0405,
-    0.9898
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "arc",
-   "b": "xrapm",
-   "diff": 0.7316,
-   "interval": [
-    0.113,
-    1.3416
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "danny",
-   "diff": -0.5391,
-   "interval": [
-    -1.4307,
-    0.3884
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "darko",
-   "diff": -0.1343,
-   "interval": [
-    -0.9962,
-    0.7253
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "epm",
-   "diff": 0.3376,
-   "interval": [
-    -0.5462,
-    1.2199
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "bpm_bbref",
-   "b": "epoch_apex",
-   "diff": 0.3035,
-   "interval": [
-    -0.4761,
+    -0.031,
     1.0475
    ],
    "separated": false
   },
   {
    "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "pulse",
+   "diff": 0.5041,
+   "interval": [
+    0.138,
+    0.8343
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "xpm",
+   "diff": 0.3686,
+   "interval": [
+    -0.1601,
+    0.8387
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "arc",
+   "b": "xrapm",
+   "diff": 0.5895,
+   "interval": [
+    -0.0206,
+    1.1884
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "danny",
+   "diff": -0.9246,
+   "interval": [
+    -1.8315,
+    0.0162
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "darko",
+   "diff": -0.3722,
+   "interval": [
+    -1.1818,
+    0.4347
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "epm",
+   "diff": -0.0609,
+   "interval": [
+    -0.9011,
+    0.7464
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "epoch_apex",
+   "diff": -0.0735,
+   "interval": [
+    -0.8002,
+    0.648
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
    "a": "bpm_bbref",
    "b": "loki",
-   "diff": -0.3631,
+   "diff": -0.6282,
    "interval": [
-    -1.3044,
-    0.6301
+    -1.5413,
+    0.2952
    ],
    "separated": false
   },
@@ -3064,10 +3524,21 @@
    "test": "net_rmse_centered",
    "a": "bpm_bbref",
    "b": "openrapm",
-   "diff": 0.2779,
+   "diff": -0.1514,
    "interval": [
-    -0.5981,
-    1.1515
+    -0.9951,
+    0.7131
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "bpm_bbref",
+   "b": "phapm",
+   "diff": -0.196,
+   "interval": [
+    -0.9265,
+    0.4769
    ],
    "separated": false
   },
@@ -3075,10 +3546,10 @@
    "test": "net_rmse_centered",
    "a": "bpm_bbref",
    "b": "pulse",
-   "diff": 0.0989,
+   "diff": -0.2082,
    "interval": [
-    -0.6845,
-    0.8819
+    -0.9771,
+    0.543
    ],
    "separated": false
   },
@@ -3086,10 +3557,10 @@
    "test": "net_rmse_centered",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": 0.0205,
+   "diff": -0.3437,
    "interval": [
-    -0.7986,
-    0.8777
+    -1.1039,
+    0.4518
    ],
    "separated": false
   },
@@ -3097,10 +3568,10 @@
    "test": "net_rmse_centered",
    "a": "bpm_bbref",
    "b": "xrapm",
-   "diff": 0.2148,
+   "diff": -0.1228,
    "interval": [
-    -0.5754,
-    0.9586
+    -0.8293,
+    0.49
    ],
    "separated": false
   },
@@ -3108,10 +3579,10 @@
    "test": "net_rmse_centered",
    "a": "danny",
    "b": "darko",
-   "diff": 0.4048,
+   "diff": 0.5524,
    "interval": [
-    0.0457,
-    0.7648
+    0.1675,
+    0.9276
    ],
    "separated": true
   },
@@ -3119,10 +3590,10 @@
    "test": "net_rmse_centered",
    "a": "danny",
    "b": "epm",
-   "diff": 0.8767,
+   "diff": 0.8638,
    "interval": [
-    0.4262,
-    1.3253
+    0.4651,
+    1.2623
    ],
    "separated": true
   },
@@ -3130,10 +3601,10 @@
    "test": "net_rmse_centered",
    "a": "danny",
    "b": "epoch_apex",
-   "diff": 0.8426,
+   "diff": 0.8512,
    "interval": [
-    0.4201,
-    1.2181
+    0.4463,
+    1.1957
    ],
    "separated": true
   },
@@ -3141,10 +3612,10 @@
    "test": "net_rmse_centered",
    "a": "danny",
    "b": "loki",
-   "diff": 0.1759,
+   "diff": 0.2964,
    "interval": [
-    -0.1914,
-    0.5246
+    -0.1061,
+    0.7002
    ],
    "separated": false
   },
@@ -3152,21 +3623,32 @@
    "test": "net_rmse_centered",
    "a": "danny",
    "b": "openrapm",
-   "diff": 0.8169,
+   "diff": 0.7732,
    "interval": [
-    -0.1232,
-    1.637
+    -0.1161,
+    1.5648
    ],
    "separated": false
   },
   {
    "test": "net_rmse_centered",
    "a": "danny",
-   "b": "pulse",
-   "diff": 0.6379,
+   "b": "phapm",
+   "diff": 0.7287,
    "interval": [
-    0.2561,
-    0.9834
+    0.0905,
+    1.3077
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "danny",
+   "b": "pulse",
+   "diff": 0.7164,
+   "interval": [
+    0.349,
+    1.0455
    ],
    "separated": true
   },
@@ -3174,10 +3656,10 @@
    "test": "net_rmse_centered",
    "a": "danny",
    "b": "xpm",
-   "diff": 0.5595,
+   "diff": 0.581,
    "interval": [
-    0.0234,
-    1.0195
+    0.08,
+    1.0022
    ],
    "separated": true
   },
@@ -3185,10 +3667,10 @@
    "test": "net_rmse_centered",
    "a": "danny",
    "b": "xrapm",
-   "diff": 0.7538,
+   "diff": 0.8018,
    "interval": [
-    0.091,
-    1.391
+    0.1389,
+    1.4302
    ],
    "separated": true
   },
@@ -3196,10 +3678,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "epm",
-   "diff": 0.4719,
+   "diff": 0.3114,
    "interval": [
-    0.2035,
-    0.7697
+    0.0838,
+    0.5416
    ],
    "separated": true
   },
@@ -3207,10 +3689,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "epoch_apex",
-   "diff": 0.4378,
+   "diff": 0.2988,
    "interval": [
-    0.1533,
-    0.6827
+    0.01,
+    0.5608
    ],
    "separated": true
   },
@@ -3218,10 +3700,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "loki",
-   "diff": -0.2289,
+   "diff": -0.256,
    "interval": [
-    -0.5916,
-    0.1369
+    -0.6176,
+    0.1337
    ],
    "separated": false
   },
@@ -3229,10 +3711,21 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "openrapm",
-   "diff": 0.4122,
+   "diff": 0.2208,
    "interval": [
-    -0.3646,
-    1.1371
+    -0.4978,
+    0.8956
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "darko",
+   "b": "phapm",
+   "diff": 0.1763,
+   "interval": [
+    -0.2314,
+    0.5358
    ],
    "separated": false
   },
@@ -3240,10 +3733,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "pulse",
-   "diff": 0.2332,
+   "diff": 0.164,
    "interval": [
-    -0.0149,
-    0.474
+    -0.0734,
+    0.3888
    ],
    "separated": false
   },
@@ -3251,10 +3744,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "xpm",
-   "diff": 0.1547,
+   "diff": 0.0286,
    "interval": [
-    -0.2501,
-    0.5393
+    -0.3554,
+    0.399
    ],
    "separated": false
   },
@@ -3262,10 +3755,10 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "xrapm",
-   "diff": 0.349,
+   "diff": 0.2494,
    "interval": [
-    -0.1185,
-    0.7834
+    -0.2274,
+    0.6673
    ],
    "separated": false
   },
@@ -3273,10 +3766,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "epoch_apex",
-   "diff": -0.0341,
+   "diff": -0.0126,
    "interval": [
-    -0.3535,
-    0.2137
+    -0.2563,
+    0.2121
    ],
    "separated": false
   },
@@ -3284,10 +3777,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "loki",
-   "diff": -0.7007,
+   "diff": -0.5674,
    "interval": [
-    -1.2036,
-    -0.1885
+    -1.023,
+    -0.1012
    ],
    "separated": true
   },
@@ -3295,10 +3788,21 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "openrapm",
-   "diff": -0.0597,
+   "diff": -0.0906,
    "interval": [
-    -1.0018,
-    0.7743
+    -0.8512,
+    0.6379
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "epm",
+   "b": "phapm",
+   "diff": -0.1351,
+   "interval": [
+    -0.5463,
+    0.2261
    ],
    "separated": false
   },
@@ -3306,10 +3810,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "pulse",
-   "diff": -0.2387,
+   "diff": -0.1473,
    "interval": [
-    -0.5428,
-    0.0408
+    -0.4255,
+    0.1122
    ],
    "separated": false
   },
@@ -3317,10 +3821,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "xpm",
-   "diff": -0.3171,
+   "diff": -0.2828,
    "interval": [
-    -0.9552,
-    0.2406
+    -0.7567,
+    0.1552
    ],
    "separated": false
   },
@@ -3328,10 +3832,10 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "xrapm",
-   "diff": -0.1228,
+   "diff": -0.0619,
    "interval": [
-    -0.5736,
-    0.2258
+    -0.5313,
+    0.3013
    ],
    "separated": false
   },
@@ -3339,10 +3843,10 @@
    "test": "net_rmse_centered",
    "a": "epoch_apex",
    "b": "loki",
-   "diff": -0.6667,
+   "diff": -0.5548,
    "interval": [
-    -1.0774,
-    -0.2061
+    -0.9872,
+    -0.086
    ],
    "separated": true
   },
@@ -3350,109 +3854,142 @@
    "test": "net_rmse_centered",
    "a": "epoch_apex",
    "b": "openrapm",
-   "diff": -0.0256,
+   "diff": -0.0779,
+   "interval": [
+    -0.6916,
+    0.5274
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "epoch_apex",
+   "b": "phapm",
+   "diff": -0.1225,
+   "interval": [
+    -0.5282,
+    0.2722
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "epoch_apex",
+   "b": "pulse",
+   "diff": -0.1347,
+   "interval": [
+    -0.3813,
+    0.1345
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "epoch_apex",
+   "b": "xpm",
+   "diff": -0.2702,
+   "interval": [
+    -0.6009,
+    0.0381
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "epoch_apex",
+   "b": "xrapm",
+   "diff": -0.0493,
+   "interval": [
+    -0.4805,
+    0.3623
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "loki",
+   "b": "openrapm",
+   "diff": 0.4768,
+   "interval": [
+    -0.3725,
+    1.2877
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "loki",
+   "b": "phapm",
+   "diff": 0.4323,
+   "interval": [
+    -0.1621,
+    0.9659
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "loki",
+   "b": "pulse",
+   "diff": 0.4201,
+   "interval": [
+    0.0601,
+    0.7338
+   ],
+   "separated": true
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "loki",
+   "b": "xpm",
+   "diff": 0.2846,
+   "interval": [
+    -0.2533,
+    0.7852
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "loki",
+   "b": "xrapm",
+   "diff": 0.5055,
+   "interval": [
+    -0.1001,
+    1.072
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "openrapm",
+   "b": "phapm",
+   "diff": -0.0445,
+   "interval": [
+    -0.7608,
+    0.6826
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "openrapm",
+   "b": "pulse",
+   "diff": -0.0568,
+   "interval": [
+    -0.8066,
+    0.7166
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "openrapm",
+   "b": "xpm",
+   "diff": -0.1922,
    "interval": [
     -0.7452,
-    0.6632
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "epoch_apex",
-   "b": "pulse",
-   "diff": -0.2047,
-   "interval": [
-    -0.4511,
-    0.0711
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "epoch_apex",
-   "b": "xpm",
-   "diff": -0.2831,
-   "interval": [
-    -0.7122,
-    0.0972
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "epoch_apex",
-   "b": "xrapm",
-   "diff": -0.0888,
-   "interval": [
-    -0.4935,
-    0.3258
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "loki",
-   "b": "openrapm",
-   "diff": 0.641,
-   "interval": [
-    -0.1625,
-    1.4297
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "loki",
-   "b": "pulse",
-   "diff": 0.462,
-   "interval": [
-    0.0897,
-    0.8031
-   ],
-   "separated": true
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "loki",
-   "b": "xpm",
-   "diff": 0.3836,
-   "interval": [
-    -0.0932,
-    0.8459
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "loki",
-   "b": "xrapm",
-   "diff": 0.5779,
-   "interval": [
-    -0.038,
-    1.1766
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "openrapm",
-   "b": "pulse",
-   "diff": -0.179,
-   "interval": [
-    -0.9875,
-    0.6981
-   ],
-   "separated": false
-  },
-  {
-   "test": "net_rmse_centered",
-   "a": "openrapm",
-   "b": "xpm",
-   "diff": -0.2574,
-   "interval": [
-    -0.8033,
-    0.3465
+    0.4166
    ],
    "separated": false
   },
@@ -3460,10 +3997,43 @@
    "test": "net_rmse_centered",
    "a": "openrapm",
    "b": "xrapm",
-   "diff": -0.0631,
+   "diff": 0.0286,
    "interval": [
-    -0.932,
-    0.8424
+    -0.7808,
+    0.8022
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "phapm",
+   "b": "pulse",
+   "diff": -0.0122,
+   "interval": [
+    -0.356,
+    0.3623
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "phapm",
+   "b": "xpm",
+   "diff": -0.1477,
+   "interval": [
+    -0.6296,
+    0.3449
+   ],
+   "separated": false
+  },
+  {
+   "test": "net_rmse_centered",
+   "a": "phapm",
+   "b": "xrapm",
+   "diff": 0.0732,
+   "interval": [
+    -0.2267,
+    0.3645
    ],
    "separated": false
   },
@@ -3471,10 +4041,10 @@
    "test": "net_rmse_centered",
    "a": "pulse",
    "b": "xpm",
-   "diff": -0.0784,
+   "diff": -0.1355,
    "interval": [
-    -0.5956,
-    0.3742
+    -0.587,
+    0.2596
    ],
    "separated": false
   },
@@ -3482,10 +4052,10 @@
    "test": "net_rmse_centered",
    "a": "pulse",
    "b": "xrapm",
-   "diff": 0.1159,
+   "diff": 0.0854,
    "interval": [
-    -0.2617,
-    0.4934
+    -0.3446,
+    0.477
    ],
    "separated": false
   },
@@ -3493,10 +4063,10 @@
    "test": "net_rmse_centered",
    "a": "xpm",
    "b": "xrapm",
-   "diff": 0.1943,
+   "diff": 0.2209,
    "interval": [
-    -0.4341,
-    0.8569
+    -0.3767,
+    0.7968
    ],
    "separated": false
   }
