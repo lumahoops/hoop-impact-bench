@@ -35,6 +35,8 @@ changes meaning between versions (from 2.0.0, `net_rmse` is the raw error and `n
 - 2026-12-22: xPM's dynamic row used its preseason file through 2026-12-21. It now uses VORP.app's in-season values,
   pulled each morning; 2026-10-31 to 2026-12-21 come from VORP.app's dated history (label backfill). xPM moves from 4th
   to 2nd on the dynamic board. No other score changes.
+- 2026-12-22: Danny Harlan's EPM projection leaves the dynamic board, which compares ratings that update. It stays on
+  the preseason board.
 - 2026-12-22: EPOCH Daily APEX, EPOCH's in-season rating, joins as a late entry next to the preseason projection EPOCH
   submitted. Saved each morning from 2026-12-22; 2026-10-31 to 2026-12-21 come from EPOCH's dated daily file (label
   backfill). Late entries that cover each other's games appear in each other's tables.

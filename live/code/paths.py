@@ -39,7 +39,9 @@ VIEW_NAMES = {"full": "Full forecast", "established": "Established players"}
 FROZEN_DROPPED = {"arc_2yr": "a 2-year window ending 2025-26, not a forecast, with no rookies; ARC Live stays on the daily board"}
 # Metrics kept in the daily snapshots (fingerprints committed) but not scored on the dynamic board (2026-12-16).
 DAILY_DROPPED = {"lebron": "BBall Index moved LEBRON to a new site that the daily pull did not read, so every daily snapshot "
-                            "through 2026-12-16 holds the 2025-26 final instead of the 2026-27 values published then"}
+                            "through 2026-12-16 holds the 2025-26 final instead of the 2026-27 values published then",
+                "danny": "a preseason projection that is never updated during the season; it is scored on the preseason "
+                         "board (2026-12-22)"}
 # Metrics saved in the daily snapshots (fingerprints committed) from 2026-12-21 but not scored on the dynamic board:
 # submissions that joined after it started. Each is scored in its own table on the games after it joined
 # (live/code/late_score.py, live/snapshots/late.json; PROTOCOL.md amendment 2026-12-21).

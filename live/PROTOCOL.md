@@ -89,6 +89,19 @@ Made after 298 games on the dynamic board.
   on the new site.
 - The history files keep the LEBRON rows published through 2026-12-15.
 
+## Amendment, 2026-12-22: EPM projection off the dynamic board
+
+Made after 325 games on the dynamic board.
+
+- Danny Harlan's EPM projection is a preseason file that is never updated during the season. The dynamic board
+  compares ratings that update, so the projection is no longer scored there, in either view, and is left out of the
+  consensus (`DAILY_DROPPED` in `live/code/paths.py`). It stays on the preseason board, where it is compared with the
+  other preseason files.
+- Its daily snapshots and fingerprints stay as committed. The other metrics' scores and games are unchanged; the
+  consensus row, rank ranges, P(best) and pairwise gaps change.
+- Every other metric on the dynamic board changed its values during the season (one fingerprint per update in
+  `live/snapshots/daily/`).
+
 ## Amendment, 2026-12-21: metrics that join after the dynamic board started
 
 Made after 325 games on the dynamic board.
@@ -101,12 +114,15 @@ Made after 325 games on the dynamic board.
   received, and that commit is its proof of time; the same file is used for every game after it. A daily metric is
   saved each morning with the others (`live/snapshots/daily/<date>.json`); it joins with the first morning it is saved.
 - Joined so far: EPOCH XPM projection (fixed file, 2026-11-06 21:02 UTC, issue #3), PRISM (daily, from 2026-12-21,
-  issue #4), PHAPM (LUMA's, daily, from the 2026-12-20 games; spec frozen
-  2026-12-19) and EPOCH Daily APEX (daily from 2026-12-22; 2026-11-06 to
-  2026-12-21 from EPOCH's dated daily file, label backfill).
+  issue #4), PHAPM (LUMA's, daily, spec frozen 2026-12-19; 2026-10-31 to 2026-12-20 recomputed with the frozen code,
+  label backfill) and EPOCH Daily APEX (daily from 2026-12-22; 2026-10-31 to 2026-12-21 from EPOCH's dated daily
+  file, label backfill).
+- A late entry's table also scores every other late entry on the same board whose values start on or before its own,
+  so no game is lost (2026-12-22).
 - The dynamic board itself is unchanged: a joining metric is not scored on it and is not in its consensus
   (`DAILY_PENDING` in `live/code/paths.py`), so its games, scores and ranks stay comparable from the first day.
-- No backfill: values for days before a metric joined are never scored, whatever their source.
+- Values for days before a metric joined are scored only when they come from a dated source that uses no later
+  games (the maker's dated history, or the frozen code), and they carry the label backfill.
 - Code: `live/code/late_score.py` (scoring, through `daily_score.score_board`), `publish.py late` (writes
   `live/results/late_<id>.json`, `late_<id>_established.json` and the index `live/results/late.json`).
 
