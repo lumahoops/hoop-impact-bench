@@ -50,6 +50,8 @@ DEFS = [   # the drawer's definitions, each starting with the term it defines
             "minutes only, never from the results."),
     ("Game R²", "the share of the variation in final game margins that the predicted margins explain. Higher is better."),
     ("Win % r", "the correlation between team ratings and team winning percentage. Higher is better."),
+    ("P(best)", "the share of the 2,000 resamples of the games in which the metric has the lowest net error. The shares "
+                "add up to 1 across the ranked metrics."),
 ]
 
 
@@ -82,6 +84,7 @@ def head(cols):
 
 TIPS = {
     "rank": "Range of places on net error across 2,000 resamples of the games (middle 90%)",
+    "pbest": "Share of the 2,000 resamples of the games in which the metric has the lowest net error",
     "metric": "The impact metric and its maker",
     "wl": "Games won by the team the metric rated higher (no home-court edge)",
     "r2": "Share of the variation in final margins that the predicted margins explain. Higher is better",
@@ -93,11 +96,16 @@ TIPS = {
 }
 
 
-def cols(wl_col, label_col):
-    return ([("rank", "n", "a", "rank"), ("metric", "t", "a", "metric")] + ([("W-L", "n", "d", "wl")] if wl_col else [])
+def cols(wl_col, label_col, pbest_col=False):
+    return ([("rank", "n", "a", "rank")] + ([("P(best)", "n", "d", "pbest")] if pbest_col else []) + [("metric", "t", "a", "metric")] + ([("W-L", "n", "d", "wl")] if wl_col else [])
             + [("net error <small>90% range</small>", "n", "a", "net"), ("raw", "n", "a", "raw"),
                ("game R²", "n", "d", "r2"), ("win % r", "n", "d", "winpct")]
             + ([("label", "t", "a", "label")] if label_col else []))
+
+
+def pbest(p):
+    """P(best) as a share: .74, under .01 as <.01, 0 as a dash."""
+    return "–" if not p else "<.01" if p < .005 else f"{p:.2f}".lstrip("0")
 
 
 def td(text, v=None, cls="", title=None):
@@ -146,7 +154,8 @@ def switch(group, tables):
 
 
 def live_table(d, default):
-    h = [head(cols(True, True)), '<tbody class="rk">']
+    pb = any("p_best" in m["tests"][NET] for m in d["metrics"])   # P(best), published from 2026-12-22
+    h = [head(cols(True, True, pb)), '<tbody class="rk">']
     for m in d["metrics"]:
         t = m["tests"]
         name = f'<a href="{escape(m["url"])}">{escape(m["name"])}</a>' if m.get("url") else escape(m["name"])
@@ -156,6 +165,7 @@ def live_table(d, default):
         new = ' class="new"' if m["id"] == d.get("late_id") else ""   # since-joined table: the metric it is about
         h.append(f"<tr{row_id}{new}>"
                  + td(rk(t[NET].get("rank")), r[0] + r[1] / 100)
+                 + (td(pbest(t[NET].get("p_best")), t[NET].get("p_best", 0)) if pb else "")
                  + td(f'{name}{" †" if m["ours"] else ""}{maker}', escape(m["name"]), "l")
                  + td(wl(m), (m.get("record") or {}).get("w", ""))
                  + net_cells(t, m["offset"])
@@ -165,7 +175,7 @@ def live_table(d, default):
     h.append('</tbody><tbody class="refs">')
     for r in d["reference"]:
         t = r["tests"]
-        h.append(f'<tr class="ref"><td></td><td class="l" title="{escape(r["description"])}">{escape(r["name"])}</td><td></td>'
+        h.append(f'<tr class="ref"><td></td>{"<td></td>" if pb else ""}<td class="l" title="{escape(r["description"])}">{escape(r["name"])}</td><td></td>'
                  + net_cells(t, r["offset"], bold=False)
                  + f'<td>{f3(t["margin_r2"]["value"])}</td><td>{f3(t["winpct_r"]["value"])}</td><td></td></tr>')
     h.append("</tbody></table></div>")

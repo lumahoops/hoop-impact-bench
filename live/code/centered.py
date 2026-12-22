@@ -40,6 +40,7 @@ def scores(ev, names, ranked, team_ratings, games, team_seasons, resamples=2000,
     q = [(1 - confidence) / 2, (1 + confidence) / 2]
     cols = [names.index(k) for k in ranked]
     order = draws[:, cols].argsort(axis=1).argsort(axis=1) + 1
+    best = draws[:, cols].argmin(axis=1)          # P(best): share of resamples in which the metric has the lowest error
     rows = {}
     for i, k in enumerate(names):
         s = {"value": float(point[i]), "interval": [float(v) for v in np.quantile(draws[:, i], q)],
@@ -47,6 +48,7 @@ def scores(ev, names, ranked, team_ratings, games, team_seasons, resamples=2000,
         if k in ranked:
             r = order[:, ranked.index(k)]
             s["rank"] = [int(np.quantile(r, q[0], method="lower")), int(np.quantile(r, q[1], method="higher"))]
+            s["p_best"] = float((best == ranked.index(k)).mean())
         rows[k] = s
     pairs = []
     for j, a in enumerate(ranked):

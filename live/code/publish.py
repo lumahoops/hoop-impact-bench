@@ -83,6 +83,8 @@ def tests(m, c, ranked):
     out[PRIMARY] = {"value": round(c["value"], 4), "interval": [round(v, 4) for v in c["interval"]]}
     if ranked:
         out[PRIMARY]["rank"] = c["rank"]
+        if "p_best" in c:      # from 2026-12-22: share of resamples in which the metric has the lowest net error
+            out[PRIMARY]["p_best"] = round(c["p_best"], 4)
     return out
 
 
@@ -238,7 +240,8 @@ def publish(board, view, stem, rules, history_only=False, late_id=None):
                   "winpct_r": "Win % r: the correlation between team ratings and team winning percentage",
                   "net_rmse": "Net error, raw: the average miss, in points per 100 possessions, between team ratings at face value and opponent-adjusted team margins",
                   PRIMARY: "Net error (the ranking test): the same miss after each metric's team ratings are shifted so its average team is 0, like the adjusted margins",
-                  "offset": "The metric's average team rating, points per 100; raw net error squared = net error squared + offset squared"},
+                  "offset": "The metric's average team rating, points per 100; raw net error squared = net error squared + offset squared",
+                  "p_best": "P(best): the share of the resamples of the games in which the metric has the lowest net error; it adds up to 1 across the ranked metrics"},
         "metrics": metrics, "reference": reference, "pairs": pairs,
     }
     OUT.mkdir(parents=True, exist_ok=True)
