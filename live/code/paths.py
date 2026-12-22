@@ -45,6 +45,7 @@ DAILY_DROPPED = {"lebron": "BBall Index moved LEBRON to a new site that the dail
 # (live/code/late_score.py, live/snapshots/late.json; PROTOCOL.md amendment 2026-12-21).
 DAILY_PENDING = {"prism": "PRISM (Graham Allen), saved daily from 2026-12-21",
                  "phapm": "PHAPM (LUMA Basketball Research), saved daily from 2026-12-22",
+                 "epoch_apex": "EPOCH Daily APEX (EPOCH Basketball), saved daily from 2026-12-22",
                  "epoch": "EPOCH XPM Projection (EPOCH Basketball), saved daily once its file is received"}
 HARNESS = Path(__file__).resolve().parent / "eval_v1.1.0.py"   # eval.py of release v1.1.0, byte for byte: the live
 # track keeps the harness it was registered with, whatever later releases change
