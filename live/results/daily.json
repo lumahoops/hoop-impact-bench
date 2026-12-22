@@ -17,7 +17,7 @@
   "min": 20,
   "max": 24
  },
- "updated_utc": "2026-12-21T15:00:32+00:00",
+ "updated_utc": "2026-12-22T06:45:45+00:00",
  "primary_test": "net_rmse_centered",
  "net_error_shown": true,
  "early": false,
@@ -30,7 +30,7 @@
  "confidence": 0.9,
  "resamples": 2000,
  "harness_sha256": "cfde3f922e88298361c51bf293b959e8a93626fde51fe4db2c7bedc2f5d11b4a",
- "repo_commit": "0846e71a12de58b180327ca19040d9300d75dbca",
+ "repo_commit": "03ae0b94accccaab8843e8e8f823053022398960",
  "snapshot": {
   "files": "live/snapshots/daily/<date>.json",
   "latest": "2026-12-21",
@@ -185,7 +185,8 @@
  "labels": {
   "pulled": "new ratings saved from the maker's site that morning",
   "carried": "no new ratings published, so the most recent saved ratings are used",
-  "empty": "the ratings could not be saved that morning, so that day's games are left out for every metric"
+  "empty": "the ratings could not be saved that morning, so that day's games are left out for every metric",
+  "backfill": "taken later from the maker's dated history of past days (xPM, 2026-10-31 to 2026-12-21)"
  },
  "tests": {
   "margin_r2": "Game R²: the share of the variation in final game margins that the predicted margins explain",
@@ -221,7 +222,7 @@
      ],
      "rank": [
       1,
-      2
+      3
      ]
     },
     "winpct_r": {
@@ -232,7 +233,7 @@
      ],
      "rank": [
       2,
-      6
+      7
      ]
     },
     "net_rmse": {
@@ -243,7 +244,7 @@
      ],
      "rank": [
       1,
-      3
+      2
      ]
     },
     "net_rmse_centered": {
@@ -254,7 +255,71 @@
      ],
      "rank": [
       1,
-      2
+      3
+     ]
+    }
+   }
+  },
+  {
+   "id": "xpm",
+   "name": "xPM",
+   "maker": "George Berry, VORP.app",
+   "url": "https://vorp.app",
+   "ours": false,
+   "label": "backfill",
+   "source": "vorp.app xPM history (each player's latest value dated before this day); the dynamic board carried the preseason file on this day until 2026-12-22",
+   "sha256": "2690b0aecb54b31eae816c75ec660ac5d54fe9750eaac69f1431c73d773cb5eb",
+   "players": 541,
+   "as_of": "2026-12-19",
+   "coverage": 1.0,
+   "record": {
+    "w": 220,
+    "l": 105
+   },
+   "offset": 11.8431,
+   "tests": {
+    "margin_r2": {
+     "value": 0.1906,
+     "interval": [
+      0.1296,
+      0.2524
+     ],
+     "rank": [
+      1,
+      3
+     ]
+    },
+    "winpct_r": {
+     "value": 0.8037,
+     "interval": [
+      0.6721,
+      0.8844
+     ],
+     "rank": [
+      1,
+      7
+     ]
+    },
+    "net_rmse": {
+     "value": 12.1245,
+     "interval": [
+      11.3723,
+      12.8589
+     ],
+     "rank": [
+      10,
+      10
+     ]
+    },
+    "net_rmse_centered": {
+     "value": 2.5967,
+     "interval": [
+      2.1126,
+      3.0198
+     ],
+     "rank": [
+      1,
+      5
      ]
     }
    }
@@ -295,8 +360,8 @@
       0.8789
      ],
      "rank": [
-      1,
-      7
+      2,
+      8
      ]
     },
     "net_rmse": {
@@ -307,7 +372,7 @@
      ],
      "rank": [
       1,
-      5
+      4
      ]
     },
     "net_rmse_centered": {
@@ -348,7 +413,7 @@
       0.2133
      ],
      "rank": [
-      2,
+      3,
       7
      ]
     },
@@ -360,7 +425,7 @@
      ],
      "rank": [
       3,
-      7
+      8
      ]
     },
     "net_rmse": {
@@ -371,7 +436,7 @@
      ],
      "rank": [
       3,
-      7
+      6
      ]
     },
     "net_rmse_centered": {
@@ -383,70 +448,6 @@
      "rank": [
       2,
       6
-     ]
-    }
-   }
-  },
-  {
-   "id": "xpm",
-   "name": "xPM",
-   "maker": "George Berry, VORP.app",
-   "url": "https://vorp.app",
-   "ours": false,
-   "label": "carried",
-   "source": "preseason value (VORP.app publishes a preseason forecast only)",
-   "sha256": "5e62034575eab2348844508199e232e9709cd4051d607289ef15a8f175a6344a",
-   "players": 608,
-   "as_of": "preseason",
-   "coverage": 0.9981,
-   "record": {
-    "w": 216,
-    "l": 109
-   },
-   "offset": 1.5145,
-   "tests": {
-    "margin_r2": {
-     "value": 0.1765,
-     "interval": [
-      0.1168,
-      0.2368
-     ],
-     "rank": [
-      1,
-      5
-     ]
-    },
-    "winpct_r": {
-     "value": 0.7477,
-     "interval": [
-      0.5787,
-      0.8509
-     ],
-     "rank": [
-      3,
-      10
-     ]
-    },
-    "net_rmse": {
-     "value": 3.2435,
-     "interval": [
-      2.6973,
-      3.7396
-     ],
-     "rank": [
-      3,
-      7
-     ]
-    },
-    "net_rmse_centered": {
-     "value": 2.8682,
-     "interval": [
-      2.3482,
-      3.3015
-     ],
-     "rank": [
-      2,
-      8
      ]
     }
    }
@@ -540,7 +541,7 @@
       0.2172
      ],
      "rank": [
-      2,
+      3,
       9
      ]
     },
@@ -551,7 +552,7 @@
       0.8379
      ],
      "rank": [
-      5,
+      6,
       10
      ]
     },
@@ -563,7 +564,7 @@
      ],
      "rank": [
       3,
-      7
+      6
      ]
     },
     "net_rmse_centered": {
@@ -573,7 +574,7 @@
       3.4794
      ],
      "rank": [
-      3,
+      4,
       8
      ]
     }
@@ -615,8 +616,8 @@
       0.8503
      ],
      "rank": [
-      2,
-      9
+      3,
+      10
      ]
     },
     "net_rmse": {
@@ -626,8 +627,8 @@
       4.4189
      ],
      "rank": [
-      5,
-      9
+      4,
+      8
      ]
     },
     "net_rmse_centered": {
@@ -690,8 +691,8 @@
       5.2071
      ],
      "rank": [
-      9,
-      10
+      8,
+      9
      ]
     },
     "net_rmse_centered": {
@@ -743,7 +744,7 @@
       0.8119
      ],
      "rank": [
-      6,
+      7,
       10
      ]
     },
@@ -754,8 +755,8 @@
       4.6591
      ],
      "rank": [
-      7,
-      9
+      6,
+      8
      ]
     },
     "net_rmse_centered": {
@@ -819,7 +820,7 @@
      ],
      "rank": [
       3,
-      10
+      9
      ]
     },
     "net_rmse_centered": {
@@ -877,34 +878,34 @@
    "id": "consensus",
    "name": "Consensus of all metrics",
    "description": "Each player's average across the ranked metrics that rate him (equal weights).",
-   "offset": 1.0061,
+   "offset": 2.063,
    "tests": {
     "margin_r2": {
-     "value": 0.1773,
+     "value": 0.1777,
      "interval": [
-      0.1193,
-      0.2361
+      0.1196,
+      0.2368
      ]
     },
     "winpct_r": {
-     "value": 0.8087,
+     "value": 0.8114,
      "interval": [
-      0.694,
-      0.8844
+      0.6993,
+      0.8866
      ]
     },
     "net_rmse": {
-     "value": 2.5708,
+     "value": 3.1299,
      "interval": [
-      2.1112,
-      3.0291
+      2.5862,
+      3.6782
      ]
     },
     "net_rmse_centered": {
-     "value": 2.3658,
+     "value": 2.3537,
      "interval": [
-      1.9068,
-      2.7825
+      1.8876,
+      2.771
      ]
     }
    }
@@ -1100,10 +1101,10 @@
    "test": "margin_r2",
    "a": "arc",
    "b": "xpm",
-   "diff": -0.0302,
+   "diff": -0.0443,
    "interval": [
-    -0.0569,
-    -0.0026
+    -0.0641,
+    -0.0221
    ],
    "separated": true
   },
@@ -1188,10 +1189,10 @@
    "test": "margin_r2",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": -0.0449,
+   "diff": -0.059,
    "interval": [
-    -0.0888,
-    -0.0002
+    -0.0975,
+    -0.0186
    ],
    "separated": true
   },
@@ -1265,12 +1266,12 @@
    "test": "margin_r2",
    "a": "danny",
    "b": "xpm",
-   "diff": -0.0249,
+   "diff": -0.039,
    "interval": [
-    -0.0507,
-    0.0035
+    -0.0635,
+    -0.0126
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "margin_r2",
@@ -1331,12 +1332,12 @@
    "test": "margin_r2",
    "a": "darko",
    "b": "xpm",
-   "diff": -0.0217,
+   "diff": -0.0358,
    "interval": [
-    -0.0467,
-    0.0053
+    -0.0585,
+    -0.0104
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "margin_r2",
@@ -1386,10 +1387,10 @@
    "test": "margin_r2",
    "a": "epm",
    "b": "xpm",
-   "diff": 0.0182,
+   "diff": 0.0042,
    "interval": [
-    -0.0112,
-    0.0476
+    -0.0202,
+    0.029
    ],
    "separated": false
   },
@@ -1430,10 +1431,10 @@
    "test": "margin_r2",
    "a": "loki",
    "b": "xpm",
-   "diff": -0.0309,
+   "diff": -0.0449,
    "interval": [
-    -0.0508,
-    -0.0092
+    -0.0627,
+    -0.0265
    ],
    "separated": true
   },
@@ -1463,10 +1464,10 @@
    "test": "margin_r2",
    "a": "openrapm",
    "b": "xpm",
-   "diff": -0.0584,
+   "diff": -0.0724,
    "interval": [
-    -0.1035,
-    -0.0123
+    -0.1112,
+    -0.0318
    ],
    "separated": true
   },
@@ -1485,12 +1486,12 @@
    "test": "margin_r2",
    "a": "pulse",
    "b": "xpm",
-   "diff": -0.0159,
+   "diff": -0.03,
    "interval": [
-    -0.0409,
-    0.0074
+    -0.052,
+    -0.0085
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "margin_r2",
@@ -1507,10 +1508,10 @@
    "test": "margin_r2",
    "a": "xpm",
    "b": "xrapm",
-   "diff": 0.0086,
+   "diff": 0.0227,
    "interval": [
-    -0.0176,
-    0.0359
+    -0.0044,
+    0.0529
    ],
    "separated": false
   },
@@ -1595,10 +1596,10 @@
    "test": "winpct_r",
    "a": "arc",
    "b": "xpm",
-   "diff": -0.0057,
+   "diff": -0.0617,
    "interval": [
-    -0.1029,
-    0.1214
+    -0.1494,
+    0.0375
    ],
    "separated": false
   },
@@ -1683,10 +1684,10 @@
    "test": "winpct_r",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": 0.0402,
+   "diff": -0.0158,
    "interval": [
-    -0.0596,
-    0.1724
+    -0.0958,
+    0.0822
    ],
    "separated": false
   },
@@ -1760,12 +1761,12 @@
    "test": "winpct_r",
    "a": "danny",
    "b": "xpm",
-   "diff": -0.0673,
+   "diff": -0.1233,
    "interval": [
-    -0.1607,
-    0.0378
+    -0.2264,
+    -0.0249
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "winpct_r",
@@ -1826,12 +1827,12 @@
    "test": "winpct_r",
    "a": "darko",
    "b": "xpm",
-   "diff": -0.016,
+   "diff": -0.0719,
    "interval": [
-    -0.0877,
-    0.0701
+    -0.14,
+    -0.0058
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "winpct_r",
@@ -1881,10 +1882,10 @@
    "test": "winpct_r",
    "a": "epm",
    "b": "xpm",
-   "diff": 0.0494,
+   "diff": -0.0066,
    "interval": [
-    -0.0288,
-    0.1511
+    -0.0716,
+    0.0673
    ],
    "separated": false
   },
@@ -1925,10 +1926,10 @@
    "test": "winpct_r",
    "a": "loki",
    "b": "xpm",
-   "diff": -0.0125,
+   "diff": -0.0685,
    "interval": [
-    -0.084,
-    0.0861
+    -0.1381,
+    0.0126
    ],
    "separated": false
   },
@@ -1958,12 +1959,12 @@
    "test": "winpct_r",
    "a": "openrapm",
    "b": "xpm",
-   "diff": 0.115,
+   "diff": 0.059,
    "interval": [
-    0.0163,
-    0.251
+    -0.0215,
+    0.1519
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "winpct_r",
@@ -1980,10 +1981,10 @@
    "test": "winpct_r",
    "a": "pulse",
    "b": "xpm",
-   "diff": 0.0227,
+   "diff": -0.0333,
    "interval": [
-    -0.0321,
-    0.099
+    -0.0763,
+    0.0148
    ],
    "separated": false
   },
@@ -2002,10 +2003,10 @@
    "test": "winpct_r",
    "a": "xpm",
    "b": "xrapm",
-   "diff": -0.0509,
+   "diff": 0.0051,
    "interval": [
-    -0.1408,
-    0.0117
+    -0.0558,
+    0.0602
    ],
    "separated": false
   },
@@ -2090,10 +2091,10 @@
    "test": "net_rmse",
    "a": "arc",
    "b": "xpm",
-   "diff": 1.2011,
+   "diff": -7.6799,
    "interval": [
-    0.5378,
-    1.7955
+    -8.286,
+    -7.1212
    ],
    "separated": true
   },
@@ -2178,12 +2179,12 @@
    "test": "net_rmse",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": 0.4924,
+   "diff": -8.3885,
    "interval": [
-    -0.6173,
-    1.5921
+    -9.6832,
+    -7.1321
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse",
@@ -2255,10 +2256,10 @@
    "test": "net_rmse",
    "a": "danny",
    "b": "xpm",
-   "diff": 0.6649,
+   "diff": -8.2161,
    "interval": [
-    0.0966,
-    1.1858
+    -9.0044,
+    -7.4504
    ],
    "separated": true
   },
@@ -2321,12 +2322,12 @@
    "test": "net_rmse",
    "a": "darko",
    "b": "xpm",
-   "diff": -0.0701,
+   "diff": -8.951,
    "interval": [
-    -0.5685,
-    0.4144
+    -9.6634,
+    -8.1991
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse",
@@ -2376,10 +2377,10 @@
    "test": "net_rmse",
    "a": "epm",
    "b": "xpm",
-   "diff": -0.7878,
+   "diff": -9.6688,
    "interval": [
-    -1.3115,
-    -0.2902
+    -10.4654,
+    -8.9219
    ],
    "separated": true
   },
@@ -2420,12 +2421,12 @@
    "test": "net_rmse",
    "a": "loki",
    "b": "xpm",
-   "diff": 0.4102,
+   "diff": -8.4708,
    "interval": [
-    -0.236,
-    1.0078
+    -9.1973,
+    -7.7778
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse",
@@ -2453,12 +2454,12 @@
    "test": "net_rmse",
    "a": "openrapm",
    "b": "xpm",
-   "diff": -0.3157,
+   "diff": -9.1967,
    "interval": [
-    -0.9719,
-    0.4057
+    -10.1387,
+    -8.2239
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse",
@@ -2475,12 +2476,12 @@
    "test": "net_rmse",
    "a": "pulse",
    "b": "xpm",
-   "diff": -0.0829,
+   "diff": -8.9639,
    "interval": [
-    -0.5985,
-    0.4136
+    -9.6666,
+    -8.2787
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse",
@@ -2497,12 +2498,12 @@
    "test": "net_rmse",
    "a": "xpm",
    "b": "xrapm",
-   "diff": 0.5335,
+   "diff": 9.4144,
    "interval": [
-    -0.1045,
-    1.1557
+    8.5825,
+    10.2105
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse_centered",
@@ -2585,12 +2586,12 @@
    "test": "net_rmse_centered",
    "a": "arc",
    "b": "xpm",
-   "diff": 0.3164,
+   "diff": 0.5879,
    "interval": [
-    -0.3,
-    0.877
+    0.0495,
+    1.0637
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse_centered",
@@ -2673,12 +2674,12 @@
    "test": "net_rmse_centered",
    "a": "bpm_bbref",
    "b": "xpm",
-   "diff": 0.628,
+   "diff": 0.8995,
    "interval": [
-    -0.2179,
-    1.5417
+    0.0733,
+    1.7657
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse_centered",
@@ -2750,10 +2751,10 @@
    "test": "net_rmse_centered",
    "a": "danny",
    "b": "xpm",
-   "diff": 0.6027,
+   "diff": 0.8742,
    "interval": [
-    0.0512,
-    1.0747
+    0.3659,
+    1.3016
    ],
    "separated": true
   },
@@ -2816,12 +2817,12 @@
    "test": "net_rmse_centered",
    "a": "darko",
    "b": "xpm",
-   "diff": 0.1177,
+   "diff": 0.3891,
    "interval": [
-    -0.3267,
-    0.5542
+    0.0089,
+    0.791
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse_centered",
@@ -2871,12 +2872,12 @@
    "test": "net_rmse_centered",
    "a": "epm",
    "b": "xpm",
-   "diff": -0.5225,
+   "diff": -0.251,
    "interval": [
-    -0.971,
-    -0.043
+    -0.6676,
+    0.173
    ],
-   "separated": true
+   "separated": false
   },
   {
    "test": "net_rmse_centered",
@@ -2915,12 +2916,12 @@
    "test": "net_rmse_centered",
    "a": "loki",
    "b": "xpm",
-   "diff": 0.3024,
+   "diff": 0.5738,
    "interval": [
-    -0.2606,
-    0.8519
+    0.0775,
+    1.0424
    ],
-   "separated": false
+   "separated": true
   },
   {
    "test": "net_rmse_centered",
@@ -2948,10 +2949,10 @@
    "test": "net_rmse_centered",
    "a": "openrapm",
    "b": "xpm",
-   "diff": 0.0429,
+   "diff": 0.3144,
    "interval": [
-    -0.5281,
-    0.6425
+    -0.2475,
+    0.8929
    ],
    "separated": false
   },
@@ -2970,10 +2971,10 @@
    "test": "net_rmse_centered",
    "a": "pulse",
    "b": "xpm",
-   "diff": -0.0761,
+   "diff": 0.1954,
    "interval": [
-    -0.5541,
-    0.4033
+    -0.2268,
+    0.604
    ],
    "separated": false
   },
@@ -2992,10 +2993,10 @@
    "test": "net_rmse_centered",
    "a": "xpm",
    "b": "xrapm",
-   "diff": 0.1863,
+   "diff": -0.0851,
    "interval": [
-    -0.4464,
-    0.7869
+    -0.6845,
+    0.4926
    ],
    "separated": false
   }
