@@ -240,7 +240,8 @@ def publish(board, view, stem, rules, history_only=False, late_id=None):
                    {"pulled": "new ratings saved from the maker's site that morning",
                     "carried": "no new ratings published, so the most recent saved ratings are used",
                     "empty": "the ratings could not be saved that morning, so that day's games are left out for every metric",
-                    "backfill": "taken later from the maker's dated history of past days (xPM, 2026-10-31 to 2026-12-21)",
+                    "backfill": "taken later from the maker's dated history of past days",
+                    "archived": "published by the maker before that day's games, with a public date (a commit), and saved later",
                     **({"saved": "a single ratings file saved when the metric joined, used for every game after that"}
                        if board == "late" else {})}),
         "tests": {"margin_r2": "Game R²: the share of the variation in final game margins that the predicted margins explain",

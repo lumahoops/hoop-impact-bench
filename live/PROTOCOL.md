@@ -101,7 +101,8 @@ Made after 325 games on the dynamic board.
   received, and that commit is its proof of time; the same file is used for every game after it. A daily metric is
   saved each morning with the others (`live/snapshots/daily/<date>.json`); it joins with the first morning it is saved.
 - Joined so far: EPOCH XPM projection (fixed file, 2026-11-06 21:02 UTC, issue #3), PRISM (daily, from 2026-12-21,
-  issue #4), PHAPM (LUMA's, daily, from 2026-12-22) and EPOCH Daily APEX (daily from 2026-12-22; 2026-11-06 to
+  issue #4), PHAPM (LUMA's, daily, from the 2026-12-20 games; spec frozen
+  2026-12-19) and EPOCH Daily APEX (daily from 2026-12-22; 2026-11-06 to
   2026-12-21 from EPOCH's dated daily file, label backfill).
 - The dynamic board itself is unchanged: a joining metric is not scored on it and is not in its consensus
   (`DAILY_PENDING` in `live/code/paths.py`), so its games, scores and ranks stay comparable from the first day.
