@@ -100,8 +100,8 @@ Made after 325 games on the dynamic board.
 - Two kinds of joining metric. A fixed file (a preseason projection) is fingerprinted in `late.json` when it is
   received, and that commit is its proof of time; the same file is used for every game after it. A daily metric is
   saved each morning with the others (`live/snapshots/daily/<date>.json`); it joins with the first morning it is saved.
-- Joined so far: EPOCH XPM projection (fixed file, 2026-11-06 21:02 UTC, issue #3) and PRISM (daily, from 2026-12-21,
-  issue #4).
+- Joined so far: EPOCH XPM projection (fixed file, 2026-11-06 21:02 UTC, issue #3), PRISM (daily, from 2026-12-21,
+  issue #4) and PHAPM (LUMA's, daily, from 2026-12-22).
 - The dynamic board itself is unchanged: a joining metric is not scored on it and is not in its consensus
   (`DAILY_PENDING` in `live/code/paths.py`), so its games, scores and ranks stay comparable from the first day.
 - No backfill: values for days before a metric joined are never scored, whatever their source.

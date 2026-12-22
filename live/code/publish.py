@@ -50,8 +50,9 @@ METRICS = {   # display name, maker, link (straight to the board the values come
                   "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html"),
     "arc_2yr": ("ARC, 2-year", "LUMA Basketball Research", "https://lumahoops.org/arc"),
     "arc": ("ARC Live", "LUMA Basketball Research", "https://lumahoops.org/arc"),
+    "phapm": ("PHAPM", "LUMA Basketball Research", "https://hapm.github.lumahoops.org"),
 }
-OURS = {"loki", "arc_2yr", "arc"}
+OURS = {"loki", "arc_2yr", "arc", "phapm"}
 PRESEASON_LINK = {   # the preseason board uses last season's table where that is what was scored
     "bpm_bbref": "https://www.basketball-reference.com/leagues/NBA_2026_advanced.html"}
 REFERENCE = {   # id: (display name, what it is)

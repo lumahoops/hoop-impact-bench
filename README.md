@@ -35,6 +35,8 @@ changes meaning between versions (from 2.0.0, `net_rmse` is the raw error and `n
 - 2026-12-22: xPM's dynamic row used its preseason file through 2026-12-21. It now uses VORP.app's in-season values,
   pulled each morning; 2026-10-31 to 2026-12-21 come from VORP.app's dated history (label backfill). xPM moves from 4th
   to 2nd on the dynamic board. No other score changes.
+- 2026-12-22: PHAPM (LUMA's predictive time-decay HAPM) joins with a since-joined table, saved each morning from
+  2026-12-22.
 - 2026-12-22: the daily pulls also save offense and defense ratings where the maker publishes them. Not scored yet.
 - 2026-12-21: since-joined tables for metrics that join mid-season, scored on the games after they joined: EPOCH XPM
   projection from 2026-11-06, PRISM from 2026-12-21.
