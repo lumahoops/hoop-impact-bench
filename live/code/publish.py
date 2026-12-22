@@ -99,7 +99,7 @@ def main(board="frozen", *flags):
     if board == "late":
         late = json.loads((SNAPSHOTS / "late.json").read_text(encoding="utf-8"))["metrics"]
         index = []
-        for k in late:
+        for k in sorted(late, key=lambda m: late[m]["joined_utc"]):   # tabs in join order
             done = []
             for view, (stem, rules) in late_views(k).items():
                 if (RUNS / stem / "results.json").exists():
