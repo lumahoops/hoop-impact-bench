@@ -86,15 +86,25 @@ def main():
     if not snaps:
         sys.exit("no daily snapshots yet")
     names = sorted(set.union(*(set(e) for e in snaps.values())) - set(DAILY_DROPPED) - set(DAILY_PENDING))
+    score_board(snaps, names, {v: s for v, (s, _) in VIEWS["daily"].items()}, args.through, reference)
+
+
+def score_board(snaps, names, stems, through=None, reference=REFERENCE, board="daily", after=None):
+    """Score the ranked metrics `names` from the day snapshots `snaps` under the same-games rule, one run per view
+    (stems = {view: run folder}). Also used by late_score.py for a metric that joined later: `after` = its join time;
+    a game counts only if it tips off after it (and after every value it uses was saved)."""
     g26 = pd.read_csv(DATA / f"games_{SEASON}.csv", dtype={"game_id": str})
     m26 = pd.read_csv(DATA / f"minutes_{SEASON}.csv", dtype={"game_id": str})
     g26 = g26[g26.date >= min(snaps)]
-    if args.through:
-        g26 = g26[g26.date <= args.through]
+    if through:
+        g26 = g26[g26.date <= through]
     tip = pd.to_datetime(g26.tip_utc, utc=True)
     keep, excluded = [], []
     for (_, row), t in zip(g26.iterrows(), tip):
         day = snaps.get(row.date)
+        if after is not None and t <= after:
+            excluded.append({"game_id": row.game_id, "date": row.date, "reason": "tipped off before the metric joined"})
+            continue
         if day is None:
             excluded.append({"game_id": row.game_id, "date": row.date, "reason": "no snapshot that day"})
             continue
@@ -108,7 +118,7 @@ def main():
     if g26.empty:
         sys.exit("no game has a full set of values saved before its tip-off yet")
 
-    ev = harness(WORK / "work" / "daily", reference)
+    ev = harness(WORK / "work" / board, reference)
     base_g = pd.read_csv(REPO / "data" / "games.csv", dtype={"game_id": str})
     base_m = pd.read_csv(REPO / "data" / "minutes.csv", dtype={"game_id": str})
     games = pd.concat([base_g, g26[base_g.columns]])
@@ -142,15 +152,15 @@ def main():
                     raw[rows] = snaps[day][k][0].reindex(ids).values
             raws[k] = raw
     ev.BASELINES = dict(ev.BASELINES, consensus="each player's average across that morning's metrics")   # not ranked
-    for view, (name, rules) in VIEWS["daily"].items():
-        score_view(ev, view, name, rules, order, names, raws, games, player_games, team_seasons, pg_team, mins,
-                   team_minutes, established, seasons, snaps, excluded)
-    print(f"daily board: {len(games)} games {games.date.min()} to {games.date.max()}, {len(excluded)} excluded, "
+    for view, (_, rules) in VIEWS["daily"].items():
+        score_view(ev, view, stems[view], rules, order, names, raws, games, player_games, team_seasons, pg_team, mins,
+                   team_minutes, established, seasons, snaps, excluded, board)
+    print(f"{board} board: {len(games)} games {games.date.min()} to {games.date.max()}, {len(excluded)} excluded, "
           f"{len(names)} metrics + consensus + {len(refs)} reference rows, views {', '.join(VIEWS['daily'])}")
 
 
 def score_view(ev, view, name, rules, order, names, raws, games, player_games, team_seasons, pg_team, mins,
-               team_minutes, established, seasons, snaps, excluded):
+               team_minutes, established, seasons, snaps, excluded, board="daily"):
     """One view of the board under its rules: results.json, games.csv, teams.csv, picks.csv, centered.json."""
     game_ratings = np.zeros((len(order), len(games)))
     team_ratings = np.zeros((len(order), len(team_seasons)))
@@ -179,9 +189,9 @@ def score_view(ev, view, name, rules, order, names, raws, games, player_games, t
 
     out = RUNS / name
     out.mkdir(parents=True, exist_ok=True)
-    meta = {"benchmark": "Hoop Impact Bench (HIB)", "board": "daily", "version": ev.VERSION, "seasons": seasons,
+    meta = {"benchmark": "Hoop Impact Bench (HIB)", "board": board, "version": ev.VERSION, "seasons": seasons,
             "games": int(len(games)), "team_seasons": int(len(team_seasons)), "rules": rules, "confidence": 0.90,
-            "resamples": 2000, "seed": ev.SEED, "harness": ev.sha256(WORK / "work" / "daily" / "eval.py"),
+            "resamples": 2000, "seed": ev.SEED, "harness": ev.sha256(WORK / "work" / board / "eval.py"),
             "git_commit": ev.git_commit(), "first_game": games.date.min(), "scored_through": games.date.max(),
             "snapshot_days": sorted(snaps), "excluded_games": excluded}
     (out / "results.json").write_text(json.dumps({"meta": meta, "metrics": results, "pairs": pairs}, indent=1), encoding="utf-8")

@@ -2,6 +2,7 @@
 
   python live/code/publish.py frozen | daily              both views of the board
   python live/code/publish.py frozen --history-only       only add this run's rows to the history files
+  python live/code/publish.py late                        the since-joined tables (late_score.py runs), one per late metric
 
 Each board has two views (live/code/paths.py VIEWS), each with its own files, <stem> below:
   frozen   full forecast: frozen_full           established players: frozen (the registered rule, the old name)
@@ -83,9 +84,33 @@ def tests(m, c, ranked):
     return out
 
 
+def late_views(k):
+    """{view: (stem, rules)} of late metric k's since-joined table (late_score.py writes the runs)."""
+    return {v: (f"late_{k}" if v == "full" else f"late_{k}_{v}", rules) for v, (_, rules) in VIEWS["daily"].items()}
+
+
 def main(board="frozen", *flags):
     if board == "preseason":
         board = "frozen"
+    if board == "late":
+        late = json.loads((SNAPSHOTS / "late.json").read_text(encoding="utf-8"))["metrics"]
+        index = []
+        for k in late:
+            done = []
+            for view, (stem, rules) in late_views(k).items():
+                if (RUNS / stem / "results.json").exists():
+                    publish("late", view, stem, rules, history_only="--history-only" in flags, late_id=k)
+                    done.append(view)
+                else:
+                    (OUT / f"{stem}.json").unlink(missing_ok=True)     # never leave a table from an older run
+            index.append({"id": k, "name": late[k]["name"], "maker": late[k]["maker"], "kind": late[k]["kind"],
+                          "joined_utc": late[k]["joined_utc"],
+                          "views": {v: f"live/results/{late_views(k)[v][0]}.json" for v in done}})
+            if not done:
+                print(f"live/results: {k} has no games since it joined; no table yet")
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / "late.json").write_text(json.dumps({"tables": index}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        return
     done = []
     for view, (stem, rules) in VIEWS[board].items():
         if not (RUNS / stem / "results.json").exists():
@@ -97,7 +122,7 @@ def main(board="frozen", *flags):
         sys.exit(f"no runs to publish for {board}")
 
 
-def publish(board, view, stem, rules, history_only=False):
+def publish(board, view, stem, rules, history_only=False, late_id=None):
     run_dir = RUNS / stem
     cen = json.loads((run_dir / "centered.json").read_text())
     if board == "frozen":
@@ -113,6 +138,26 @@ def publish(board, view, stem, rules, history_only=False):
         snap_meta = {"file": f"live/snapshots/{name}.json", "saved_at_utc": snap["saved_at_utc"]}
         title = ("The preseason board uses the ratings each metric had published before opening night of the 2026-27 NBA "
                  "season (October 20, 2026). These ratings stay fixed, and every 2026-27 regular-season game is computed using them.")
+    elif board == "late":
+        run = json.loads((run_dir / "results.json").read_text())
+        cons = run
+        games = pd.read_csv(run_dir / "games.csv", dtype={"game_id": str})
+        cg = games
+        late = json.loads((SNAPSHOTS / "late.json").read_text(encoding="utf-8"))["metrics"][late_id]
+        latest = json.loads(sorted((SNAPSHOTS / "daily").glob("*.json"))[-1].read_text())
+        info = {k: {**v, "label": v["status"]} for k, v in latest["metrics"].items()}
+        info[late_id] = {**late, "rows": late.get("rows") or (info.get(late["daily_key"]) or {}).get("rows"),
+                         "sha256": late.get("sha256") or (info.get(late["daily_key"]) or {}).get("sha256")}
+        METRICS.setdefault(late_id, (late["name"], late["maker"], late["url"]))
+        joined = pd.Timestamp(late["joined_utc"]).tz_convert("America/New_York")
+        snap_meta = {"late": "live/snapshots/late.json", "late_id": late_id, "joined_utc": late["joined_utc"],
+                     "files": "live/snapshots/daily/<date>.json", "latest": latest["date"],
+                     "days": run["meta"]["snapshot_days"], "excluded_games": run["meta"]["excluded_games"]}
+        how = ("uses one ratings file, saved when it joined, for every game" if late["kind"] == "fixed" else
+               "uses its ratings as published on the morning of each game day, like the other metrics")
+        title = (f"{late['name']} ({late['maker']}) joined the live track on {joined:%B} {joined.day}, {joined.year}, after "
+                 f"the dynamic board started. This table has only the games that tipped off after it joined. "
+                 f"{late['name']} {how}. Every other metric uses its ratings as saved each morning, as on the dynamic board.")
     else:
         run = json.loads((run_dir / "results.json").read_text())
         cons = run
@@ -163,7 +208,8 @@ def publish(board, view, stem, rules, history_only=False):
     meta = run["meta"]
     doc = {
         "board": board, "view": view, "view_name": VIEW_NAMES[view], "default_view": DEFAULT_VIEW,
-        "views": {v: f"live/results/{s}.json" for v, (s, _) in VIEWS[board].items()},
+        **({"late_id": late_id, "late_name": METRICS[late_id][0]} if board == "late" else {}),
+        "views": {v: f"live/results/{s}.json" for v, (s, _) in (late_views(late_id) if board == "late" else VIEWS[board]).items()},
         "season": "2026-27", "title": title, "rule_note": RULE_NOTE[view],
         "scored_through": games.date.max(), "first_game": games.date.min(), "games": int(len(games)),
         "games_per_team": {"min": int(per_team.min()), "max": int(per_team.max())},
@@ -182,7 +228,9 @@ def publish(board, view, stem, rules, history_only=False):
                    if board == "frozen" else
                    {"pulled": "new ratings saved from the maker's site that morning",
                     "carried": "no new ratings published, so the most recent saved ratings are used",
-                    "empty": "the ratings could not be saved that morning, so that day's games are left out for every metric"}),
+                    "empty": "the ratings could not be saved that morning, so that day's games are left out for every metric",
+                    **({"saved": "a single ratings file saved when the metric joined, used for every game after that"}
+                       if board == "late" else {})}),
         "tests": {"margin_r2": "Game R²: the share of the variation in final game margins that the predicted margins explain",
                   "winpct_r": "Win % r: the correlation between team ratings and team winning percentage",
                   "net_rmse": "Net error, raw: the average miss, in points per 100 possessions, between team ratings at face value and opponent-adjusted team margins",
@@ -195,7 +243,7 @@ def publish(board, view, stem, rules, history_only=False):
         (OUT / f"{stem}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         keep = ["season", "game_id", "date", "home", "away", "home_pts", "away_pts", "margin"]
         pred = ranked + [k for k in REFERENCE if k in games.columns]
-        if board == "daily":
+        if board != "frozen":
             pred = [p for p in pred if p != "consensus"]
         g = games[keep + pred].merge(cg[["game_id", "consensus"]], on="game_id", how="left")
         g.to_csv(OUT / f"{stem}_games.csv", index=False)

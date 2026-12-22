@@ -89,6 +89,25 @@ Made after 298 games on the dynamic board.
   on the new site.
 - The history files keep the LEBRON rows published through 2026-12-15.
 
+## Amendment, 2026-12-21: metrics that join after the dynamic board started
+
+Made after 325 games on the dynamic board.
+
+- A metric that joins the live track after the dynamic board started gets its own table, under the dynamic board. The
+  table has only the games that tip off after the metric joined (`joined_utc` in `live/snapshots/late.json`), and
+  scores the new metric next to every dynamic-board metric on those same games, with the same harness, rules, views and
+  tests. A game counts only when every metric in the table, the new one included, has a value saved before tip-off.
+- Two kinds of joining metric. A fixed file (a preseason projection) is fingerprinted in `late.json` when it is
+  received, and that commit is its proof of time; the same file is used for every game after it. A daily metric is
+  saved each morning with the others (`live/snapshots/daily/<date>.json`); it joins with the first morning it is saved.
+- Joined so far: EPOCH XPM projection (fixed file, 2026-11-06 21:02 UTC, issue #3) and PRISM (daily, from 2026-12-21,
+  issue #4).
+- The dynamic board itself is unchanged: a joining metric is not scored on it and is not in its consensus
+  (`DAILY_PENDING` in `live/code/paths.py`), so its games, scores and ranks stay comparable from the first day.
+- No backfill: values for days before a metric joined are never scored, whatever their source.
+- Code: `live/code/late_score.py` (scoring, through `daily_score.score_board`), `publish.py late` (writes
+  `live/results/late_<id>.json`, `late_<id>_established.json` and the index `live/results/late.json`).
+
 ## Labels
 
 | Label | Meaning |
@@ -104,7 +123,7 @@ Made after 298 games on the dynamic board.
 
 Everything needed to rebuild any day's boards is in the repo, except the ratings files themselves:
 
-- `live/code/`: the scoring code (`score.py` preseason board, `daily_score.py` dynamic board, `publish.py`, `rapm_site.py`
+- `live/code/`: the scoring code (`score.py` preseason board, `daily_score.py` dynamic board, `late_score.py` tables for metrics that joined later, `publish.py`, `rapm_site.py`
   for the RAPM reference rows, `from_box.py` for the game data) and `reproduce.py`, which rebuilds both boards from a
   checkout and checks every published number. Run `HIB_RATINGS=<folder> python live/code/reproduce.py` on any commit.
 - `live/data/`: 2026-27 games (with tip-off times), player minutes and player names (for matching names to ids), updated daily from NBA.com box scores.

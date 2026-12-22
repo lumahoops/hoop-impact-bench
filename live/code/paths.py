@@ -40,8 +40,9 @@ FROZEN_DROPPED = {"arc_2yr": "a 2-year window ending 2025-26, not a forecast, wi
 # Metrics kept in the daily snapshots (fingerprints committed) but not scored on the dynamic board (2026-12-16).
 DAILY_DROPPED = {"lebron": "BBall Index moved LEBRON to a new site that the daily pull did not read, so every daily snapshot "
                             "through 2026-12-16 holds the 2025-26 final instead of the 2026-27 values published then"}
-# Metrics saved in the daily snapshots (fingerprints committed) from 2026-12-21 but not yet scored: submissions that
-# joined after the dynamic board started. Their scoring window is not set yet; until it is, they do not affect the board.
+# Metrics saved in the daily snapshots (fingerprints committed) from 2026-12-21 but not scored on the dynamic board:
+# submissions that joined after it started. Each is scored in its own table on the games after it joined
+# (live/code/late_score.py, live/snapshots/late.json; PROTOCOL.md amendment 2026-12-21).
 DAILY_PENDING = {"prism": "PRISM (Graham Allen), saved daily from 2026-12-21",
                  "epoch": "EPOCH XPM Projection (EPOCH Basketball), saved daily once its file is received"}
 HARNESS = Path(__file__).resolve().parent / "eval_v1.1.0.py"   # eval.py of release v1.1.0, byte for byte: the live
