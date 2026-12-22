@@ -17,8 +17,8 @@ The live track has two boards, scored on the same 2026-27 games with the same ha
   maker publishes it that morning, and that day's games are scored with it. Season-to-date ratings (OpenRAPM 2026-27,
   Basketball-Reference BPM 2026-27, Pulse, ARC Live) are used as published, even early in the season when they rest
   on a few games: HIB does not choose which of a maker's numbers counts, blend them, or wait for them to settle. A
-  metric that publishes nothing newer (LOKI between weekly solves, xRAPM, xPM, Danny Harlan's, LEBRON until its
-  2026-27 values appear) carries its latest saved value. A metric that changes its model mid-season is scored on the
+  metric that publishes nothing newer (LOKI between weekly solves, Danny Harlan's, LEBRON until its 2026-27 values
+  appear) carries its latest saved value. A metric that changes its model mid-season is scored on the
   version it had that day. Fingerprints: `live/snapshots/daily/<date>.json`.
 
 Saving the values ourselves each morning is what makes the dynamic board a true forecast: a site's view of a past date
@@ -117,7 +117,7 @@ Made after 325 games on the dynamic board.
 | pulled | Dynamic board: fetched from the maker's site that morning, fingerprinted and pushed before the games |
 | carried | Dynamic board: the metric published nothing newer, so its latest saved value is reused unchanged |
 | empty | Dynamic board: the pull failed all morning (tried at 09:30, 12:00 and 15:00 UTC). No value that day, and that day's games are left off the dynamic board for every metric, so all metrics are always scored on the same games |
-| backfill | Taken later from a site's date view, which shows the current model for a past date |
+| backfill | Taken later: from a site's date view, which shows the current model for a past date, or from the maker's dated history (xPM, 2026-10-31 to 2026-12-21) |
 
 ## Files
 

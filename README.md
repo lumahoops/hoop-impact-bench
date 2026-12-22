@@ -32,6 +32,21 @@ changes meaning between versions (from 2.0.0, `net_rmse` is the raw error and `n
 
 ## News
 
+- 2026-12-22: xPM on the dynamic board. The daily pull had treated xPM as a preseason-only forecast and carried its
+  preseason file every day from 2026-10-31, while VORP.app was publishing in-season values. xPM's dynamic row now uses
+  its in-season values: pulled each morning from 2026-12-22, and for 2026-10-31 to 2026-12-21 each player's latest
+  value from VORP.app's dated history before that day (label backfill). The preseason file's fingerprint stays in each
+  day's snapshot. On the full forecast view xPM moves from 4th to 2nd (net error 2.87 to 2.60, games through
+  2026-12-20); no other metric's score changes. The preseason board is unchanged.
+- 2026-12-22: the daily pulls also save each metric's offense and defense ratings where the maker publishes them (EPM,
+  DARKO, xPM, xRAPM, OpenRAPM, BPM, Pulse, ARC Live). They are not scored yet.
+- 2026-12-21: since-joined tables. A metric that joins after the dynamic board started gets its own table, scored with
+  every dynamic-board metric on the games after it joined: EPOCH XPM projection from 2026-11-06, PRISM from
+  2026-12-21. The dynamic board is unchanged.
+- 2026-12-19: DARKO's site changed on 2026-12-16 and the pull failed on 2026-12-17 and 2026-12-18. Those two days are
+  empty, so their games are left off the dynamic board for every metric.
+- 2026-12-16: LEBRON leaves the dynamic board. BBall Index moved LEBRON to a new site, and every daily snapshot through
+  2026-12-16 held the 2025-26 final instead of the 2026-27 values. The preseason board keeps it.
 - 2026-11-06: version 2.0.0 changes two scoring rules on every board, for 2026-27 and for 2020-21 to 2025-26.
   - Team net error centered. Each metric's team ratings are shifted so its average team is 0 in each season, the same
     as the opponent-adjusted margins they are compared with. The shift is one number per metric per season, computed
