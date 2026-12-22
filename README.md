@@ -35,9 +35,9 @@ changes meaning between versions (from 2.0.0, `net_rmse` is the raw error and `n
 - 2026-12-22: xPM's dynamic row used its preseason file through 2026-12-21. It now uses VORP.app's in-season values,
   pulled each morning; 2026-10-31 to 2026-12-21 come from VORP.app's dated history (label backfill). xPM moves from 4th
   to 2nd on the dynamic board. No other score changes.
-- 2026-12-22: EPOCH Daily APEX, EPOCH's in-season rating, gets its own since-joined table from 2026-11-06, next to the
-  preseason projection EPOCH submitted. Saved each morning from 2026-12-22; earlier days come from EPOCH's dated daily
-  file (label backfill).
+- 2026-12-22: EPOCH Daily APEX, EPOCH's in-season rating, joins as a late entry next to the preseason projection EPOCH
+  submitted. Saved each morning from 2026-12-22; 2026-10-31 to 2026-12-21 come from EPOCH's dated daily file (label
+  backfill). Late entries that cover each other's games appear in each other's tables.
 - 2026-12-22: PHAPM (LUMA's predictive time-decay HAPM) joins as a late entry with the 2026-12-20 games, the first
   after its spec was frozen, and is saved each morning from 2026-12-22. Its table starts on 2026-10-31: the earlier days
   use values recomputed with the frozen code (label backfill). PHAPM was fit on 1997-98 to 2025-26 only.

@@ -68,6 +68,10 @@ def main():
                 sys.exit(f"{f} is missing or does not match its fingerprint in late.json")
             ratings = pd.read_csv(f).set_index("nba_id").rating
         first_day = joined.tz_convert("America/New_York").strftime("%Y-%m-%d")
+        # Other late entries on the same board whose scoring starts on or before this one's are scored in this table too
+        # (they cover its whole window, so no game is lost); a later one is left out rather than shrink the table.
+        also = [o for o, oe in late.items() if o != k and oe.get("board", "dynamic") == e.get("board", "dynamic")
+                and oe["kind"] == "daily" and pd.Timestamp(oe.get("scored_from_utc", oe["joined_utc"])) <= joined]
         if e.get("board") == "preseason":         # every preseason-board metric at its frozen file, the late one added
             if e["kind"] != "fixed":
                 sys.exit(f"{k}: a preseason late entry must be a fixed file")
@@ -92,11 +96,13 @@ def main():
                 entries[k] = (ratings, joined, "saved")
             else:
                 entries[k] = base[day].get(e["daily_key"], (None, None, "missing"))
+            for o in also:                        # other late entries that cover this table's whole window
+                entries[o] = base[day].get(late[o]["daily_key"], (None, None, "missing"))
             snaps[day] = entries
         if not snaps:
             print(f"late {k}: no snapshot days since it joined ({e['joined_utc']})")
             continue
-        names = sorted(set.union(*(set(v) for v in snaps.values())) - set(DAILY_DROPPED) - pending_keys | {k})
+        names = sorted(set.union(*(set(v) for v in snaps.values())) - set(DAILY_DROPPED) - pending_keys | {k} | set(also))
         try:
             score_board(snaps, names, stems(k), args.through, board="late", after=joined)
         except SystemExit as x:        # score_board exits when no game is left (e.g. joined this morning)
