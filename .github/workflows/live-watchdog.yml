@@ -5,6 +5,7 @@ name: Live board watchdog
 on:
   schedule:
     - cron: "45 15 * * *"
+    - cron: "15 10 * * *"     # morning: only a refused login, early enough to renew it before the retries
   workflow_dispatch:
 
 permissions:
@@ -18,4 +19,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python live/code/watchdog.py
+      - run: python live/code/watchdog.py ${{ github.event.schedule == '15 10 * * *' && '--morning' || '' }}
